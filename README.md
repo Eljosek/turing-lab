@@ -9,13 +9,18 @@
 
 | Recurso | Enlace |
 |---|---|
-| **Simulador** | https://eljosek.github.io/turing-lab/ |
+| **Simulador (Vercel, con API)** | https://turing-lab-lake.vercel.app/ |
+| **Documentación de la API** | https://turing-lab-lake.vercel.app/docs |
+| **Simulador (GitHub Pages, respaldo)** | https://eljosek.github.io/turing-lab/ |
 | **Informe de simulaciones** | https://eljosek.github.io/turing-lab/informe.html |
 | **Tablas de transición (Markdown)** | https://eljosek.github.io/turing-lab/TABLAS_DELTA.md |
 | **Código fuente** | https://github.com/Eljosek/turing-lab |
 
 El informe lo genera `backend/report.py` con el mismo motor formal que corre el simulador: cada traza
 publicada es el resultado real de ejecutar la máquina, no una transcripción manual.
+
+En el despliegue de Vercel el frontend y la API viven en el mismo dominio: el simulador pide la traza a
+`/api/simulate/run` y el indicador de la cabecera confirma que la respuesta la calculó el backend.
 
 ## Estructura
 ```
@@ -63,9 +68,14 @@ Abre `http://127.0.0.1:5173`. Si el backend no está levantado, el frontend func
 ## Verificación
 ```powershell
 cd turing-lab/backend
-py test_all.py     # 14 casos: todos deben imprimir OK
-py report.py       # regenera docs/INFORME_SIMULACIONES.html y docs/TABLAS_DELTA.md
+py test_all.py       # 14 casos de simulación: todos deben imprimir OK
+py test_contrato.py  # comprueba que la respuesta de la API trae todos los campos
+py report.py         # regenera docs/INFORME_SIMULACIONES.html y docs/TABLAS_DELTA.md
 ```
+
+`test_contrato.py` existe porque una versión anterior del motor de Python no devolvía el campo
+`tapes_full`: el frontend reventaba al dibujar las cintas solo cuando se usaba la API desplegada
+(en local el motor de TypeScript lo tapaba). Ese test falla si vuelve a pasar.
 | Máquina | Casos probados |
 |---|---|
 | E1 `a^n b^n` | `aabb` ✓, `aaabbb` ✓, `aab` ✗, `ε` ✗ |
