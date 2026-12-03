@@ -161,6 +161,7 @@ def simulate(machine: MachineDefinition, inputs: List[str], max_steps: int = 200
                 "heads": list(tapes.heads),
                 "head_idx": [tapes.head_idx(i) for i in range(k)],
                 "tapes_window": [tapes.window(i) for i in range(k)],
+                "tapes_full": [tapes.full_string(i) for i in range(k)],
                 "explanation": exp, "halted": True,
             })
             return _pack(False, "Sin transicion aplicable (rechazo por bloqueo).", step + 1, machine.q_reject, tapes, k, trace, loop_suspected)
@@ -189,6 +190,7 @@ def simulate(machine: MachineDefinition, inputs: List[str], max_steps: int = 200
             "heads": list(tapes.heads),
             "head_idx": [tapes.head_idx(i) for i in range(k)],
             "tapes_window": [tapes.window(i) for i in range(k)],
+            "tapes_full": [tapes.full_string(i) for i in range(k)],
             "explanation": exp, "halted": False,
         })
         state = nxt
