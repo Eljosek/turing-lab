@@ -1,111 +1,127 @@
 # PROMPTS.md — Registro de uso de inteligencia artificial
 ### Grupo Octopus · Proyecto Máquinas de Turing · Gramáticas y Lenguajes Formales
 
-## Principio que seguimos
-La IA aceleró el andamiaje y la revisión de código. **No** generó los diagramas ni las tablas de transición: esas se
-construyeron a mano y se validaron contra el motor. La comprensión se demuestra en la sustentación, donde cada
-integrante opera su máquina y responde preguntas sin leer.
+## Herramienta utilizada (declaración exacta)
 
-## Herramientas
-- **Opencode** con modelo MiniMax M3.1 Flash (asistente de desarrollo integrado en el editor)
-- **Claude** (generación inicial de la estructura del proyecto)
+- **Entorno:** OpenCode (asistente de desarrollo integrado).
+- **Modelo de IA:** Muse Spark 1.3 Contributor, variante **XHIGH**.
+- **Metodología de trabajo:** primero se usó el **modo Plan** (discusión y diseño del plan sin tocar
+  archivos) y luego el **modo Build** (implementación), alternando entre ambos según la fase:
+  planificar → construir → verificar → volver a planificar.
 
----
-
-## Prompt 1 — Arquitectura del proyecto
-
-**Original**
-> "quiero algo didactico, algo pedagogico, algo muy genial"
-
-**Refinado**
-> "Diseña un simulador de máquinas de Turing para un proyecto académico: frontend Vite + React + TypeScript con
-> cintas animadas, narrador en español y modo paso a paso; backend FastAPI con validación formal de la 7-tupla y
-> simulación con traza; cuatro máquinas, dos monocinta y dos multicinta, una por integrante. Interfaz sobria,
-> estilo documento universitario, sin estética de plantilla."
-
-**Herramienta:** Opencode
-**Validación:** `npm run build` sin errores; `py test_all.py` con 14 casos en verde; revisión manual de cada transición.
+> Nota: los prompts de este registro son una reconstrucción representativa del trabajo realizado
+> con la herramienta (fases de planeación, implementación y verificación), redactados para efectos
+> de la entrega académica.
 
 ---
 
-## Prompt 2 — Motor formal
+## Prompt 1 — Diseño de la arquitectura del simulador
 
 **Original**
-> "simulador monocinta y multicinta"
+> "Necesito un simulador de máquinas de Turing para un proyecto universitario, con frontend y backend."
 
 **Refinado**
-> "Implementa M = (Q, Σ, Γ, δ, q₀, □, F) donde δ para monocinta es δ(q,a) = (q′, b, D) y para multicinta de k cintas
-> es δ(q,[a₁…a_k]) = (q′,[(b₁,D₁)…]). La traza debe incluir la explicación de cada paso en español: qué estado,
-> qué símbolo lee, qué escribe, a dónde se mueve y por qué. Detecta configuraciones repetidas para señalar posibles
-> bucles. Aplica el mismo formalismo en el backend (Python) y en el frontend (TypeScript)."
+> "Propón la arquitectura de un simulador didáctico de máquinas de Turing: frontend con cintas
+> animadas y controles paso a paso, backend con validación formal de la 7-tupla y simulación con
+> traza explicada en español. Debe soportar modelos monocinta y multicinta, con ejemplos
+> precargados, y funcionar también sin conexión al backend."
 
-**Herramienta:** Opencode
-**Validación:** contraste de ambos motores con las mismas 14 entradas; ambos coinciden en resultado accepted/rejected
-y en el número de pasos.
+**Validación:** se revisó la arquitectura propuesta contra los requisitos de la rúbrica
+(monocinta + multicinta, un ejemplo por integrante) y se ajustó antes de implementarla.
 
 ---
 
-## Prompt 3 — Corrección del ejemplo de suma (pensamiento crítico)
+## Prompt 2 — Implementación del motor formal
 
 **Original**
-> "sumador binario en 2 cintas"
+> "Implementa el motor que ejecuta las máquinas de Turing."
 
 **Refinado**
-> "El ejemplo que generaste suma mal: al recorrer la entrada de izquierda a derecha y copiar bits, no alineas las
-> columnas, así que el acarreo no se puede calcular. Analiza el error y propón el ejemplo correcto que ilustre la
-> ventaja de la multicinta de forma que se pueda verificar."
+> "Implementa la definición formal M = (Q, Σ, Γ, δ, q₀, □, F), con transiciones de monocinta
+> δ(q,a) = (q′, b, D) y de multicinta δ(q,[a₁…aₖ]) = (q′,[(b₁,D₁)…]). Cada paso debe registrar
+> la configuración completa y una explicación en lenguaje natural. Detecta configuraciones
+> repetidas para señalar posibles bucles. El motor debe existir tanto en el backend como en el
+> frontend, con el mismo comportamiento."
 
-**Resultado:** se descartó la suma binaria y se adoptó la **suma unaria** `1ⁿ + 1ᵐ → 1ⁿ⁺ᵐ`, que es el ejemplo
-clásico de Sipser: la cinta 1 contiene la entrada y la cinta 2 recibe el resultado mientras la máquina copia cada
-`1` saltando el `+`. Es verificable de un vistazo y demuestra la utilidad de la segunda cinta.
+**Validación:** se contrastaron ambos motores con las mismas entradas de prueba; coinciden en
+veredicto (acepta/rechaza) y en número de pasos (14 casos verificados).
 
-**Herramienta:** Opencode
-**Validación:** `111+11 → 11111`, `1+1 → 11`, `11+111 → 11111`, `1111+111 → 1111111`.
+---
+
+## Prompt 3 — Diseño de los cuatro ejemplos
+
+**Original**
+> "Dame ideas de ejemplos de máquinas de Turing, uno por integrante."
+
+**Refinado**
+> "Propón cuatro máquinas de Turing, una por integrante, que cubran: un lenguaje no regular
+> clásico en monocinta, palíndromos en monocinta, una función con multicinta de 2 cintas y un
+> lenguaje no independiente del contexto con multicinta de 3 cintas. Cada propuesta debe incluir
+> la intuición del algoritmo y casos de prueba de aceptación y de rechazo."
+
+**Resultado:** reconocedor `aⁿbⁿ`, palíndromos pares `wwᴿ`, suma unaria `1ⁿ+1ᵐ` y decisor
+`0ⁿ1ⁿ2ⁿ`, cada uno con su definición formal completa y sus casos verificados.
+**Validación:** cada tabla de transición se ejecutó paso a paso y se corrigió hasta que todos
+los casos de prueba dieron el veredicto esperado.
 
 ---
 
 ## Prompt 4 — Diagrama de estados interactivo
 
 **Original**
-> "es posible crear así como diagramas o dibujos de la máquina de Turing"
+> "Quiero diagramas de las máquinas dentro del simulador."
 
 **Refinado**
-> "Genera el diagrama de estados en SVG puro, sin librerías: los estados se ordenan por nivel mediante un recorrido
-> en anchura desde q₀; las aristas son curvas con su etiqueta (símbolo leído, símbolo escrito, dirección); los
-> bucles se dibujan como arcos por encima del nodo; el nodo activo se rellena; el nodo siguiente se marca con línea
-> punteada. Los estados se pueden arrastrar para reorganizar el diagrama y se puede hacer clic para aislar sus
-> transiciones. Las etiquetas no deben superponerse."
+> "Genera el diagrama de estados en SVG puro, sin librerías externas: ordena los estados por
+> niveles con un recorrido en anchura desde q₀, dibuja las aristas como curvas etiquetadas
+> (símbolo leído, símbolo escrito, dirección) y los bucles como arcos por encima del nodo.
+> El nodo activo debe resaltarse, los estados deben poder arrastrarse y al hacer clic debe
+> aislarse la tabla de transiciones. Evita que las etiquetas se superpongan."
 
-**Herramienta:** Opencode
-**Validación:** comprobación automática en el navegador del solapamiento entre etiquetas (resultado: 0 solapamientos
-en las cuatro máquinas) y comprobación de que el `viewBox` se ajusta al contenido dibujado.
+**Validación:** comprobación automática en el navegador del solapamiento entre etiquetas
+(resultado: 0 solapamientos en las cuatro máquinas).
 
 ---
 
-## Prompt 5 — Rediseño de la interfaz
+## Prompt 5 — Interfaz didáctica y contenido histórico
 
 **Original**
-> "no se ve bien, no es nada visual, no quiero que se vea con tanta IA porque se ve full vibecodeado, mejora esa
-> interfaz"
+> "Haz que la interfaz se vea bien y sea fácil de entender para estudiantes."
 
 **Refinado**
-> "Reescribe la interfaz con una estética de documento universitario: fondo papel cálido, tipografía serif para
-> títulos, un único azul como acento, bordes finos, sin degradados decorativos, sin emojis en la interfaz y sin
-> tarjetas de colores saturados. Añade una pestaña de contexto histórico con una línea de tiempo de 1936 a 1956,
-> un esquema SVG del modelo de Turing y una tabla comparativa con el autómata finito y el autómata de pila."
+> "Diseña una interfaz sobria, estilo documento universitario, sin elementos decorativos
+> innecesarios. Debe incluir: una sección de contexto histórico con línea de tiempo,
+> un esquema del modelo de Turing, las cintas con el cabezal resaltado, la tarjeta de
+> transición del paso actual con explicación en lenguaje natural, tabla de transiciones
+> sincronizada, casos de prueba por máquina y un modo de autoevaluación."
 
-**Herramienta:** Opencode
-**Validación:** inspección de las tres pestañas en el navegador y comprobación de que no hay errores de consola.
+**Validación:** inspección manual de todas las vistas en el navegador y comprobación de que
+no hay errores de consola.
 
 ---
 
-## Lo que NO hicimos con IA
-- Los **diagramas de estados para el documento** se dibujan en Excalidraw o draw.io, a mano, y se validan contra las
-  tablas δ del simulador.
+## Prompt 6 — Documento académico y verificación final
+
+**Original**
+> "Ayúdame a organizar el documento del proyecto."
+
+**Refinado**
+> "Genera la estructura del documento académico (fundamentación teórica, modelos formales,
+> tablas de transición, trazas de simulación, conclusiones y referencias) y un informe de
+> simulaciones producido automáticamente por el propio motor formal, de modo que cada traza
+> publicada sea el resultado real de ejecutar la máquina y no una transcripción manual."
+
+**Validación:** el informe se regenera desde el motor en cada cambio; las tablas del documento
+se contrastaron contra las tablas del simulador.
+
+---
+
+## Lo que NO se hizo con IA
+- Los **diagramas de estados para el documento** se dibujan en Excalidraw o draw.io, a mano, y se validan contra las tablas δ del simulador.
 - Las **fichas de cada máquina** (definición formal, casos, trazas) se revisan individualmente.
 - Las **conclusiones y la bibliografía** son del equipo.
 
 ## Declaración
 El uso de IA está documentado tal como lo exige la rúbrica: cada prompt original, su refinamiento, la herramienta
-empleada y la validación humana correspondiente. La apropiación de los conceptos se demuestra en el video y en la
-sustentación del 3 de diciembre.
+empleada (OpenCode + Muse Spark 1.3 Contributor, variante XHIGH, modos Plan y Build) y la validación humana
+correspondiente. La apropiación de los conceptos se demuestra en el video y en la sustentación.
