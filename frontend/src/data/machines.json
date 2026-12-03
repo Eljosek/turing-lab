@@ -1,0 +1,948 @@
+[
+  {
+    "id": "E1_anbn",
+    "name": "Reconocedor a^n b^n (monocinta)",
+    "description": "Marca pares a/b con X/Y. Lenguaje no regular, Tipo 2.",
+    "author": "Darwin Tovar",
+    "type": "mono",
+    "num_tapes": 1,
+    "Q": [
+      "q0",
+      "q1",
+      "q2",
+      "q3",
+      "q_accept",
+      "q_reject"
+    ],
+    "Sigma": [
+      "a",
+      "b"
+    ],
+    "Gamma": [
+      "a",
+      "b",
+      "X",
+      "Y",
+      "_"
+    ],
+    "blank": "_",
+    "q0": "q0",
+    "q_accept": "q_accept",
+    "q_reject": "q_reject",
+    "transitions": [
+      {
+        "state": "q0",
+        "read": "a",
+        "next": "q1",
+        "write": "X",
+        "move": "R"
+      },
+      {
+        "state": "q0",
+        "read": "X",
+        "next": "q0",
+        "write": "X",
+        "move": "R"
+      },
+      {
+        "state": "q0",
+        "read": "Y",
+        "next": "q3",
+        "write": "Y",
+        "move": "R"
+      },
+      {
+        "state": "q0",
+        "read": "b",
+        "next": "q_reject",
+        "write": "b",
+        "move": "S"
+      },
+      {
+        "state": "q0",
+        "read": "_",
+        "next": "q_reject",
+        "write": "_",
+        "move": "S"
+      },
+      {
+        "state": "q1",
+        "read": "a",
+        "next": "q1",
+        "write": "a",
+        "move": "R"
+      },
+      {
+        "state": "q1",
+        "read": "X",
+        "next": "q1",
+        "write": "X",
+        "move": "R"
+      },
+      {
+        "state": "q1",
+        "read": "Y",
+        "next": "q1",
+        "write": "Y",
+        "move": "R"
+      },
+      {
+        "state": "q1",
+        "read": "b",
+        "next": "q2",
+        "write": "Y",
+        "move": "L"
+      },
+      {
+        "state": "q1",
+        "read": "_",
+        "next": "q_reject",
+        "write": "_",
+        "move": "S"
+      },
+      {
+        "state": "q2",
+        "read": "a",
+        "next": "q2",
+        "write": "a",
+        "move": "L"
+      },
+      {
+        "state": "q2",
+        "read": "b",
+        "next": "q2",
+        "write": "b",
+        "move": "L"
+      },
+      {
+        "state": "q2",
+        "read": "Y",
+        "next": "q2",
+        "write": "Y",
+        "move": "L"
+      },
+      {
+        "state": "q2",
+        "read": "X",
+        "next": "q0",
+        "write": "X",
+        "move": "R"
+      },
+      {
+        "state": "q2",
+        "read": "_",
+        "next": "q_reject",
+        "write": "_",
+        "move": "S"
+      },
+      {
+        "state": "q3",
+        "read": "Y",
+        "next": "q3",
+        "write": "Y",
+        "move": "R"
+      },
+      {
+        "state": "q3",
+        "read": "_",
+        "next": "q_accept",
+        "write": "_",
+        "move": "R"
+      },
+      {
+        "state": "q3",
+        "read": "a",
+        "next": "q_reject",
+        "write": "a",
+        "move": "S"
+      },
+      {
+        "state": "q3",
+        "read": "b",
+        "next": "q_reject",
+        "write": "b",
+        "move": "S"
+      },
+      {
+        "state": "q3",
+        "read": "X",
+        "next": "q_reject",
+        "write": "X",
+        "move": "S"
+      }
+    ]
+  },
+  {
+    "id": "E2_palindromo",
+    "name": "Palindromos pares ww^R (monocinta)",
+    "description": "Compara extremos marcando con X. Ideal para ver el cabezal ir y volver.",
+    "author": "Felipe Gonzales",
+    "type": "mono",
+    "num_tapes": 1,
+    "Q": [
+      "q0",
+      "q1_0",
+      "q1_1",
+      "q_check0",
+      "q_check1",
+      "q_back",
+      "q_accept",
+      "q_reject"
+    ],
+    "Sigma": [
+      "0",
+      "1"
+    ],
+    "Gamma": [
+      "0",
+      "1",
+      "X",
+      "_"
+    ],
+    "blank": "_",
+    "q0": "q0",
+    "q_accept": "q_accept",
+    "q_reject": "q_reject",
+    "transitions": [
+      {
+        "state": "q0",
+        "read": "X",
+        "next": "q0",
+        "write": "X",
+        "move": "R"
+      },
+      {
+        "state": "q0",
+        "read": "0",
+        "next": "q1_0",
+        "write": "X",
+        "move": "R"
+      },
+      {
+        "state": "q0",
+        "read": "1",
+        "next": "q1_1",
+        "write": "X",
+        "move": "R"
+      },
+      {
+        "state": "q0",
+        "read": "_",
+        "next": "q_accept",
+        "write": "_",
+        "move": "R"
+      },
+      {
+        "state": "q1_0",
+        "read": "0",
+        "next": "q1_0",
+        "write": "0",
+        "move": "R"
+      },
+      {
+        "state": "q1_0",
+        "read": "1",
+        "next": "q1_0",
+        "write": "1",
+        "move": "R"
+      },
+      {
+        "state": "q1_0",
+        "read": "X",
+        "next": "q1_0",
+        "write": "X",
+        "move": "R"
+      },
+      {
+        "state": "q1_0",
+        "read": "_",
+        "next": "q_check0",
+        "write": "_",
+        "move": "L"
+      },
+      {
+        "state": "q1_1",
+        "read": "0",
+        "next": "q1_1",
+        "write": "0",
+        "move": "R"
+      },
+      {
+        "state": "q1_1",
+        "read": "1",
+        "next": "q1_1",
+        "write": "1",
+        "move": "R"
+      },
+      {
+        "state": "q1_1",
+        "read": "X",
+        "next": "q1_1",
+        "write": "X",
+        "move": "R"
+      },
+      {
+        "state": "q1_1",
+        "read": "_",
+        "next": "q_check1",
+        "write": "_",
+        "move": "L"
+      },
+      {
+        "state": "q_check0",
+        "read": "X",
+        "next": "q_check0",
+        "write": "X",
+        "move": "L"
+      },
+      {
+        "state": "q_check0",
+        "read": "0",
+        "next": "q_back",
+        "write": "X",
+        "move": "L"
+      },
+      {
+        "state": "q_check0",
+        "read": "1",
+        "next": "q_reject",
+        "write": "1",
+        "move": "S"
+      },
+      {
+        "state": "q_check0",
+        "read": "_",
+        "next": "q_reject",
+        "write": "_",
+        "move": "S"
+      },
+      {
+        "state": "q_check1",
+        "read": "X",
+        "next": "q_check1",
+        "write": "X",
+        "move": "L"
+      },
+      {
+        "state": "q_check1",
+        "read": "1",
+        "next": "q_back",
+        "write": "X",
+        "move": "L"
+      },
+      {
+        "state": "q_check1",
+        "read": "0",
+        "next": "q_reject",
+        "write": "0",
+        "move": "S"
+      },
+      {
+        "state": "q_check1",
+        "read": "_",
+        "next": "q_reject",
+        "write": "_",
+        "move": "S"
+      },
+      {
+        "state": "q_back",
+        "read": "0",
+        "next": "q_back",
+        "write": "0",
+        "move": "L"
+      },
+      {
+        "state": "q_back",
+        "read": "1",
+        "next": "q_back",
+        "write": "1",
+        "move": "L"
+      },
+      {
+        "state": "q_back",
+        "read": "X",
+        "next": "q_back",
+        "write": "X",
+        "move": "L"
+      },
+      {
+        "state": "q_back",
+        "read": "_",
+        "next": "q0",
+        "write": "_",
+        "move": "R"
+      }
+    ]
+  },
+  {
+    "id": "E3_suma",
+    "name": "Sumador unario (2 cintas)",
+    "description": "Cinta1: 1^n+1^m. Cinta2: 1^(n+m). Copia a la derecha saltando '+'. Ejemplo clasico multicinta.",
+    "author": "Jose Herrera",
+    "type": "multi",
+    "num_tapes": 2,
+    "Q": [
+      "q0",
+      "q1",
+      "q_accept",
+      "q_reject"
+    ],
+    "Sigma": [
+      "1",
+      "+"
+    ],
+    "Gamma": [
+      "1",
+      "+",
+      "_"
+    ],
+    "blank": "_",
+    "q0": "q0",
+    "q_accept": "q_accept",
+    "q_reject": "q_reject",
+    "transitions": [
+      {
+        "state": "q0",
+        "reads": [
+          "1",
+          "_"
+        ],
+        "next": "q0",
+        "writes": [
+          "1",
+          "1"
+        ],
+        "moves": [
+          "R",
+          "R"
+        ]
+      },
+      {
+        "state": "q0",
+        "reads": [
+          "+",
+          "_"
+        ],
+        "next": "q1",
+        "writes": [
+          "+",
+          "_"
+        ],
+        "moves": [
+          "R",
+          "S"
+        ]
+      },
+      {
+        "state": "q0",
+        "reads": [
+          "_",
+          "_"
+        ],
+        "next": "q_reject",
+        "writes": [
+          "_",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q0",
+        "reads": [
+          "0",
+          "_"
+        ],
+        "next": "q_reject",
+        "writes": [
+          "0",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q1",
+        "reads": [
+          "1",
+          "_"
+        ],
+        "next": "q1",
+        "writes": [
+          "1",
+          "1"
+        ],
+        "moves": [
+          "R",
+          "R"
+        ]
+      },
+      {
+        "state": "q1",
+        "reads": [
+          "_",
+          "_"
+        ],
+        "next": "q_accept",
+        "writes": [
+          "_",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q1",
+        "reads": [
+          "+",
+          "_"
+        ],
+        "next": "q_reject",
+        "writes": [
+          "+",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q1",
+        "reads": [
+          "0",
+          "_"
+        ],
+        "next": "q_reject",
+        "writes": [
+          "0",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "E4_0n1n2n",
+    "name": "Decisor 0^n1^n2^n (3 cintas)",
+    "description": "Lenguaje no independiente de contexto (Tipo 0). Usa cintas 2 y 3 como contadores.",
+    "author": "Cristian Pescador",
+    "type": "multi",
+    "num_tapes": 3,
+    "Q": [
+      "q0",
+      "q_pre1",
+      "q1",
+      "q_pre2",
+      "q2",
+      "q_accept",
+      "q_reject"
+    ],
+    "Sigma": [
+      "0",
+      "1",
+      "2"
+    ],
+    "Gamma": [
+      "0",
+      "1",
+      "2",
+      "_"
+    ],
+    "blank": "_",
+    "q0": "q0",
+    "q_accept": "q_accept",
+    "q_reject": "q_reject",
+    "transitions": [
+      {
+        "state": "q0",
+        "reads": [
+          "0",
+          "_",
+          "_"
+        ],
+        "next": "q0",
+        "writes": [
+          "0",
+          "0",
+          "_"
+        ],
+        "moves": [
+          "R",
+          "R",
+          "S"
+        ]
+      },
+      {
+        "state": "q0",
+        "reads": [
+          "1",
+          "_",
+          "_"
+        ],
+        "next": "q_pre1",
+        "writes": [
+          "1",
+          "_",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "L",
+          "S"
+        ]
+      },
+      {
+        "state": "q0",
+        "reads": [
+          "2",
+          "_",
+          "_"
+        ],
+        "next": "q_reject",
+        "writes": [
+          "2",
+          "_",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q0",
+        "reads": [
+          "_",
+          "_",
+          "_"
+        ],
+        "next": "q_reject",
+        "writes": [
+          "_",
+          "_",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q_pre1",
+        "reads": [
+          "1",
+          "0",
+          "_"
+        ],
+        "next": "q1",
+        "writes": [
+          "1",
+          "0",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q_pre1",
+        "reads": [
+          "1",
+          "_",
+          "_"
+        ],
+        "next": "q_reject",
+        "writes": [
+          "1",
+          "_",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q1",
+        "reads": [
+          "1",
+          "0",
+          "_"
+        ],
+        "next": "q1",
+        "writes": [
+          "1",
+          "_",
+          "1"
+        ],
+        "moves": [
+          "R",
+          "L",
+          "R"
+        ]
+      },
+      {
+        "state": "q1",
+        "reads": [
+          "1",
+          "_",
+          "_"
+        ],
+        "next": "q_reject",
+        "writes": [
+          "1",
+          "_",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q1",
+        "reads": [
+          "2",
+          "_",
+          "_"
+        ],
+        "next": "q_pre2",
+        "writes": [
+          "2",
+          "_",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S",
+          "L"
+        ]
+      },
+      {
+        "state": "q1",
+        "reads": [
+          "2",
+          "0",
+          "_"
+        ],
+        "next": "q_reject",
+        "writes": [
+          "2",
+          "0",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q1",
+        "reads": [
+          "0",
+          "_",
+          "_"
+        ],
+        "next": "q_reject",
+        "writes": [
+          "0",
+          "_",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q1",
+        "reads": [
+          "_",
+          "_",
+          "_"
+        ],
+        "next": "q_reject",
+        "writes": [
+          "_",
+          "_",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q_pre2",
+        "reads": [
+          "2",
+          "_",
+          "1"
+        ],
+        "next": "q2",
+        "writes": [
+          "2",
+          "_",
+          "1"
+        ],
+        "moves": [
+          "S",
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q_pre2",
+        "reads": [
+          "2",
+          "_",
+          "_"
+        ],
+        "next": "q_reject",
+        "writes": [
+          "2",
+          "_",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q2",
+        "reads": [
+          "2",
+          "_",
+          "1"
+        ],
+        "next": "q2",
+        "writes": [
+          "2",
+          "_",
+          "_"
+        ],
+        "moves": [
+          "R",
+          "S",
+          "L"
+        ]
+      },
+      {
+        "state": "q2",
+        "reads": [
+          "2",
+          "_",
+          "_"
+        ],
+        "next": "q_reject",
+        "writes": [
+          "2",
+          "_",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q2",
+        "reads": [
+          "0",
+          "_",
+          "_"
+        ],
+        "next": "q_reject",
+        "writes": [
+          "0",
+          "_",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q2",
+        "reads": [
+          "1",
+          "_",
+          "_"
+        ],
+        "next": "q_reject",
+        "writes": [
+          "1",
+          "_",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q2",
+        "reads": [
+          "_",
+          "_",
+          "_"
+        ],
+        "next": "q_accept",
+        "writes": [
+          "_",
+          "_",
+          "_"
+        ],
+        "moves": [
+          "S",
+          "S",
+          "S"
+        ]
+      },
+      {
+        "state": "q2",
+        "reads": [
+          "_",
+          "_",
+          "1"
+        ],
+        "next": "q_reject",
+        "writes": [
+          "_",
+          "_",
+          "1"
+        ],
+        "moves": [
+          "S",
+          "S",
+          "S"
+        ]
+      }
+    ]
+  }
+]
