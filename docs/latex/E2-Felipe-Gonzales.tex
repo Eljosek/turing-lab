@@ -1,15 +1,35 @@
 % =====================================================================
-% PARTE 2 — Felipe Gonzales
-% DTM frente a NDTM + máquina E2 (palíndromos pares, monocinta)
+% E2 — Felipe Gonzales · Palíndromos pares ww^R (monocinta)
+% Documento independiente: compilar con pdflatex (dos veces).
 % =====================================================================
+\documentclass[12pt,a4paper]{article}
 
-\section{Máquinas deterministas y no deterministas, y máquina E2 (palíndromos)}
-\label{sec:felipe}
-\textbf{Responsable: Felipe Gonzales.} Esta sección define el determinismo frente al no
-determinismo, aclara por qué en máquinas de Turing no cambia el poder expresivo (a diferencia de
-los autómatas de pila ya vistos) y presenta el modelo completo de la máquina E2 con su evidencia.
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{xcolor}
+\usepackage{longtable,booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
 
-\subsection{Determinismo frente a no determinismo}
+\newcommand{\blank}{\ensuremath{\square}}
+
+\title{Proyecto teórico-práctico: Máquinas de Turing\\
+\large E2 --- Palíndromos pares $ww^R$ (monocinta)}
+\author{Felipe Gonzales \\ Grupo Octopus · Gramáticas y Lenguajes Formales}
+\date{Diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Tu parte del documento colaborativo}
+Transcribe las secciones 1 a 3 a tu parte del Google Docs, en orden, y reemplaza las dos
+figuras con tu captura real del simulador y tu diagrama dibujado a mano.
+
+\section{Máquinas deterministas y no deterministas}
 
 Una máquina es \textbf{determinista (DTM)} si para cada par (estado, símbolo leído) hay como máximo
 una transición aplicable: el cómputo es una línea recta, el paso siguiente está forzado. Es
@@ -24,7 +44,7 @@ la mitad). \textbf{En máquinas de Turing, DTM y NDTM reconocen exactamente los 
 toda NDTM se simula con una DTM que explora el árbol por anchura (BFS). La diferencia es de eficiencia,
 no de potencia; la simulación puede costar tiempo exponencial.
 
-\subsection{Modelo formal de la máquina E2}
+\section{Modelo formal de la máquina E2}
 
 La máquina E2 reconoce palíndromos pares $ww^R$ sobre $\{0,1\}$: marca el primer símbolo sin marcar
 con $X$, va al extremo derecho saltando las $X$ ya emparejadas, comprueba que el último símbolo sin
@@ -76,7 +96,7 @@ $q_{\mathit{back}}$ & $\blank$ & $\blank$ & $R$ & $q_0$ \\
 \end{longtable}
 \end{center}
 
-\subsection{Evidencia del simulador (E2)}
+\section{Evidencia del simulador}
 
 \begin{center}
 \begin{tabular}{llll}
@@ -91,11 +111,11 @@ Entrada & Resultado & Pasos & Lectura \\
 \end{tabular}
 \end{center}
 
-Traza inicial de \texttt{0110}: \texttt{q0} lee $0$ → escribe $X$, avanza $R$ (``marco la izquierda'');
-el control va al extremo derecho; $q_{\mathit{check0}}$ salta la derecha ya marcada, lee $0$ → escribe
-$X$ y vuelve con $q_{\mathit{back}}$ (``emparejo los extremos''). El ciclo compara el siguiente par
-hasta vaciar la cinta. Con \texttt{0011} la primera comparación ya falla: se lee $0$ a la izquierda y
-$1$ a la derecha, y la máquina rechaza en 6 pasos.
+Traza inicial de \texttt{0110}: \texttt{q0} lee $1$ $\to$ escribe $X$, avanza $R$ (``marco la
+izquierda''); el control va al extremo derecho; $q_{\mathit{check1}}$ salta la derecha ya marcada, lee
+$1$ $\to$ escribe $X$ y vuelve con $q_{\mathit{back}}$ (``emparejo los extremos''). El ciclo compara el
+siguiente par hasta vaciar la cinta. Con \texttt{0011} la primera comparación ya falla y la máquina
+rechaza en 6 pasos. La traza completa está en el informe de simulaciones del proyecto.
 
 \begin{figure}[h]
 \centering
@@ -111,10 +131,10 @@ $1$ a la derecha, y la máquina rechaza en 6 pasos.
 \label{fig:e2-diag}
 \end{figure}
 
-\subsection{Guía de transcripción (Felipe)}
-Transcribe en este orden: (1) definiciones de DTM y NDTM con el árbol y la aceptación existencial,
-(2) el contraste AFN$\equiv$AFD frente a APD$\subsetneq$APND y la equivalencia DTM$\equiv$NDTM por BFS,
-(3) el modelo E2 completo con la Tabla~\ref{tab:e2}, explicando por qué $q_{\mathit{check}}$ salta las $X$,
-(4) los cuatro casos con sus pasos y la traza de \texttt{0110} frente al rechazo rápido de \texttt{0011},
-(5) las Figuras~\ref{fig:e2-sim} y~\ref{fig:e2-diag} con material real. En el video, muestra la ida y
-vuelta del cabezal en el simulador mientras narras cada emparejamiento.
+\section*{Referencias de esta parte}
+\begin{itemize}
+\item Sipser, M. \textit{Introduction to the Theory of Computation}. 3.\textsuperscript{a} ed. Caps.~3--5.
+\item Hopcroft, J.~E.; Motwani, R.; Ullman, J.~D. \textit{Introduction to Automata Theory, Languages, and Computation}. 3.\textsuperscript{a} ed.
+\end{itemize}
+
+\end{document}

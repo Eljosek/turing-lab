@@ -1,30 +1,48 @@
 % =====================================================================
-% PARTE 1 — Darwin Tovar
-% Origen y fundamentos + definición formal + máquina E1 (a^n b^n, monocinta)
-% Transcribir al documento colaborativo en la sección que te corresponda.
+% E1 — Darwin Tovar · Reconocedor a^n b^n (monocinta)
+% Documento independiente: compilar con pdflatex (dos veces).
 % =====================================================================
+\documentclass[12pt,a4paper]{article}
 
-\section{Origen, definición formal y máquina E1 (\texorpdfstring{\(a^n b^n\)}{a^n b^n})}
-\label{sec:darwin}
-\textbf{Responsable: Darwin Tovar.} Esta sección cubre el origen histórico, la definición
-matemática de la máquina de Turing y el modelo completo de la máquina E1, con su evidencia
-de simulación.
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{xcolor}
+\usepackage{longtable,booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
 
-\subsection{Origen y fundamentos}
+\newcommand{\blank}{\ensuremath{\square}}
+
+\title{Proyecto teórico-práctico: Máquinas de Turing\\
+\large E1 --- Reconocedor $a^nb^n$ (monocinta)}
+\author{Darwin Tovar \\ Grupo Octopus · Gramáticas y Lenguajes Formales}
+\date{Diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Tu parte del documento colaborativo}
+Transcribe las secciones 1 a 4 a tu parte del Google Docs, en orden, y reemplaza las dos
+figuras con tu captura real del simulador y tu diagrama dibujado a mano.
+
+\section{Origen y fundamentos}
 
 El problema que originó la máquina de Turing fue el \textit{Entscheidungsproblem} de Hilbert (1928):
 ¿existe un procedimiento mecánico y general que decida si una fórmula de primer orden es un teorema?
-Gödel (1931) demostró que todo sistema expresivo contiene enunciados indecidibles dentro del sistema,
-pero faltaba definir con precisión qué significa ``procedimiento mecánico''.
+Gödel (1931) demostró que todo sistema expresivo contiene enunciados indecidibles dentro del sistema.
 
-Turing (1936, \textit{On Computable Numbers}) propuso un modelo mínimo: una cinta infinita en ambas
-direcciones, un cabezal que lee, escribe y se desplaza una celda, y un control con un número finito de
-estados. Con ese modelo demostró que el \textit{Entscheidungsproblem} no tiene solución y que toda
-función intuitivamente computable se describe con su máquina. Church llegó el mismo año a la misma
-conclusión por otro camino (cálculo lambda): la coincidencia se conoce como la
+Turing (1936, \textit{On Computable Numbers}) definió qué significa ``computar'' con un modelo mínimo:
+una cinta infinita en ambas direcciones, un cabezal que lee, escribe y se desplaza una celda, y un
+control con un número finito de estados. Con ese modelo demostró que el \textit{Entscheidungsproblem}
+no tiene solución y que toda función intuitivamente computable se describe con su máquina. Church llegó
+el mismo año a la misma conclusión por otro camino (cálculo lambda): la coincidencia se conoce como la
 \textbf{tesis de Church-Turing}.
 
-\subsection{Definición matemática y componentes}
+\section{Definición matemática y componentes}
 
 Una máquina de Turing determinista monocinta es la 7-tupla
 \begin{equation}
@@ -41,13 +59,14 @@ que se lee: estando en $q$ y leyendo $a$, se escribe $b$, se avanza en direcció
 
 Una \textbf{configuración} es el estado completo en un instante (estado, contenido de la cinta,
 posición del cabezal). Un \textbf{cómputo} es la cadena de configuraciones desde la inicial. La máquina
-\textbf{acepta} si llega a $q_{\mathit{accept}}$, \textbf{rechaza} si llega a $q_{\mathit{reject}}$ o se queda
-sin transición, y \textbf{no para} si repite configuraciones (el simulador avisa con un límite de pasos).
+\textbf{acepta} si llega a $q_{\mathit{accept}}$, \textbf{rechaza} si llega a $q_{\mathit{reject}}$ o se
+queda sin transición, y \textbf{no para} si repite configuraciones (el simulador avisa con un límite de
+pasos).
 
-\subsection{Modelo formal de la máquina E1}
+\section{Modelo formal de la máquina E1}
 
-La máquina E1 reconoce el lenguaje $\{a^n b^n \mid n \geq 1\}$: primero marca cada $a$ con $X$,
-busca la primera $b$ sin marcar y la marca con $Y$, regresa a la izquierda y repite. Cuando ya no
+La máquina E1 reconoce el lenguaje $\{a^n b^n \mid n \geq 1\}$: marca la primera $a$ sin marcar con
+$X$, busca la primera $b$ sin marcar y la marca con $Y$, regresa a la izquierda y repite. Cuando ya no
 quedan $a$, verifica que solo queden $Y$ y acepta. Es el ejemplo clásico de lenguaje no regular
 (Tipo~2) que ningún autómata finito reconoce.
 
@@ -93,7 +112,7 @@ $q_3$ & $X$ & $X$ & $S$ & $q_{\mathit{reject}}$ \\
 \end{longtable}
 \end{center}
 
-\subsection{Evidencia del simulador (E1)}
+\section{Evidencia del simulador}
 
 Casos verificados con el motor formal (pasos contados por la traza real):
 
@@ -110,15 +129,15 @@ Entrada & Resultado & Pasos & Lectura \\
 \end{tabular}
 \end{center}
 
-Traza inicial de \texttt{aabb} (el informe completo está en \texttt{INFORME\_SIMULACIONES.html}):
-\texttt{q0} lee $a$ → escribe $X$, avanza $R$, pasa a \texttt{q1} (``marco la primera $a$'');
-\texttt{q1} lee $a$ → avanza $R$ (``busco la primera $b$''); \texttt{q1} lee $b$ → escribe $Y$,
-avanza $L$, pasa a \texttt{q2} (``marco la primera $b$''); \texttt{q2} retrocede hasta la $X$ y
-vuelve a \texttt{q0}. El ciclo se repite hasta agotar los pares.
+Traza inicial de \texttt{aabb}: \texttt{q0} lee $a$ $\to$ escribe $X$, avanza $R$, pasa a \texttt{q1}
+(``marco la primera $a$''); \texttt{q1} lee $a$ $\to$ avanza $R$ (``busco la primera $b$''); \texttt{q1}
+lee $b$ $\to$ escribe $Y$, avanza $L$, pasa a \texttt{q2} (``marco la primera $b$''); \texttt{q2}
+retrocede hasta la $X$ y vuelve a \texttt{q0}. El ciclo se repite hasta agotar los pares. La traza
+completa está en el informe de simulaciones del proyecto.
 
 \begin{figure}[h]
 \centering
-\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E1-1: captura del simulador con \texttt{aabb} en el paso 5 (cinta \texttt{XaaYbb}, cabezal resaltado). Reemplazar por captura real. \vspace{1.2cm}}}
+\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E1-1: captura del simulador con \texttt{aabb} (cinta \texttt{XaaYbb}, cabezal resaltado). Reemplazar por captura real. \vspace{1.2cm}}}
 \caption{Simulación de E1 con \texttt{aabb}.}
 \label{fig:e1-sim}
 \end{figure}
@@ -130,9 +149,10 @@ vuelve a \texttt{q0}. El ciclo se repite hasta agotar los pares.
 \label{fig:e1-diag}
 \end{figure}
 
-\subsection{Guía de transcripción (Darwin)}
-Transcribe a tu sección del documento colaborativo, en este orden: (1) el párrafo de Hilbert--Gödel--Turing
-con tus palabras, (2) la 7-tupla con la Tabla de símbolos explicada, (3) la definición de configuración,
-cómputo y parada con el ejemplo de \texttt{aabb}, (4) el modelo E1 completo con la Tabla~\ref{tab:e1},
-(5) los cuatro casos con sus pasos y la traza inicial, (6) las Figuras~\ref{fig:e1-sim} y~\ref{fig:e1-diag}
-con sus capturas reales. En el video, explica E1 siguiendo exactamente esta sección.
+\section*{Referencias de esta parte}
+\begin{itemize}
+\item Turing, A.~M. \textit{On Computable Numbers}. Proc. London Math. Soc., 1936.
+\item Sipser, M. \textit{Introduction to the Theory of Computation}. 3.\textsuperscript{a} ed. Caps.~3--5.
+\end{itemize}
+
+\end{document}

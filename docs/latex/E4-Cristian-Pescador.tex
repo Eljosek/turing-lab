@@ -1,15 +1,36 @@
 % =====================================================================
-% PARTE 4 — Cristian Pescador
-% Jerarquía de Chomsky + máquina E4 (0^n1^n2^n, 3 cintas) + conclusiones
+% E4 — Cristian Pescador · Decisor 0^n1^n2^n (3 cintas) + conclusiones
+% Documento independiente: compilar con pdflatex (dos veces).
 % =====================================================================
+\documentclass[12pt,a4paper]{article}
 
-\section{Jerarquía de Chomsky, máquina E4 (\texorpdfstring{\(0^n1^n2^n\)}{0^n1^n2^n}) y conclusiones}
-\label{sec:cristian}
-\textbf{Responsable: Cristian Pescador.} Esta sección ubica las cuatro máquinas en la jerarquía de
-Chomsky, presenta el modelo completo de la máquina E4 (el caso que exige el nivel máximo) y cierra con
-las conclusiones del equipo.
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{xcolor}
+\usepackage{longtable,booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
 
-\subsection{La jerarquía y dónde cae cada máquina}
+\newcommand{\blank}{\ensuremath{\square}}
+
+\title{Proyecto teórico-práctico: Máquinas de Turing\\
+\large E4 --- Decisor $0^n1^n2^n$ (3 cintas) y conclusiones}
+\author{Cristian Pescador \\ Grupo Octopus · Gramáticas y Lenguajes Formales}
+\date{Diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Tu parte del documento colaborativo}
+Transcribe las secciones 1 a 3 a tu parte del Google Docs, en orden, y reemplaza las dos
+figuras con tu captura real del simulador y tus dibujos dibujados a mano. La bibliografía
+y las conclusiones cierran el documento del equipo.
+
+\section{Relación con la jerarquía de Chomsky}
 
 \begin{center}
 \small
@@ -25,15 +46,15 @@ Tipo & Gramáticas & Autómata & Ejemplos del proyecto \\
 \end{tabular}
 \end{center}
 
-E1 y E2 no son regulares (el lema de bombeo lo demuestra: ningún autómata finito cuenta sin cota), pero
-sí independientes del contexto: muestran el salto del Tipo~3 al Tipo~2. E3 es una función computable,
-no solo un lenguaje: muestra que la MT calcula. \textbf{E4 ($0^n1^n2^n$) no es independiente del
-contexto} (el lema de bombeo para LIC falla con tres conteos simultáneos): solo una MT (Tipo~0) lo
-decide. Es el ejemplo que justifica subir al nivel máximo. Y el límite del nivel máximo es el problema
-de halting: ninguna MT decide si otra MT cualquiera se detiene; por eso el simulador lleva límite de
-pasos y aviso de posible bucle.
+E1 y E2 no son regulares (el lema de bombeo lo demuestra: ningún autómata finito cuenta sin cota),
+pero sí independientes del contexto: muestran el salto del Tipo~3 al Tipo~2. E3 es una función
+computable, no solo un lenguaje: muestra que la MT calcula. \textbf{E4 ($0^n1^n2^n$) no es
+independiente del contexto} (el lema de bombeo para LIC falla con tres conteos simultáneos): solo
+una MT (Tipo~0) lo decide. Es el ejemplo que justifica subir al nivel máximo. Y el límite del nivel
+máximo es el problema de halting: ninguna MT decide si otra MT cualquiera se detiene; por eso el
+simulador lleva límite de pasos y aviso de posible bucle.
 
-\subsection{Modelo formal de la máquina E4}
+\section{Modelo formal de la máquina E4}
 
 La máquina E4 decide $\{0^n1^n2^n \mid n \geq 1\}$ con 3 cintas: la cinta 1 conserva la entrada, la
 cinta 2 cuenta los ceros y la cinta 3 cuenta los unos; luego los doses se comparan consumiendo la
@@ -44,7 +65,7 @@ cinta 3. Acepta si las tres fases consumen exactamente $n$ símbolos.
 Q &= \{q_0, q_{\mathit{pre1}}, q_1, q_{\mathit{pre2}}, q_2, q_{\mathit{accept}}, q_{\mathit{reject}}\} \\
 \Sigma &= \{0, 1, 2\}, \quad
 \Gamma = \{0, 1, 2, \blank\}, \quad
-q_0 = q_0, \quad F = \{q_{\mathit{accept}}, \quad k = 3
+q_0 = q_0, \quad F = \{q_{\mathit{accept}}\}, \quad k = 3
 \end{aligned}
 \end{equation}
 
@@ -81,7 +102,7 @@ $q_2$ & $\blank, \blank, 1$ & $\blank, \blank, 1$ & $S, S, S$ & $q_{\mathit{reje
 \end{longtable}
 \end{center}
 
-\subsection{Evidencia del simulador (E4)}
+\section{Evidencia del simulador}
 
 \begin{center}
 \begin{tabular}{llll}
@@ -99,7 +120,8 @@ Entrada & Resultado & Pasos & Lectura \\
 Traza de \texttt{001122}: $q_0$ copia los ceros a la cinta 2; $q_{\mathit{pre1}}$ posiciona el segundo
 cabezal; $q_1$ consume un cero de la cinta 2 por cada $1$ y cuenta un $1$ en la cinta 3;
 $q_{\mathit{pre2}}$ posiciona el tercer cabezal; $q_2$ consume un $1$ de la cinta 3 por cada $2$. Si
-alguna fase encuentra un símbolo inesperado o una cinta auxiliar no queda vacía al final, rechaza.
+alguna fase encuentra un símbolo inesperado o una cinta auxiliar no queda vacía al final, rechaza. La
+traza completa está en el informe de simulaciones del proyecto.
 
 \begin{figure}[h]
 \centering
@@ -115,7 +137,7 @@ alguna fase encuentra un símbolo inesperado o una cinta auxiliar no queda vací
 \label{fig:e4-diag}
 \end{figure}
 
-\subsection{Conclusiones del equipo}
+\section{Conclusiones del equipo}
 
 \textbf{Darwin:} la cinta ilimitada, aunque sea tan simple, supera todo lo que un autómata finito puede
 hacer; implementar $a^nb^n$ lo vuelve tangible. \textbf{Felipe:} el determinismo es una restricción de
@@ -135,12 +157,4 @@ del simulador.
 \bibitem{godel31} Gödel, K. \textit{Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I}. 1931.
 \end{thebibliography}
 
-\subsection{Guía de transcripción (Cristian)}
-Transcribe en este orden: (1) la tabla de los 4 niveles con la columna ``Ejemplos del proyecto'',
-(2) la ubicación de E1--E4 con el argumento del lema de bombeo para E2 y E4,
-(3) el problema de halting y por qué el simulador lleva límite de pasos,
-(4) el modelo E4 completo con la Tabla~\ref{tab:e4}, explicando el papel de cada cinta auxiliar,
-(5) los cuatro casos con sus pasos y la traza de \texttt{001122},
-(6) las Figuras~\ref{fig:e4-sim} y~\ref{fig:e4-diag} con material real,
-(7) las conclusiones y la bibliografía. En el video, cierra mostrando la exportación de la traza a
-Markdown y pegándola al documento en vivo.
+\end{document}

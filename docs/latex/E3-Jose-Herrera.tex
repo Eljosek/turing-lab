@@ -1,15 +1,35 @@
 % =====================================================================
-% PARTE 3 — Jose Herrera
-% Mono frente a multicinta + equivalencia + máquina E3 (suma unaria, 2 cintas)
+% E3 — Jose Herrera · Suma unaria 1^n+1^m (2 cintas)
+% Documento independiente: compilar con pdflatex (dos veces).
 % =====================================================================
+\documentclass[12pt,a4paper]{article}
 
-\section{Máquinas monocinta y multicinta, equivalencia y máquina E3 (suma)}
-\label{sec:jose}
-\textbf{Responsable: Jose Herrera.} Esta sección define la multicinta, demuestra la equivalencia
-computacional con la monocinta (misma potencia, distinto coste) y presenta el modelo completo de la
-máquina E3 con su evidencia.
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{xcolor}
+\usepackage{longtable,booktabs}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
 
-\subsection{Definiciones}
+\newcommand{\blank}{\ensuremath{\square}}
+
+\title{Proyecto teórico-práctico: Máquinas de Turing\\
+\large E3 --- Suma unaria $1^n+1^m$ (2 cintas)}
+\author{Jose Herrera \\ Grupo Octopus · Gramáticas y Lenguajes Formales}
+\date{Diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Tu parte del documento colaborativo}
+Transcribe las secciones 1 a 3 a tu parte del Google Docs, en orden, y reemplaza las dos
+figuras con tu captura real del simulador y tu diagrama dibujado a mano.
+
+\section{Máquinas monocinta y multicinta}
 
 La transición monocinta es $\delta(q, a) = (q', b, D)$. La multicinta con $k$ cintas es
 \begin{equation}
@@ -19,7 +39,7 @@ una regla por cinta: se lee una tupla, se escribe una tupla y cada cabezal se mu
 En el proyecto $k = 1$ (E1, E2), $k = 2$ (E3) y $k = 3$ (E4). La cinta 1 conserva la entrada; las
 demás son ``papel borrador'': copiar, contar en paralelo y separar entrada de resultado.
 
-\subsection{Equivalencia computacional}
+\section{Equivalencia computacional}
 
 \textbf{Teorema.} Toda máquina multicinta se simula con una monocinta y viceversa: reconocen los
 mismos lenguajes y computan las mismas funciones. La simulación estándar codifica las $k$ cintas en
@@ -28,10 +48,9 @@ tarda $t(n)$, la monocinta tarda $O(t(n)^2)$.
 
 Lectura para la sustentación: \textit{misma potencia, distinta eficiencia y comodidad}. El comparador
 del laboratorio lo vuelve medible: ejecuta la misma entrada en dos máquinas y cuenta los pasos de cada
-traza. Ejemplo típico del informe: E1 monocinta resuelve \texttt{aaabbb} en 25 pasos mientras E4
-tricinta resuelve \texttt{001122} en 11; el veredicto puede coincidir y el coste no.
+traza.
 
-\subsection{Modelo formal de la máquina E3}
+\section{Modelo formal de la máquina E3}
 
 La máquina E3 suma en unario: entrada $1^n + 1^m$ en la cinta 1, resultado $1^{n+m}$ en la cinta 2.
 Recorre de izquierda a derecha copiando cada $1$ y saltando el $+$ sin escribir. Es el ejemplo clásico
@@ -68,7 +87,7 @@ $q_1$ & $0, \blank$ & $0, \blank$ & $S, S$ & $q_{\mathit{reject}}$ \\
 \end{longtable}
 \end{center}
 
-\subsection{Evidencia del simulador (E3)}
+\section{Evidencia del simulador}
 
 \begin{center}
 \begin{tabular}{llll}
@@ -84,7 +103,8 @@ Entrada (cinta 1) & Resultado (cinta 2) & Pasos & Lectura \\
 
 Traza de \texttt{111+11}: cada $1$ de la cinta 1 produce un $1$ en la cinta 2 con ambos cabezales a la
 derecha; el $+$ se salta moviendo solo la cinta 1; al llegar al blanco con la cinta 2 intacta, acepta.
-La cinta 2 nunca se lee: es escritura pura, el caso más claro de para qué sirve una cinta auxiliar.
+La cinta 2 nunca se lee: es escritura pura, el caso más claro de para qué sirve una cinta auxiliar. La
+traza completa está en el informe de simulaciones del proyecto.
 
 \begin{figure}[h]
 \centering
@@ -100,10 +120,10 @@ La cinta 2 nunca se lee: es escritura pura, el caso más claro de para qué sirv
 \label{fig:e3-diag}
 \end{figure}
 
-\subsection{Guía de transcripción (Jose)}
-Transcribe en este orden: (1) la definición multicinta con la tupla y el papel de cada cinta,
-(2) el teorema de equivalencia con el coste $O(t(n)^2)$ y su lectura (``misma potencia, distinta
-eficiencia''), (3) el modelo E3 completo con la Tabla~\ref{tab:e3}, explicando por qué el $+$ se salta
-con $(R, S)$, (4) los tres casos con cintas finales y pasos, más la traza de \texttt{111+11},
-(5) las Figuras~\ref{fig:e3-sim} y~\ref{fig:e3-diag} con material real, incluyendo una medición del
-comparador. En el video, corre \texttt{111+11} paso a paso mostrando cómo la cinta 2 se llena sola.
+\section*{Referencias de esta parte}
+\begin{itemize}
+\item Sipser, M. \textit{Introduction to the Theory of Computation}. 3.\textsuperscript{a} ed. Caps.~3--5.
+\item Hopcroft, J.~E.; Motwani, R.; Ullman, J.~D. \textit{Introduction to Automata Theory, Languages, and Computation}. 3.\textsuperscript{a} ed.
+\end{itemize}
+
+\end{document}
