@@ -5,23 +5,43 @@
 
 **Stack:** Frontend `Vite + React + TypeScript + Framer Motion` · Backend `FastAPI + Pydantic + Uvicorn` · Diagramas en SVG puro (sin librerías de grafo)
 
+## Enlaces públicos
+
+| Recurso | Enlace |
+|---|---|
+| **Simulador** | https://eljosek.github.io/turing-lab/ |
+| **Informe de simulaciones** | https://eljosek.github.io/turing-lab/informe.html |
+| **Tablas de transición (Markdown)** | https://eljosek.github.io/turing-lab/TABLAS_DELTA.md |
+| **Código fuente** | https://github.com/Eljosek/turing-lab |
+
+El informe lo genera `backend/report.py` con el mismo motor formal que corre el simulador: cada traza
+publicada es el resultado real de ejecutar la máquina, no una transcripción manual.
+
 ## Estructura
 ```
 turing-lab/
   frontend/
-    src/App.tsx              Interfaz: Contexto histórico · Laboratorio · Los cuatro ejemplos
-    src/components/StateGraph.tsx   Diagrama de estados SVG interactivo y reordenable
-    src/lib/engine.ts        Motor de simulación en TypeScript (espejo del backend)
-    src/lib/graph.ts         Layout por niveles (BFS) + rutas de aristas y bucles
-    src/data/machines.json   Las 4 máquinas del equipo
+    src/App.tsx                       Interfaz: Contexto histórico · Laboratorio · Los cuatro ejemplos
+    src/components/StateGraph.tsx     Diagrama de estados SVG interactivo y reordenable
+    src/components/TuringDiagram.tsx  Esquema del modelo de Turing (1936) en SVG
+    src/components/TransitionPanel.tsx Transiciones en tres vistas: por estados, matriz y formal
+    src/lib/engine.ts                 Motor de simulación en TypeScript (espejo del backend)
+    src/lib/graph.ts                  Layout por niveles (BFS) + rutas de aristas y bucles
+    src/data/machines.json            Las 4 máquinas del equipo
   backend/
-    app/models.py            Modelos Pydantic (mono y multicinta)
-    app/engine.py            Motor formal + validación de la 7-tupla
-    app/examples.py          Definición de las 4 máquinas
-    app/main.py              API REST
-    test_all.py              14 casos de prueba (acepta / rechaza)
-  docs/                      Estructura del documento y guiones del video
-  PROMPTS.md                 Prompts de IA usados + refinamientos
+    app/models.py                     Modelos Pydantic (mono y multicinta)
+    app/engine.py                     Motor formal + validación de la 7-tupla
+    app/examples.py                   Definición de las 4 máquinas
+    app/main.py                       API REST
+    test_all.py                       14 casos de prueba (acepta / rechaza)
+    report.py                         Genera el informe HTML y las tablas en Markdown
+  api/                                Adaptador serverless (Mangum) para /api/* en Vercel
+  docs/                               Informe, tablas, estructura del documento, guiones, checklist
+  scripts/publish-pages.ps1           Publica el frontend en la rama gh-pages
+  .github/workflows/ci.yml            Pruebas + informe + publicación automática
+  vercel.json                         Despliegue fullstack en Vercel
+  Dockerfile                          Imagen del backend para Railway / Render / Docker
+  PROMPTS.md                          Prompts de IA usados + refinamientos
 ```
 
 ## Puesta en marcha
@@ -45,6 +65,7 @@ Abre `http://127.0.0.1:5173`. Si el backend no está levantado, el frontend func
 ```powershell
 cd turing-lab/backend
 py test_all.py     # 14 casos: todos deben imprimir OK
+py report.py       # regenera docs/INFORME_SIMULACIONES.html y docs/TABLAS_DELTA.md
 ```
 | Máquina | Casos probados |
 |---|---|
@@ -95,6 +116,31 @@ Estética editorial técnica: fondo tinta, acento latón, display serif (Instrum
 | POST | `/api/machines/validate` | Valida la 7-tupla de una máquina |
 | POST | `/api/simulate/run` | Ejecuta y devuelve la traza con explicación |
 | POST | `/api/compare` | Compara coste en pasos de dos máquinas |
+
+## Despliegue
+
+**GitHub Pages (activo).** El frontend se publica en la rama `gh-pages`. El workflow
+`.github/workflows/ci.yml` corre en cada `push` a `main`: ejecuta las 14 pruebas, regenera el informe,
+reconstruye el frontend y publica ambos. Para publicarlo a mano:
+
+```powershell
+powershell -File scripts/publish-pages.ps1
+```
+
+**La API en un servidor público.** El backend ya viene preparado para desplegarse como función
+serverless (adaptador Mangum en `api/`, `vercel.json` en la raíz) o como contenedor (`Dockerfile`):
+
+```bash
+# Vercel (frontend + API en un solo proyecto)
+vercel --prod
+
+# o solo la API, en Railway / Render / Fly
+docker build -t turing-lab-api .
+```
+
+Sin backend desplegado, el simulador funciona igual: usa el motor de TypeScript, que implementa el
+mismo formalismo. El indicador de la cabecera dice en qué modo está (`API FastAPI verificada` o
+`motor local`).
 
 ## Definición formal implementada
 `M = (Q, Σ, Γ, δ, q₀, □, F)` con `□ = _`.
