@@ -1,4 +1,5 @@
 % PARTE 4 — Cristian Pescador · Chomsky + E4 + conclusiones
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{AQUÍ EMPIEZA TU PARTE, CRISTIAN.} Transcribe al documento colaborativo todo lo que sigue, en orden, hasta la marca \textit{Fin de la Parte 4}. Reemplaza las dos figuras con tu captura real y tus dibujos dibujados a mano. La bibliografía y las conclusiones cierran el documento del equipo.}}
 \section{Relación con la jerarquía de Chomsky}
 
 \begin{center}
@@ -89,22 +90,35 @@ Entrada & Resultado & Pasos & Lectura \\
 Traza de \texttt{001122}: $q_0$ copia los ceros a la cinta 2; $q_{\mathit{pre1}}$ posiciona el segundo
 cabezal; $q_1$ consume un cero de la cinta 2 por cada $1$ y cuenta un $1$ en la cinta 3;
 $q_{\mathit{pre2}}$ posiciona el tercer cabezal; $q_2$ consume un $1$ de la cinta 3 por cada $2$. Si
-alguna fase encuentra un símbolo inesperado o una cinta auxiliar no queda vacía al final, rechaza. La
-traza completa está en el informe de simulaciones del proyecto.
+alguna fase encuentra un símbolo inesperado o una cinta auxiliar no queda vacía al final, rechaza.
 
 \begin{figure}[h]
 \centering
-\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E4-1: captura del simulador con \texttt{001122} (3 cintas: entrada, contador de ceros, contador de unos). Reemplazar por captura real. \vspace{1.2cm}}}
-\caption{Simulación de E4 con \texttt{001122}.}
+\includegraphics[width=\linewidth]{img/e4-sim.jpg}
+\caption{Simulación de E4 con \texttt{001122}: las tres cintas visibles (entrada, contador de ceros con \texttt{00}, contador de unos vacío) y la transición $q_{\mathit{pre}1} \to q_1$ activa (captura del simulador desplegado).}
 \label{fig:e4-sim}
 \end{figure}
 
 \begin{figure}[h]
 \centering
-\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E4-2: pirámide de Chomsky con E1--E4 ubicados + diagrama de 3 cintas dibujado a mano. Reemplazar por los dibujos validados contra la Tabla~\ref{tab:e4}. \vspace{1.2cm}}}
-\caption{Pirámide de Chomsky y diagrama de E4 (dibujos propios).}
+\includegraphics[width=\linewidth]{img/e4-diag.jpg}
+\caption{Diagrama de estados interactivo de E4 durante la simulación (fragmento con el camino activo $q_0 \to q_{\mathit{pre}1}$ resaltado; el grafo completo tiene 7 estados). La pirámide de Chomsky y el diagrama a mano para el documento se dibujan a partir de este, validados contra la Tabla~\ref{tab:e4}.}
 \label{fig:e4-diag}
 \end{figure}
+
+\section{Traza completa verificada}
+
+La siguiente tabla la generó el motor formal del proyecto (no es una transcripción manual):
+
+\input{trazas_e4}
+
+\section{Defensa en la sustentación (Cristian, 3 minutos)}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{¿Por qué $0^n1^n2^n$ no es independiente del contexto?} Porque exigiría contar tres bloques a la vez y el lema de bombeo para LIC demuestra que ninguna gramática independiente del contexto lo logra: al bombear se desbalancea al menos un bloque.
+\item \textbf{¿Qué hace cada cinta auxiliar?} La cinta 2 cuenta los ceros y la cinta 3 cuenta los unos; los doses se comparan consumiendo la cinta 3. Si alguna fase sobra o falta, rechaza: por eso hacen falta tres cintas.
+\item \textbf{¿Qué demuestra el halting y por qué el simulador lleva límite de pasos?} Que ninguna MT decide si otra MT cualquiera se detiene; el límite de pasos con aviso de posible bucle es la versión práctica de ese teorema dentro del simulador.
+\end{itemize}
 
 \section{Conclusiones del equipo}
 
@@ -125,3 +139,5 @@ del simulador.
 \bibitem{chomsky56} Chomsky, N. \textit{Three models for the description of language}. IRE Trans. Information Theory, 1956.
 \bibitem{godel31} Gödel, K. \textit{Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I}. 1931.
 \end{thebibliography}
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering \textit{--- Fin de la Parte 4 (Cristian). Lo anterior es exactamente lo que transcribes. ---}}}

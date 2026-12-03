@@ -1,4 +1,5 @@
 % PARTE 2 — Felipe Gonzales · DTM/NDTM + E2
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{AQUÍ EMPIEZA TU PARTE, FELIPE.} Transcribe al documento colaborativo todo lo que sigue, en orden, hasta la marca \textit{Fin de la Parte 2}. Reemplaza las dos figuras con tu captura real y tu diagrama dibujado a mano.}}
 \section{Máquinas deterministas y no deterministas}
 
 Una máquina es \textbf{determinista (DTM)} si para cada par (estado, símbolo leído) hay como máximo
@@ -81,28 +82,44 @@ Entrada & Resultado & Pasos & Lectura \\
 \end{tabular}
 \end{center}
 
-Traza inicial de \texttt{0110}: \texttt{q0} lee $1$ $\to$ escribe $X$, avanza $R$ (``marco la
-izquierda''); el control va al extremo derecho; $q_{\mathit{check1}}$ salta la derecha ya marcada, lee
-$1$ $\to$ escribe $X$ y vuelve con $q_{\mathit{back}}$ (``emparejo los extremos''). El ciclo compara el
-siguiente par hasta vaciar la cinta. Con \texttt{0011} la primera comparación ya falla y la máquina
-rechaza en 6 pasos. La traza completa está en el informe de simulaciones del proyecto.
+Traza inicial de \texttt{0110}: \texttt{q0} lee $0$ $\to$ escribe $X$, avanza $R$, pasa a
+\texttt{q1\_0} (``marco la izquierda''); el control va al extremo derecho; $q_{\mathit{check0}}$
+salta la derecha ya marcada, lee $0$ $\to$ escribe $X$ y vuelve con $q_{\mathit{back}}$ (``emparejo los
+extremos''). El ciclo compara el siguiente par hasta vaciar la cinta. Con \texttt{0011} la primera
+comparación ya falla (izquierda $0$ contra derecha $1$) y la máquina rechaza en 6 pasos.
 
 \begin{figure}[h]
 \centering
-\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E2-1: captura del simulador con \texttt{0110} (ida y vuelta del cabezal visible en la traza). Reemplazar por captura real. \vspace{1.2cm}}}
-\caption{Simulación de E2 con \texttt{0110}.}
+\includegraphics[width=\linewidth]{img/e2-sim.jpg}
+\caption{Simulación de E2 con \texttt{0110}: cinta \texttt{X110} en el paso 5, transición \texttt{q1\_0} activa y narrador en español (captura del simulador desplegado).}
 \label{fig:e2-sim}
 \end{figure}
 
 \begin{figure}[h]
 \centering
-\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E2-2: diagrama de estados de E2 dibujado a mano + árbol de cómputo con una rama aceptante y una bloqueada (aceptación existencial). Reemplazar por los dibujos validados contra la Tabla~\ref{tab:e2}. \vspace{1.2cm}}}
-\caption{Diagrama de E2 y árbol NDTM conceptual (dibujos propios).}
+\includegraphics[width=\linewidth]{img/e2-diag.jpg}
+\caption{Diagrama de estados interactivo de E2 durante la simulación (estados $q_0$, $q_{1\_0}$ y $q_{\mathit{check}0}$ resaltados en el camino activo). El árbol NDTM conceptual y el diagrama a mano para el documento se dibujan a partir de este, validados contra la Tabla~\ref{tab:e2}.}
 \label{fig:e2-diag}
 \end{figure}
+
+\section{Traza completa verificada}
+
+La siguiente tabla la generó el motor formal del proyecto (no es una transcripción manual):
+
+\input{trazas_e2}
+
+\section{Defensa en la sustentación (Felipe, 3 minutos)}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{¿Cómo acepta una máquina no determinista?} Basta que \textit{una} rama consuma toda la entrada y llegue a aceptar; las demás pueden bloquearse o rechazar. La aceptación es existencial, no unánime.
+\item \textbf{¿El no determinismo añade lenguajes en las MT?} No: toda NDTM se simula con una DTM que explora el árbol por anchura. La diferencia con los autómatas de pila es justo esa: allí el determinismo sí recorta la clase.
+\item \textbf{¿Por qué tu máquina va y vuelve en vez de adivinar el centro?} Porque es determinista y no ve el futuro: marca un extremo, viaja al otro extremo a comprobarlo y regresa. El viaje de ida y vuelta \textit{es} la demostración de que no necesita adivinar.
+\end{itemize}
 
 \section*{Referencias de esta parte}
 \begin{itemize}
 \item Sipser, M. \textit{Introduction to the Theory of Computation}. 3.\textsuperscript{a} ed. Caps.~3--5.
 \item Hopcroft, J.~E.; Motwani, R.; Ullman, J.~D. \textit{Introduction to Automata Theory, Languages, and Computation}. 3.\textsuperscript{a} ed.
 \end{itemize}
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering \textit{--- Fin de la Parte 2 (Felipe). Lo anterior es exactamente lo que transcribes. ---}}}

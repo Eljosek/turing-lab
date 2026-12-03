@@ -1,4 +1,5 @@
 % PARTE 1 — Darwin Tovar · Origen + definición + E1
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{AQUÍ EMPIEZA TU PARTE, DARWIN.} Transcribe al documento colaborativo todo lo que sigue, en orden, hasta la marca \textit{Fin de la Parte 1}. Reemplaza las dos figuras con tu captura real y tu diagrama dibujado a mano.}}
 \section{Origen y fundamentos}
 
 El problema que originó la máquina de Turing fue el \textit{Entscheidungsproblem} de Hilbert (1928):
@@ -94,7 +95,7 @@ Entrada & Resultado & Pasos & Lectura \\
 \texttt{aabb} & acepta & 13 & caso básico \\
 \texttt{aaabbb} & acepta & 25 & caso largo \\
 \texttt{aab} & rechaza & 8 & sobra una $a$ \\
-\texttt{abab} & rechaza & --- & orden incorrecto \\
+\texttt{abab} & rechaza & 5 & orden incorrecto \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -102,25 +103,41 @@ Entrada & Resultado & Pasos & Lectura \\
 Traza inicial de \texttt{aabb}: \texttt{q0} lee $a$ $\to$ escribe $X$, avanza $R$, pasa a \texttt{q1}
 (``marco la primera $a$''); \texttt{q1} lee $a$ $\to$ avanza $R$ (``busco la primera $b$''); \texttt{q1}
 lee $b$ $\to$ escribe $Y$, avanza $L$, pasa a \texttt{q2} (``marco la primera $b$''); \texttt{q2}
-retrocede hasta la $X$ y vuelve a \texttt{q0}. El ciclo se repite hasta agotar los pares. La traza
-completa está en el informe de simulaciones del proyecto.
+retrocede hasta la $X$ y vuelve a \texttt{q0}. El ciclo se repite hasta agotar los pares.
 
 \begin{figure}[h]
 \centering
-\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E1-1: captura del simulador con \texttt{aabb} (cinta \texttt{XaaYbb}, cabezal resaltado). Reemplazar por captura real. \vspace{1.2cm}}}
-\caption{Simulación de E1 con \texttt{aabb}.}
+\includegraphics[width=\linewidth]{img/e1-sim.jpg}
+\caption{Simulación de E1 con \texttt{aabb} en el paso 5: cinta \texttt{XaaYbb}, transición \texttt{q2} activa y narrador en español (captura del simulador desplegado).}
 \label{fig:e1-sim}
 \end{figure}
 
 \begin{figure}[h]
 \centering
-\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E1-2: diagrama de estados de E1 dibujado a mano (Excalidraw/draw.io). Reemplazar por el dibujo validado contra la Tabla~\ref{tab:e1}. \vspace{1.2cm}}}
-\caption{Diagrama de estados de E1 (dibujo propio, no generado por IA).}
+\includegraphics[width=\linewidth]{img/e1-diag.jpg}
+\caption{Diagrama de estados interactivo de E1 durante la simulación: el estado actual se resalta y la arista recorrida se ilumina. El diagrama a mano para el documento se dibuja a partir de este, validado contra la Tabla~\ref{tab:e1}.}
 \label{fig:e1-diag}
 \end{figure}
+
+\section{Traza completa verificada}
+
+La siguiente tabla la generó el motor formal del proyecto (no es una transcripción manual). Cada fila
+es una configuración del cómputo de \texttt{aabb}:
+
+\input{trazas_e1}
+
+\section{Defensa en la sustentación (Darwin, 3 minutos)}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{¿Qué es el símbolo blanco $\blank$?} Es la celda vacía de la cinta infinita; en el simulador se muestra como $\square$ y se almacena como \texttt{\_}. Todo lo que no se ha escrito es blanco.
+\item \textbf{¿Qué es una configuración?} El estado completo en un instante: estado actual, contenido de la cinta y posición del cabezal. La tabla anterior lista las 13 configuraciones del cómputo de \texttt{aabb}.
+\item \textbf{¿Por qué $a^nb^n$ no lo reconoce ningún autómata finito?} Porque habría que contar las $a$ sin cota y un autómata finito solo distingue un número fijo de situaciones: con una entrada bastante larga repite algún estado y pierde la cuenta.
+\end{itemize}
 
 \section*{Referencias de esta parte}
 \begin{itemize}
 \item Turing, A.~M. \textit{On Computable Numbers}. Proc. London Math. Soc., 1936.
 \item Sipser, M. \textit{Introduction to the Theory of Computation}. 3.\textsuperscript{a} ed. Caps.~3--5.
 \end{itemize}
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering \textit{--- Fin de la Parte 1 (Darwin). Lo anterior es exactamente lo que transcribes. ---}}}

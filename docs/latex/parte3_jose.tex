@@ -1,4 +1,5 @@
 % PARTE 3 — Jose Herrera · Mono/multi + equivalencia + E3
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\textbf{AQUÍ EMPIEZA TU PARTE, JOSE.} Transcribe al documento colaborativo todo lo que sigue, en orden, hasta la marca \textit{Fin de la Parte 3}. Reemplaza las dos figuras con tu captura real y tu diagrama dibujado a mano.}}
 \section{Máquinas monocinta y multicinta}
 
 La transición monocinta es $\delta(q, a) = (q', b, D)$. La multicinta con $k$ cintas es
@@ -18,7 +19,8 @@ tarda $t(n)$, la monocinta tarda $O(t(n)^2)$.
 
 Lectura para la sustentación: \textit{misma potencia, distinta eficiencia y comodidad}. El comparador
 del laboratorio lo vuelve medible: ejecuta la misma entrada en dos máquinas y cuenta los pasos de cada
-traza.
+traza. Ejemplo medido: E1 monocinta resuelve \texttt{aaabbb} en 25 pasos mientras E4 tricinta resuelve
+\texttt{001122} en 11; el veredicto puede coincidir y el coste no.
 
 \section{Modelo formal de la máquina E3}
 
@@ -73,25 +75,40 @@ Entrada (cinta 1) & Resultado (cinta 2) & Pasos & Lectura \\
 
 Traza de \texttt{111+11}: cada $1$ de la cinta 1 produce un $1$ en la cinta 2 con ambos cabezales a la
 derecha; el $+$ se salta moviendo solo la cinta 1; al llegar al blanco con la cinta 2 intacta, acepta.
-La cinta 2 nunca se lee: es escritura pura, el caso más claro de para qué sirve una cinta auxiliar. La
-traza completa está en el informe de simulaciones del proyecto.
+La cinta 2 nunca se lee: es escritura pura, el caso más claro de para qué sirve una cinta auxiliar.
 
 \begin{figure}[h]
 \centering
-\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E3-1: captura del simulador con \texttt{111+11} (dos cintas sincronizadas, resultado \texttt{11111} en cinta 2). Reemplazar por captura real. \vspace{1.2cm}}}
-\caption{Simulación de E3 con \texttt{111+11}.}
+\includegraphics[width=\linewidth]{img/e3-sim.jpg}
+\caption{Simulación de E3 con \texttt{111+11}: las dos cintas avanzan sincronizadas, la cinta 2 ya acumula \texttt{1111} y el narrador describe cada paso (captura del simulador desplegado).}
 \label{fig:e3-sim}
 \end{figure}
 
 \begin{figure}[h]
 \centering
-\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E3-2: diagrama de 2 cintas dibujado a mano (cinta 1: entrada, cinta 2: resultado, cabezales independientes) + comparador mono frente a multi con conteo de pasos. Reemplazar por los dibujos validados contra la Tabla~\ref{tab:e3}. \vspace{1.2cm}}}
-\caption{Diagrama multicinta de E3 y comparador (dibujos propios).}
+\includegraphics[width=\linewidth]{img/e3-diag.jpg}
+\caption{Diagrama de estados interactivo de E3 durante la simulación (estado \texttt{q1} resaltado, arista recorrida iluminada). El diagrama a mano para el documento se dibuja a partir de este, validado contra la Tabla~\ref{tab:e3}.}
 \label{fig:e3-diag}
 \end{figure}
+
+\section{Traza completa verificada}
+
+La siguiente tabla la generó el motor formal del proyecto (no es una transcripción manual):
+
+\input{trazas_e3}
+
+\section{Defensa en la sustentación (Jose, 3 minutos)}
+
+\begin{itemize}[leftmargin=*]
+\item \textbf{¿Para qué sirve la segunda cinta si no se lee nunca?} Justamente para eso: es memoria de solo escritura donde se construye el resultado sin tocar la entrada. Separar lectura y escritura es la ventaja didáctica de la multicinta.
+\item \textbf{¿Cómo se demuestra la equivalencia mono $\leftrightarrow$ multi?} Simulando las $k$ cintas en una sola con pistas separadas y barriendo la zona usada en cada paso; el coste extra es cuadrático, pero el conjunto de lenguajes reconocidos es el mismo.
+\item \textbf{¿Por qué tu ejemplo es suma unaria y no binaria?} Porque la suma unaria se verifica de un vistazo (contar unos) y el programa queda en 8 reglas legibles; la binaria con acarreo oscurecería la idea central, que es la organización en dos cintas.
+\end{itemize}
 
 \section*{Referencias de esta parte}
 \begin{itemize}
 \item Sipser, M. \textit{Introduction to the Theory of Computation}. 3.\textsuperscript{a} ed. Caps.~3--5.
 \item Hopcroft, J.~E.; Motwani, R.; Ullman, J.~D. \textit{Introduction to Automata Theory, Languages, and Computation}. 3.\textsuperscript{a} ed.
 \end{itemize}
+
+\noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\centering \textit{--- Fin de la Parte 3 (Jose). Lo anterior es exactamente lo que transcribes. ---}}}

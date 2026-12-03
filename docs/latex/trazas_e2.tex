@@ -1,0 +1,37 @@
+\begin{center}
+\small
+\begin{longtable}{clllll}
+\toprule
+Paso & Estado & Lee & Escribe & Avanza & Pasa a \\
+\midrule
+\endhead
+0 & \texttt{q0} & 0 & X & \texttt{R} & \texttt{q1\_0} \\
+1 & \texttt{q1\_0} & 1 & 1 & \texttt{R} & \texttt{q1\_0} \\
+2 & \texttt{q1\_0} & 1 & 1 & \texttt{R} & \texttt{q1\_0} \\
+3 & \texttt{q1\_0} & 0 & 0 & \texttt{R} & \texttt{q1\_0} \\
+4 & \texttt{q1\_0} & $\square$ & $\square$ & \texttt{L} & \texttt{q\_check0} \\
+5 & \texttt{q\_check0} & 0 & X & \texttt{L} & \texttt{q\_back} \\
+6 & \texttt{q\_back} & 1 & 1 & \texttt{L} & \texttt{q\_back} \\
+7 & \texttt{q\_back} & 1 & 1 & \texttt{L} & \texttt{q\_back} \\
+8 & \texttt{q\_back} & X & X & \texttt{L} & \texttt{q\_back} \\
+9 & \texttt{q\_back} & $\square$ & $\square$ & \texttt{R} & \texttt{q0} \\
+10 & \texttt{q0} & X & X & \texttt{R} & \texttt{q0} \\
+11 & \texttt{q0} & 1 & X & \texttt{R} & \texttt{q1\_1} \\
+12 & \texttt{q1\_1} & 1 & 1 & \texttt{R} & \texttt{q1\_1} \\
+13 & \texttt{q1\_1} & X & X & \texttt{R} & \texttt{q1\_1} \\
+14 & \texttt{q1\_1} & $\square$ & $\square$ & \texttt{L} & \texttt{q\_check1} \\
+15 & \texttt{q\_check1} & X & X & \texttt{L} & \texttt{q\_check1} \\
+16 & \texttt{q\_check1} & 1 & X & \texttt{L} & \texttt{q\_back} \\
+17 & \texttt{q\_back} & X & X & \texttt{L} & \texttt{q\_back} \\
+18 & \texttt{q\_back} & X & X & \texttt{L} & \texttt{q\_back} \\
+19 & \texttt{q\_back} & $\square$ & $\square$ & \texttt{R} & \texttt{q0} \\
+20 & \texttt{q0} & X & X & \texttt{R} & \texttt{q0} \\
+21 & \texttt{q0} & X & X & \texttt{R} & \texttt{q0} \\
+22 & \texttt{q0} & X & X & \texttt{R} & \texttt{q0} \\
+23 & \texttt{q0} & X & X & \texttt{R} & \texttt{q0} \\
+24 & \texttt{q0} & $\square$ & $\square$ & \texttt{R} & \texttt{q\_accept} \\
+\bottomrule
+\caption{Traza completa de \texttt{0110} (acepta en 25 pasos).}
+\label{tab:traza-e2}
+\end{longtable}
+\end{center}

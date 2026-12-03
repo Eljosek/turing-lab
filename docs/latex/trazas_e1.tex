@@ -1,0 +1,25 @@
+\begin{center}
+\small
+\begin{longtable}{clllll}
+\toprule
+Paso & Estado & Lee & Escribe & Avanza & Pasa a \\
+\midrule
+\endhead
+0 & \texttt{q0} & a & X & \texttt{R} & \texttt{q1} \\
+1 & \texttt{q1} & a & a & \texttt{R} & \texttt{q1} \\
+2 & \texttt{q1} & b & Y & \texttt{L} & \texttt{q2} \\
+3 & \texttt{q2} & a & a & \texttt{L} & \texttt{q2} \\
+4 & \texttt{q2} & X & X & \texttt{R} & \texttt{q0} \\
+5 & \texttt{q0} & a & X & \texttt{R} & \texttt{q1} \\
+6 & \texttt{q1} & Y & Y & \texttt{R} & \texttt{q1} \\
+7 & \texttt{q1} & b & Y & \texttt{L} & \texttt{q2} \\
+8 & \texttt{q2} & Y & Y & \texttt{L} & \texttt{q2} \\
+9 & \texttt{q2} & X & X & \texttt{R} & \texttt{q0} \\
+10 & \texttt{q0} & Y & Y & \texttt{R} & \texttt{q3} \\
+11 & \texttt{q3} & Y & Y & \texttt{R} & \texttt{q3} \\
+12 & \texttt{q3} & $\square$ & $\square$ & \texttt{R} & \texttt{q\_accept} \\
+\bottomrule
+\caption{Traza completa de \texttt{aabb} (acepta en 13 pasos).}
+\label{tab:traza-e1}
+\end{longtable}
+\end{center}

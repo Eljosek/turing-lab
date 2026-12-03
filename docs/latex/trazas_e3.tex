@@ -1,0 +1,19 @@
+\begin{center}
+\small
+\begin{longtable}{clllll}
+\toprule
+Paso & Estado & Lee & Escribe & Avanza & Pasa a \\
+\midrule
+\endhead
+0 & \texttt{q0} & 1,$\square$ & 1,1 & \texttt{R,R} & \texttt{q0} \\
+1 & \texttt{q0} & 1,$\square$ & 1,1 & \texttt{R,R} & \texttt{q0} \\
+2 & \texttt{q0} & 1,$\square$ & 1,1 & \texttt{R,R} & \texttt{q0} \\
+3 & \texttt{q0} & +,$\square$ & +,$\square$ & \texttt{R,S} & \texttt{q1} \\
+4 & \texttt{q1} & 1,$\square$ & 1,1 & \texttt{R,R} & \texttt{q1} \\
+5 & \texttt{q1} & 1,$\square$ & 1,1 & \texttt{R,R} & \texttt{q1} \\
+6 & \texttt{q1} & $\square$,$\square$ & $\square$,$\square$ & \texttt{S,S} & \texttt{q\_accept} \\
+\bottomrule
+\caption{Traza completa de \texttt{111+11} (acepta en 7 pasos).}
+\label{tab:traza-e3}
+\end{longtable}
+\end{center}
