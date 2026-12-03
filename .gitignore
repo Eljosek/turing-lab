@@ -5,3 +5,4 @@ test_api.py
 node_modules/
 dist/
 .DS_Store
+.vercel

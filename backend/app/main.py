@@ -1,3 +1,10 @@
+"""
+API REST del simulador Turing Lab.
+
+Las rutas se registran dos veces: con el prefijo `/api` y sin él. Así el
+backend responde igual si Vercel lo enruta preservando la ruta original
+(`/api/health`) o si la sirve desde la raíz del servicio (`/health`).
+"""
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
@@ -16,6 +23,7 @@ app.add_middleware(
 
 
 @app.get("/api/health")
+@app.get("/health")
 def health():
     return {"ok": True, "service": "turing-lab"}
 
@@ -39,11 +47,13 @@ def index():
 
 
 @app.get("/api/machines")
+@app.get("/machines")
 def list_machines():
     return [m.model_dump() for m in ex.get_all()]
 
 
 @app.get("/api/machines/{mid}")
+@app.get("/machines/{mid}")
 def get_machine(mid: str):
     m = ex.get_by_id(mid)
     if not m:
@@ -58,11 +68,13 @@ class ValidateResp(BaseModel):
 
 
 @app.post("/api/machines/validate", response_model=ValidateResp)
+@app.post("/machines/validate", response_model=ValidateResp)
 def validate(m: MachineDefinition):
     return validate_machine(m)
 
 
 @app.post("/api/simulate/run", response_model=SimulateResponse)
+@app.post("/simulate/run", response_model=SimulateResponse)
 def run(req: SimulateRequest):
     machine = req.machine or (ex.get_by_id(req.machine_id) if req.machine_id else None)
     if machine is None:
@@ -83,6 +95,7 @@ class CompareReq(BaseModel):
 
 
 @app.post("/api/compare")
+@app.post("/compare")
 def compare(req: CompareReq):
     ma = ex.get_by_id(req.machine_id_a)
     mb = ex.get_by_id(req.machine_id_b)

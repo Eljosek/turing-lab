@@ -32,10 +32,9 @@ turing-lab/
     app/models.py                     Modelos Pydantic (mono y multicinta)
     app/engine.py                     Motor formal + validación de la 7-tupla
     app/examples.py                   Definición de las 4 máquinas
-    app/main.py                       API REST
+    app/main.py                       API REST (FastAPI)
     test_all.py                       14 casos de prueba (acepta / rechaza)
     report.py                         Genera el informe HTML y las tablas en Markdown
-  api/                                Adaptador serverless (Mangum) para /api/* en Vercel
   docs/                               Informe, tablas, estructura del documento, guiones, checklist
   scripts/publish-pages.ps1           Publica el frontend en la rama gh-pages
   .github/workflows/ci.yml            Pruebas + informe + publicación automática
@@ -127,14 +126,23 @@ reconstruye el frontend y publica ambos. Para publicarlo a mano:
 powershell -File scripts/publish-pages.ps1
 ```
 
-**La API en un servidor público.** El backend ya viene preparado para desplegarse como función
-serverless (adaptador Mangum en `api/`, `vercel.json` en la raíz) o como contenedor (`Dockerfile`):
+**La API en un servidor público.** El backend es una app FastAPI normal (`backend/app/main.py`) y
+`vercel.json` la publica como servicio propio junto al frontend, con rutas compartidas:
+
+```
+/api/*   ->  servicio "backend"  (FastAPI, entrypoint app.main:app)
+/*       ->  servicio "frontend" (Vite)
+```
+
+Vercel sirve FastAPI de forma nativa (ASGI), sin adaptadores. Para desplegar:
 
 ```bash
-# Vercel (frontend + API en un solo proyecto)
-vercel --prod
+vercel --prod        # frontend + API en un solo proyecto y un solo dominio
+```
 
-# o solo la API, en Railway / Render / Fly
+O como contenedor, para Railway / Render / Fly:
+
+```bash
 docker build -t turing-lab-api .
 ```
 
