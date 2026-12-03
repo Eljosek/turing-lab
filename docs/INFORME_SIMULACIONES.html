@@ -1,0 +1,589 @@
+<!doctype html><html lang='es'><head><meta charset='utf-8'>
+<meta name='viewport' content='width=device-width,initial-scale=1'>
+<title>Informe de simulaciones · Grupo Octopus</title><style>
+
+        :root{--bg:#0b0d13;--panel:#141824;--line:#2a3350;--txt:#edeff6;--mut:#8b93aa;
+        --brass:#d8a548;--teal:#56cfc0;--rose:#e2798f}
+        *{box-sizing:border-box}
+        body{margin:0;background:var(--bg);color:var(--txt);
+        font-family:Inter,'Segoe UI',system-ui,sans-serif;line-height:1.6}
+        .wrap{max-width:1080px;margin:0 auto;padding:34px 22px 70px}
+        h1{font-family:'EB Garamond',Georgia,serif;font-weight:400;font-size:38px;margin:0}
+        h2{font-family:'EB Garamond',Georgia,serif;font-weight:400;font-size:27px;margin:0 0 6px}
+        h3{font-size:16px;margin:22px 0 8px;color:var(--brass);font-weight:600}
+        .sub{color:var(--mut);margin:4px 0 26px}
+        .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;
+        padding:22px 26px;margin-bottom:20px}
+        .meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+        .meta span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;
+        font-family:'JetBrains Mono',monospace;font-size:12px;color:#c3c9da}
+        .meta i{font-style:italic;color:var(--brass);font-weight:700;margin-right:7px}
+        table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+        th,td{border:1px solid #232b44;padding:8px 11px;text-align:left}
+        th{background:#1b2136;font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+        td.mono{font-family:'JetBrains Mono',monospace}
+        .dg{width:100%;height:auto;background:#090b11;border:1px solid var(--line);
+        border-radius:10px;padding:10px;margin:8px 0}
+        .dg .nd rect{fill:#1a1f2e;stroke:#3b4358;stroke-width:1.5}
+        .dg .nd text{font-family:'JetBrains Mono',monospace;font-size:14px;fill:#c3c9da}
+        .dg .nd.start rect{stroke:#d8a548;stroke-width:2}
+        .dg .nd.acc rect{fill:rgba(86,207,192,.14);stroke:#56cfc0;stroke-width:2}
+        .dg .nd.acc text{fill:#56cfc0}
+        .dg .nd.rej rect{fill:rgba(226,121,143,.13);stroke:#e2798f;stroke-width:2}
+        .dg .nd.rej text{fill:#e2798f}
+        .dg .el{font-family:'JetBrains Mono',monospace;font-size:11px;fill:#8b93aa}
+        .case{border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:10px 0;
+        background:#0f1322}
+        .case h4{margin:0 0 4px;font-family:'JetBrains Mono',monospace;font-size:19px;color:var(--brass)}
+        .ok{color:var(--teal);font-weight:700} .bad{color:var(--rose);font-weight:700}
+        .trace{font-family:'JetBrains Mono',monospace;font-size:12.5px;width:100%;
+        border-collapse:collapse;margin-top:8px}
+        .trace td,.trace th{padding:6px 9px;border-color:#1e2540}
+        .trace td.hot{color:var(--brass)}
+        .foot{color:var(--mut);font-size:12.5px;text-align:center;margin-top:30px}
+        code{background:#0f1322;border:1px solid var(--line);border-radius:4px;padding:1px 6px}
+        
+</style></head><body><div class='wrap'>
+<h1>Informe de simulaciones</h1>
+<p class='sub'>Grupo Octopus &middot; Máquinas de Turing &middot; Gramáticas y Lenguajes Formales</p>
+<p class='sub'>Este informe lo genera el mismo motor formal que corre el simulador: cada traza listed below es el resultado real de ejecutar la máquina, no una transcripción manual.</p>
+<div class='card'>
+<h2>E1_anbn &mdash; Reconocedor a^n b^n (monocinta)</h2>
+<p class='sub'>Marca pares a/b con X/Y. Lenguaje no regular, Tipo 2. &middot; Responsable: <b>Darwin Tovar</b></p>
+<div class='meta'><span><i>Q</i>6 estados</span><span><i>&Sigma;</i>a b</span><span><i>&Gamma;</i>a b X Y _</span><span><i>q&#8320;</i>q0</span><span><i>&#9633;</i>blanco</span><span><i>&#9881;</i>válida</span></div>
+<h3>Diagrama de estados</h3>
+<svg viewBox="0 0 600 340" class="dg" role="img">
+<path d="M 154 147 Q 205 120 256 93" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="205" y="113" class="el" text-anchor="middle">a→X,R</text>
+<path d="M 110 170 Q 110 170 110 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="110" y="163" class="el" text-anchor="middle">X→X,R</text>
+<path d="M 160 170 Q 205 170 250 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="205" y="163" class="el" text-anchor="middle">Y→Y,R</text>
+<path d="M 154 193 Q 205 199 256 247" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="205" y="192" class="el" text-anchor="middle">b→b,S</text>
+<path d="M 154 193 Q 205 241 256 247" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="205" y="234" class="el" text-anchor="middle">_→_,S</text>
+<path d="M 300 70 Q 300 28 300 70" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="21" class="el" text-anchor="middle">a→a,R</text>
+<path d="M 300 70 Q 300 70 300 70" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="63" class="el" text-anchor="middle">X→X,R</text>
+<path d="M 300 70 Q 300 112 300 70" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="105" class="el" text-anchor="middle">Y→Y,R</text>
+<path d="M 348 83 Q 395 95 442 107" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="395" y="88" class="el" text-anchor="middle">b→Y,L</text>
+<path d="M 300 120 Q 300 170 300 220" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="163" class="el" text-anchor="middle">_→_,S</text>
+<path d="M 490 120 Q 490 78 490 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="490" y="71" class="el" text-anchor="middle">a→a,L</text>
+<path d="M 490 120 Q 490 120 490 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="490" y="113" class="el" text-anchor="middle">b→b,L</text>
+<path d="M 490 120 Q 490 162 490 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="490" y="155" class="el" text-anchor="middle">Y→Y,L</text>
+<path d="M 440 127 Q 300 145 160 163" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="138" class="el" text-anchor="middle">X→X,R</text>
+<path d="M 451 151 Q 395 195 339 239" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="395" y="188" class="el" text-anchor="middle">_→_,S</text>
+<path d="M 300 170 Q 300 170 300 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="163" class="el" text-anchor="middle">Y→Y,R</text>
+<path d="M 348 183 Q 395 195 442 207" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="395" y="188" class="el" text-anchor="middle">_→_,R</text>
+<path d="M 300 220 Q 300 178 300 220" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="171" class="el" text-anchor="middle">a→a,S</text>
+<path d="M 300 220 Q 300 220 300 220" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="213" class="el" text-anchor="middle">b→b,S</text>
+<path d="M 300 220 Q 300 262 300 220" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="255" class="el" text-anchor="middle">X→X,S</text>
+<g class="nd start"><rect x="58" y="149" width="104" height="42" rx="5"/><text x="110" y="176" text-anchor="middle">q0</text></g>
+<g class="nd"><rect x="248" y="49" width="104" height="42" rx="5"/><text x="300" y="76" text-anchor="middle">q1</text></g>
+<g class="nd"><rect x="438" y="99" width="104" height="42" rx="5"/><text x="490" y="126" text-anchor="middle">q2</text></g>
+<g class="nd"><rect x="248" y="149" width="104" height="42" rx="5"/><text x="300" y="176" text-anchor="middle">q3</text></g>
+<g class="nd acc"><rect x="438" y="199" width="104" height="42" rx="22"/><text x="490" y="226" text-anchor="middle">q_accept</text></g>
+<g class="nd rej"><rect x="248" y="249" width="104" height="42" rx="22"/><text x="300" y="276" text-anchor="middle">q_reject</text></g>
+</svg>
+<h3>Tabla de transiciones &delta;</h3><table><thead><tr><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th></tr></thead><tbody>
+<tr><td class='mono'>q0</td><td class='mono'>a</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1</td></tr>
+<tr><td class='mono'>q0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td></tr>
+<tr><td class='mono'>q0</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>R</td><td class='mono'>q3</td></tr>
+<tr><td class='mono'>q0</td><td class='mono'>b</td><td class='mono'>b</td><td class='mono'>S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q0</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q1</td><td class='mono'>a</td><td class='mono'>a</td><td class='mono'>R</td><td class='mono'>q1</td></tr>
+<tr><td class='mono'>q1</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1</td></tr>
+<tr><td class='mono'>q1</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>R</td><td class='mono'>q1</td></tr>
+<tr><td class='mono'>q1</td><td class='mono'>b</td><td class='mono'>Y</td><td class='mono'>L</td><td class='mono'>q2</td></tr>
+<tr><td class='mono'>q1</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q2</td><td class='mono'>a</td><td class='mono'>a</td><td class='mono'>L</td><td class='mono'>q2</td></tr>
+<tr><td class='mono'>q2</td><td class='mono'>b</td><td class='mono'>b</td><td class='mono'>L</td><td class='mono'>q2</td></tr>
+<tr><td class='mono'>q2</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>L</td><td class='mono'>q2</td></tr>
+<tr><td class='mono'>q2</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td></tr>
+<tr><td class='mono'>q2</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q3</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>R</td><td class='mono'>q3</td></tr>
+<tr><td class='mono'>q3</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>R</td><td class='mono'>q_accept</td></tr>
+<tr><td class='mono'>q3</td><td class='mono'>a</td><td class='mono'>a</td><td class='mono'>S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q3</td><td class='mono'>b</td><td class='mono'>b</td><td class='mono'>S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q3</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>S</td><td class='mono'>q_reject</td></tr>
+</tbody></table>
+<div class='case'>
+<h4>aabb &nbsp; <span class='ok'>resultado correcto: ACEPTA</span></h4>
+<p class='sub'>13 pasos &middot; Llego al estado de aceptacion. &middot; estado final <code>q_accept</code> &middot; cintas: <code>XXYY</code></p>
+<table class='trace'><thead><tr><th>#</th><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th><th>Explicación</th></tr></thead><tbody>
+<tr><td>0</td><td class='mono'>q0</td><td class='mono'>a</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q0 leo a, escribo X, me muevo a derecha (R) y paso al estado q1.</td></tr>
+<tr><td>1</td><td class='mono'>q1</td><td class='mono'>a</td><td class='mono'>a</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q1 leo a, escribo a, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>2</td><td class='mono'>q1</td><td class='mono'>b</td><td class='mono'>Y</td><td class='mono'>L</td><td class='mono'>q2</td><td>En q1 leo b, escribo Y, me muevo a izquierda (L) y paso al estado q2.</td></tr>
+<tr><td>3</td><td class='mono'>q2</td><td class='mono'>a</td><td class='mono'>a</td><td class='mono'>L</td><td class='mono'>q2</td><td>En q2 leo a, escribo a, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>4</td><td class='mono'>q2</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q2 leo X, escribo X, me muevo a derecha (R) y paso al estado q0.</td></tr>
+<tr><td>5</td><td class='mono'>q0</td><td class='mono'>a</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q0 leo a, escribo X, me muevo a derecha (R) y paso al estado q1.</td></tr>
+<tr><td>6</td><td class='mono'>q1</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q1 leo Y, escribo Y, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>7</td><td class='mono'>q1</td><td class='mono'>b</td><td class='mono'>Y</td><td class='mono'>L</td><td class='mono'>q2</td><td>En q1 leo b, escribo Y, me muevo a izquierda (L) y paso al estado q2.</td></tr>
+<tr><td>8</td><td class='mono'>q2</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>L</td><td class='mono'>q2</td><td>En q2 leo Y, escribo Y, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>9</td><td class='mono'>q2</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q2 leo X, escribo X, me muevo a derecha (R) y paso al estado q0.</td></tr>
+<tr><td>10</td><td class='mono'>q0</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>R</td><td class='mono'>q3</td><td>En q0 leo Y, escribo Y, me muevo a derecha (R) y paso al estado q3.</td></tr>
+<tr><td>11</td><td class='mono'>q3</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>R</td><td class='mono'>q3</td><td>En q3 leo Y, escribo Y, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>12</td><td class='mono'>q3</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>R</td><td class='mono'>q_accept</td><td>En q3 leo _, escribo _, me muevo a derecha (R) y paso al estado q_accept.</td></tr>
+</tbody></table></div>
+<div class='case'>
+<h4>aaabbb &nbsp; <span class='ok'>resultado correcto: ACEPTA</span></h4>
+<p class='sub'>25 pasos &middot; Llego al estado de aceptacion. &middot; estado final <code>q_accept</code> &middot; cintas: <code>XXXYYY</code></p>
+<table class='trace'><thead><tr><th>#</th><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th><th>Explicación</th></tr></thead><tbody>
+<tr><td>0</td><td class='mono'>q0</td><td class='mono'>a</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q0 leo a, escribo X, me muevo a derecha (R) y paso al estado q1.</td></tr>
+<tr><td>1</td><td class='mono'>q1</td><td class='mono'>a</td><td class='mono'>a</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q1 leo a, escribo a, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>2</td><td class='mono'>q1</td><td class='mono'>a</td><td class='mono'>a</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q1 leo a, escribo a, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>3</td><td class='mono'>q1</td><td class='mono'>b</td><td class='mono'>Y</td><td class='mono'>L</td><td class='mono'>q2</td><td>En q1 leo b, escribo Y, me muevo a izquierda (L) y paso al estado q2.</td></tr>
+<tr><td>4</td><td class='mono'>q2</td><td class='mono'>a</td><td class='mono'>a</td><td class='mono'>L</td><td class='mono'>q2</td><td>En q2 leo a, escribo a, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>5</td><td class='mono'>q2</td><td class='mono'>a</td><td class='mono'>a</td><td class='mono'>L</td><td class='mono'>q2</td><td>En q2 leo a, escribo a, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>6</td><td class='mono'>q2</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q2 leo X, escribo X, me muevo a derecha (R) y paso al estado q0.</td></tr>
+<tr><td>7</td><td class='mono'>q0</td><td class='mono'>a</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q0 leo a, escribo X, me muevo a derecha (R) y paso al estado q1.</td></tr>
+<tr><td>8</td><td class='mono'>q1</td><td class='mono'>a</td><td class='mono'>a</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q1 leo a, escribo a, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>9</td><td class='mono'>q1</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q1 leo Y, escribo Y, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>10</td><td class='mono'>q1</td><td class='mono'>b</td><td class='mono'>Y</td><td class='mono'>L</td><td class='mono'>q2</td><td>En q1 leo b, escribo Y, me muevo a izquierda (L) y paso al estado q2.</td></tr>
+<tr><td>11</td><td class='mono'>q2</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>L</td><td class='mono'>q2</td><td>En q2 leo Y, escribo Y, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>12</td><td class='mono'>q2</td><td class='mono'>a</td><td class='mono'>a</td><td class='mono'>L</td><td class='mono'>q2</td><td>En q2 leo a, escribo a, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>13</td><td class='mono'>q2</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q2 leo X, escribo X, me muevo a derecha (R) y paso al estado q0.</td></tr>
+<tr><td>14</td><td class='mono'>q0</td><td class='mono'>a</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q0 leo a, escribo X, me muevo a derecha (R) y paso al estado q1.</td></tr>
+<tr><td>15</td><td class='mono'>q1</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q1 leo Y, escribo Y, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>16</td><td class='mono'>q1</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q1 leo Y, escribo Y, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>17</td><td class='mono'>q1</td><td class='mono'>b</td><td class='mono'>Y</td><td class='mono'>L</td><td class='mono'>q2</td><td>En q1 leo b, escribo Y, me muevo a izquierda (L) y paso al estado q2.</td></tr>
+<tr><td>18</td><td class='mono'>q2</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>L</td><td class='mono'>q2</td><td>En q2 leo Y, escribo Y, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>19</td><td class='mono'>q2</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>L</td><td class='mono'>q2</td><td>En q2 leo Y, escribo Y, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>20</td><td class='mono'>q2</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q2 leo X, escribo X, me muevo a derecha (R) y paso al estado q0.</td></tr>
+<tr><td>21</td><td class='mono'>q0</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>R</td><td class='mono'>q3</td><td>En q0 leo Y, escribo Y, me muevo a derecha (R) y paso al estado q3.</td></tr>
+<tr><td>22</td><td class='mono'>q3</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>R</td><td class='mono'>q3</td><td>En q3 leo Y, escribo Y, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>23</td><td class='mono'>q3</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>R</td><td class='mono'>q3</td><td>En q3 leo Y, escribo Y, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>24</td><td class='mono'>q3</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>R</td><td class='mono'>q_accept</td><td>En q3 leo _, escribo _, me muevo a derecha (R) y paso al estado q_accept.</td></tr>
+</tbody></table></div>
+<div class='case'>
+<h4>aab &nbsp; <span class='ok'>resultado correcto: RECHAZA</span></h4>
+<p class='sub'>8 pasos &middot; Llego al estado de rechazo. &middot; estado final <code>q_reject</code> &middot; cintas: <code>XXY</code></p>
+<table class='trace'><thead><tr><th>#</th><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th><th>Explicación</th></tr></thead><tbody>
+<tr><td>0</td><td class='mono'>q0</td><td class='mono'>a</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q0 leo a, escribo X, me muevo a derecha (R) y paso al estado q1.</td></tr>
+<tr><td>1</td><td class='mono'>q1</td><td class='mono'>a</td><td class='mono'>a</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q1 leo a, escribo a, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>2</td><td class='mono'>q1</td><td class='mono'>b</td><td class='mono'>Y</td><td class='mono'>L</td><td class='mono'>q2</td><td>En q1 leo b, escribo Y, me muevo a izquierda (L) y paso al estado q2.</td></tr>
+<tr><td>3</td><td class='mono'>q2</td><td class='mono'>a</td><td class='mono'>a</td><td class='mono'>L</td><td class='mono'>q2</td><td>En q2 leo a, escribo a, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>4</td><td class='mono'>q2</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q2 leo X, escribo X, me muevo a derecha (R) y paso al estado q0.</td></tr>
+<tr><td>5</td><td class='mono'>q0</td><td class='mono'>a</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q0 leo a, escribo X, me muevo a derecha (R) y paso al estado q1.</td></tr>
+<tr><td>6</td><td class='mono'>q1</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q1 leo Y, escribo Y, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>7</td><td class='mono'>q1</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>S</td><td class='mono'>q_reject</td><td>En q1 leo _: no cambio nada y paso al estado q_reject.</td></tr>
+</tbody></table></div>
+<div class='case'>
+<h4>abab &nbsp; <span class='ok'>resultado correcto: RECHAZA</span></h4>
+<p class='sub'>5 pasos &middot; Llego al estado de rechazo. &middot; estado final <code>q_reject</code> &middot; cintas: <code>XYab</code></p>
+<table class='trace'><thead><tr><th>#</th><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th><th>Explicación</th></tr></thead><tbody>
+<tr><td>0</td><td class='mono'>q0</td><td class='mono'>a</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1</td><td>En q0 leo a, escribo X, me muevo a derecha (R) y paso al estado q1.</td></tr>
+<tr><td>1</td><td class='mono'>q1</td><td class='mono'>b</td><td class='mono'>Y</td><td class='mono'>L</td><td class='mono'>q2</td><td>En q1 leo b, escribo Y, me muevo a izquierda (L) y paso al estado q2.</td></tr>
+<tr><td>2</td><td class='mono'>q2</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q2 leo X, escribo X, me muevo a derecha (R) y paso al estado q0.</td></tr>
+<tr><td>3</td><td class='mono'>q0</td><td class='mono'>Y</td><td class='mono'>Y</td><td class='mono'>R</td><td class='mono'>q3</td><td>En q0 leo Y, escribo Y, me muevo a derecha (R) y paso al estado q3.</td></tr>
+<tr><td>4</td><td class='mono'>q3</td><td class='mono'>a</td><td class='mono'>a</td><td class='mono'>S</td><td class='mono'>q_reject</td><td>En q3 leo a: no cambio nada y paso al estado q_reject.</td></tr>
+</tbody></table></div>
+</div>
+<div class='card'>
+<h2>E2_palindromo &mdash; Palindromos pares ww^R (monocinta)</h2>
+<p class='sub'>Compara extremos marcando con X. Ideal para ver el cabezal ir y volver. &middot; Responsable: <b>Felipe Gonzales</b></p>
+<div class='meta'><span><i>Q</i>8 estados</span><span><i>&Sigma;</i>0 1</span><span><i>&Gamma;</i>0 1 X _</span><span><i>q&#8320;</i>q0</span><span><i>&#9633;</i>blanco</span><span><i>&#9881;</i>válida</span></div>
+<h3>Diagrama de estados</h3>
+<svg viewBox="0 0 790 340" class="dg" role="img">
+<path d="M 110 170 Q 110 170 110 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="110" y="163" class="el" text-anchor="middle">X→X,R</text>
+<path d="M 154 147 Q 205 120 256 93" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="205" y="113" class="el" text-anchor="middle">0→X,R</text>
+<path d="M 160 170 Q 205 170 250 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="205" y="163" class="el" text-anchor="middle">1→X,R</text>
+<path d="M 154 193 Q 205 220 256 247" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="205" y="213" class="el" text-anchor="middle">_→_,R</text>
+<path d="M 300 70 Q 300 28 300 70" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="21" class="el" text-anchor="middle">0→0,R</text>
+<path d="M 300 70 Q 300 70 300 70" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="63" class="el" text-anchor="middle">1→1,R</text>
+<path d="M 300 70 Q 300 112 300 70" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="105" class="el" text-anchor="middle">X→X,R</text>
+<path d="M 348 83 Q 395 95 442 107" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="395" y="88" class="el" text-anchor="middle">_→_,L</text>
+<path d="M 300 170 Q 300 128 300 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="121" class="el" text-anchor="middle">0→0,R</text>
+<path d="M 300 170 Q 300 170 300 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="163" class="el" text-anchor="middle">1→1,R</text>
+<path d="M 300 170 Q 300 212 300 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="205" class="el" text-anchor="middle">X→X,R</text>
+<path d="M 348 183 Q 395 195 442 207" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="395" y="188" class="el" text-anchor="middle">_→_,L</text>
+<path d="M 490 120 Q 490 120 490 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="490" y="113" class="el" text-anchor="middle">X→X,L</text>
+<path d="M 540 120 Q 585 120 630 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="585" y="113" class="el" text-anchor="middle">0→X,L</text>
+<path d="M 534 143 Q 585 149 636 197" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="585" y="142" class="el" text-anchor="middle">1→1,S</text>
+<path d="M 534 143 Q 585 191 636 197" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="585" y="184" class="el" text-anchor="middle">_→_,S</text>
+<path d="M 490 220 Q 490 220 490 220" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="490" y="213" class="el" text-anchor="middle">X→X,L</text>
+<path d="M 534 197 Q 585 170 636 143" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="585" y="163" class="el" text-anchor="middle">1→X,L</text>
+<path d="M 540 220 Q 585 199 630 220" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="585" y="192" class="el" text-anchor="middle">0→0,S</text>
+<path d="M 540 220 Q 585 241 630 220" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="585" y="234" class="el" text-anchor="middle">_→_,S</text>
+<path d="M 680 120 Q 680 78 680 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="680" y="71" class="el" text-anchor="middle">0→0,L</text>
+<path d="M 680 120 Q 680 120 680 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="680" y="113" class="el" text-anchor="middle">1→1,L</text>
+<path d="M 680 120 Q 680 162 680 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="680" y="155" class="el" text-anchor="middle">X→X,L</text>
+<path d="M 630 124 Q 395 145 160 166" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="395" y="138" class="el" text-anchor="middle">_→_,R</text>
+<g class="nd start"><rect x="58" y="149" width="104" height="42" rx="5"/><text x="110" y="176" text-anchor="middle">q0</text></g>
+<g class="nd"><rect x="248" y="49" width="104" height="42" rx="5"/><text x="300" y="76" text-anchor="middle">q1_0</text></g>
+<g class="nd"><rect x="248" y="149" width="104" height="42" rx="5"/><text x="300" y="176" text-anchor="middle">q1_1</text></g>
+<g class="nd"><rect x="438" y="99" width="104" height="42" rx="5"/><text x="490" y="126" text-anchor="middle">q_check0</text></g>
+<g class="nd"><rect x="438" y="199" width="104" height="42" rx="5"/><text x="490" y="226" text-anchor="middle">q_check1</text></g>
+<g class="nd"><rect x="628" y="99" width="104" height="42" rx="5"/><text x="680" y="126" text-anchor="middle">q_back</text></g>
+<g class="nd acc"><rect x="248" y="249" width="104" height="42" rx="22"/><text x="300" y="276" text-anchor="middle">q_accept</text></g>
+<g class="nd rej"><rect x="628" y="199" width="104" height="42" rx="22"/><text x="680" y="226" text-anchor="middle">q_reject</text></g>
+</svg>
+<h3>Tabla de transiciones &delta;</h3><table><thead><tr><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th></tr></thead><tbody>
+<tr><td class='mono'>q0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td></tr>
+<tr><td class='mono'>q0</td><td class='mono'>0</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1_0</td></tr>
+<tr><td class='mono'>q0</td><td class='mono'>1</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1_1</td></tr>
+<tr><td class='mono'>q0</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>R</td><td class='mono'>q_accept</td></tr>
+<tr><td class='mono'>q1_0</td><td class='mono'>0</td><td class='mono'>0</td><td class='mono'>R</td><td class='mono'>q1_0</td></tr>
+<tr><td class='mono'>q1_0</td><td class='mono'>1</td><td class='mono'>1</td><td class='mono'>R</td><td class='mono'>q1_0</td></tr>
+<tr><td class='mono'>q1_0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1_0</td></tr>
+<tr><td class='mono'>q1_0</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>L</td><td class='mono'>q_check0</td></tr>
+<tr><td class='mono'>q1_1</td><td class='mono'>0</td><td class='mono'>0</td><td class='mono'>R</td><td class='mono'>q1_1</td></tr>
+<tr><td class='mono'>q1_1</td><td class='mono'>1</td><td class='mono'>1</td><td class='mono'>R</td><td class='mono'>q1_1</td></tr>
+<tr><td class='mono'>q1_1</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1_1</td></tr>
+<tr><td class='mono'>q1_1</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>L</td><td class='mono'>q_check1</td></tr>
+<tr><td class='mono'>q_check0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_check0</td></tr>
+<tr><td class='mono'>q_check0</td><td class='mono'>0</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_back</td></tr>
+<tr><td class='mono'>q_check0</td><td class='mono'>1</td><td class='mono'>1</td><td class='mono'>S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q_check0</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q_check1</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_check1</td></tr>
+<tr><td class='mono'>q_check1</td><td class='mono'>1</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_back</td></tr>
+<tr><td class='mono'>q_check1</td><td class='mono'>0</td><td class='mono'>0</td><td class='mono'>S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q_check1</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q_back</td><td class='mono'>0</td><td class='mono'>0</td><td class='mono'>L</td><td class='mono'>q_back</td></tr>
+<tr><td class='mono'>q_back</td><td class='mono'>1</td><td class='mono'>1</td><td class='mono'>L</td><td class='mono'>q_back</td></tr>
+<tr><td class='mono'>q_back</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_back</td></tr>
+<tr><td class='mono'>q_back</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>R</td><td class='mono'>q0</td></tr>
+</tbody></table>
+<div class='case'>
+<h4>0110 &nbsp; <span class='ok'>resultado correcto: ACEPTA</span></h4>
+<p class='sub'>25 pasos &middot; Llego al estado de aceptacion. &middot; estado final <code>q_accept</code> &middot; cintas: <code>XXXX</code></p>
+<table class='trace'><thead><tr><th>#</th><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th><th>Explicación</th></tr></thead><tbody>
+<tr><td>0</td><td class='mono'>q0</td><td class='mono'>0</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1_0</td><td>En q0 leo 0, escribo X, me muevo a derecha (R) y paso al estado q1_0.</td></tr>
+<tr><td>1</td><td class='mono'>q1_0</td><td class='mono'>1</td><td class='mono'>1</td><td class='mono'>R</td><td class='mono'>q1_0</td><td>En q1_0 leo 1, escribo 1, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>2</td><td class='mono'>q1_0</td><td class='mono'>1</td><td class='mono'>1</td><td class='mono'>R</td><td class='mono'>q1_0</td><td>En q1_0 leo 1, escribo 1, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>3</td><td class='mono'>q1_0</td><td class='mono'>0</td><td class='mono'>0</td><td class='mono'>R</td><td class='mono'>q1_0</td><td>En q1_0 leo 0, escribo 0, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>4</td><td class='mono'>q1_0</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>L</td><td class='mono'>q_check0</td><td>En q1_0 leo _, escribo _, me muevo a izquierda (L) y paso al estado q_check0.</td></tr>
+<tr><td>5</td><td class='mono'>q_check0</td><td class='mono'>0</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_check0 leo 0, escribo X, me muevo a izquierda (L) y paso al estado q_back.</td></tr>
+<tr><td>6</td><td class='mono'>q_back</td><td class='mono'>1</td><td class='mono'>1</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_back leo 1, escribo 1, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>7</td><td class='mono'>q_back</td><td class='mono'>1</td><td class='mono'>1</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_back leo 1, escribo 1, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>8</td><td class='mono'>q_back</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_back leo X, escribo X, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>9</td><td class='mono'>q_back</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q_back leo _, escribo _, me muevo a derecha (R) y paso al estado q0.</td></tr>
+<tr><td>10</td><td class='mono'>q0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q0 leo X, escribo X, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>11</td><td class='mono'>q0</td><td class='mono'>1</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1_1</td><td>En q0 leo 1, escribo X, me muevo a derecha (R) y paso al estado q1_1.</td></tr>
+<tr><td>12</td><td class='mono'>q1_1</td><td class='mono'>1</td><td class='mono'>1</td><td class='mono'>R</td><td class='mono'>q1_1</td><td>En q1_1 leo 1, escribo 1, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>13</td><td class='mono'>q1_1</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1_1</td><td>En q1_1 leo X, escribo X, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>14</td><td class='mono'>q1_1</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>L</td><td class='mono'>q_check1</td><td>En q1_1 leo _, escribo _, me muevo a izquierda (L) y paso al estado q_check1.</td></tr>
+<tr><td>15</td><td class='mono'>q_check1</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_check1</td><td>En q_check1 leo X, escribo X, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>16</td><td class='mono'>q_check1</td><td class='mono'>1</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_check1 leo 1, escribo X, me muevo a izquierda (L) y paso al estado q_back.</td></tr>
+<tr><td>17</td><td class='mono'>q_back</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_back leo X, escribo X, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>18</td><td class='mono'>q_back</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_back leo X, escribo X, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>19</td><td class='mono'>q_back</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q_back leo _, escribo _, me muevo a derecha (R) y paso al estado q0.</td></tr>
+<tr><td>20</td><td class='mono'>q0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q0 leo X, escribo X, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>21</td><td class='mono'>q0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q0 leo X, escribo X, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>22</td><td class='mono'>q0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q0 leo X, escribo X, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>23</td><td class='mono'>q0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q0 leo X, escribo X, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>24</td><td class='mono'>q0</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>R</td><td class='mono'>q_accept</td><td>En q0 leo _, escribo _, me muevo a derecha (R) y paso al estado q_accept.</td></tr>
+</tbody></table></div>
+<div class='case'>
+<h4>1001 &nbsp; <span class='ok'>resultado correcto: ACEPTA</span></h4>
+<p class='sub'>25 pasos &middot; Llego al estado de aceptacion. &middot; estado final <code>q_accept</code> &middot; cintas: <code>XXXX</code></p>
+<table class='trace'><thead><tr><th>#</th><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th><th>Explicación</th></tr></thead><tbody>
+<tr><td>0</td><td class='mono'>q0</td><td class='mono'>1</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1_1</td><td>En q0 leo 1, escribo X, me muevo a derecha (R) y paso al estado q1_1.</td></tr>
+<tr><td>1</td><td class='mono'>q1_1</td><td class='mono'>0</td><td class='mono'>0</td><td class='mono'>R</td><td class='mono'>q1_1</td><td>En q1_1 leo 0, escribo 0, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>2</td><td class='mono'>q1_1</td><td class='mono'>0</td><td class='mono'>0</td><td class='mono'>R</td><td class='mono'>q1_1</td><td>En q1_1 leo 0, escribo 0, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>3</td><td class='mono'>q1_1</td><td class='mono'>1</td><td class='mono'>1</td><td class='mono'>R</td><td class='mono'>q1_1</td><td>En q1_1 leo 1, escribo 1, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>4</td><td class='mono'>q1_1</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>L</td><td class='mono'>q_check1</td><td>En q1_1 leo _, escribo _, me muevo a izquierda (L) y paso al estado q_check1.</td></tr>
+<tr><td>5</td><td class='mono'>q_check1</td><td class='mono'>1</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_check1 leo 1, escribo X, me muevo a izquierda (L) y paso al estado q_back.</td></tr>
+<tr><td>6</td><td class='mono'>q_back</td><td class='mono'>0</td><td class='mono'>0</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_back leo 0, escribo 0, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>7</td><td class='mono'>q_back</td><td class='mono'>0</td><td class='mono'>0</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_back leo 0, escribo 0, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>8</td><td class='mono'>q_back</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_back leo X, escribo X, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>9</td><td class='mono'>q_back</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q_back leo _, escribo _, me muevo a derecha (R) y paso al estado q0.</td></tr>
+<tr><td>10</td><td class='mono'>q0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q0 leo X, escribo X, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>11</td><td class='mono'>q0</td><td class='mono'>0</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1_0</td><td>En q0 leo 0, escribo X, me muevo a derecha (R) y paso al estado q1_0.</td></tr>
+<tr><td>12</td><td class='mono'>q1_0</td><td class='mono'>0</td><td class='mono'>0</td><td class='mono'>R</td><td class='mono'>q1_0</td><td>En q1_0 leo 0, escribo 0, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>13</td><td class='mono'>q1_0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1_0</td><td>En q1_0 leo X, escribo X, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>14</td><td class='mono'>q1_0</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>L</td><td class='mono'>q_check0</td><td>En q1_0 leo _, escribo _, me muevo a izquierda (L) y paso al estado q_check0.</td></tr>
+<tr><td>15</td><td class='mono'>q_check0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_check0</td><td>En q_check0 leo X, escribo X, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>16</td><td class='mono'>q_check0</td><td class='mono'>0</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_check0 leo 0, escribo X, me muevo a izquierda (L) y paso al estado q_back.</td></tr>
+<tr><td>17</td><td class='mono'>q_back</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_back leo X, escribo X, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>18</td><td class='mono'>q_back</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_back leo X, escribo X, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>19</td><td class='mono'>q_back</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q_back leo _, escribo _, me muevo a derecha (R) y paso al estado q0.</td></tr>
+<tr><td>20</td><td class='mono'>q0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q0 leo X, escribo X, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>21</td><td class='mono'>q0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q0 leo X, escribo X, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>22</td><td class='mono'>q0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q0 leo X, escribo X, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>23</td><td class='mono'>q0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q0 leo X, escribo X, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>24</td><td class='mono'>q0</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>R</td><td class='mono'>q_accept</td><td>En q0 leo _, escribo _, me muevo a derecha (R) y paso al estado q_accept.</td></tr>
+</tbody></table></div>
+<div class='case'>
+<h4>0011 &nbsp; <span class='ok'>resultado correcto: RECHAZA</span></h4>
+<p class='sub'>6 pasos &middot; Llego al estado de rechazo. &middot; estado final <code>q_reject</code> &middot; cintas: <code>X011</code></p>
+<table class='trace'><thead><tr><th>#</th><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th><th>Explicación</th></tr></thead><tbody>
+<tr><td>0</td><td class='mono'>q0</td><td class='mono'>0</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1_0</td><td>En q0 leo 0, escribo X, me muevo a derecha (R) y paso al estado q1_0.</td></tr>
+<tr><td>1</td><td class='mono'>q1_0</td><td class='mono'>0</td><td class='mono'>0</td><td class='mono'>R</td><td class='mono'>q1_0</td><td>En q1_0 leo 0, escribo 0, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>2</td><td class='mono'>q1_0</td><td class='mono'>1</td><td class='mono'>1</td><td class='mono'>R</td><td class='mono'>q1_0</td><td>En q1_0 leo 1, escribo 1, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>3</td><td class='mono'>q1_0</td><td class='mono'>1</td><td class='mono'>1</td><td class='mono'>R</td><td class='mono'>q1_0</td><td>En q1_0 leo 1, escribo 1, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>4</td><td class='mono'>q1_0</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>L</td><td class='mono'>q_check0</td><td>En q1_0 leo _, escribo _, me muevo a izquierda (L) y paso al estado q_check0.</td></tr>
+<tr><td>5</td><td class='mono'>q_check0</td><td class='mono'>1</td><td class='mono'>1</td><td class='mono'>S</td><td class='mono'>q_reject</td><td>En q_check0 leo 1: no cambio nada y paso al estado q_reject.</td></tr>
+</tbody></table></div>
+<div class='case'>
+<h4>010 &nbsp; <span class='ok'>resultado correcto: RECHAZA</span></h4>
+<p class='sub'>16 pasos &middot; Llego al estado de rechazo. &middot; estado final <code>q_reject</code> &middot; cintas: <code>XXX</code></p>
+<table class='trace'><thead><tr><th>#</th><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th><th>Explicación</th></tr></thead><tbody>
+<tr><td>0</td><td class='mono'>q0</td><td class='mono'>0</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1_0</td><td>En q0 leo 0, escribo X, me muevo a derecha (R) y paso al estado q1_0.</td></tr>
+<tr><td>1</td><td class='mono'>q1_0</td><td class='mono'>1</td><td class='mono'>1</td><td class='mono'>R</td><td class='mono'>q1_0</td><td>En q1_0 leo 1, escribo 1, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>2</td><td class='mono'>q1_0</td><td class='mono'>0</td><td class='mono'>0</td><td class='mono'>R</td><td class='mono'>q1_0</td><td>En q1_0 leo 0, escribo 0, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>3</td><td class='mono'>q1_0</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>L</td><td class='mono'>q_check0</td><td>En q1_0 leo _, escribo _, me muevo a izquierda (L) y paso al estado q_check0.</td></tr>
+<tr><td>4</td><td class='mono'>q_check0</td><td class='mono'>0</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_check0 leo 0, escribo X, me muevo a izquierda (L) y paso al estado q_back.</td></tr>
+<tr><td>5</td><td class='mono'>q_back</td><td class='mono'>1</td><td class='mono'>1</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_back leo 1, escribo 1, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>6</td><td class='mono'>q_back</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_back</td><td>En q_back leo X, escribo X, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>7</td><td class='mono'>q_back</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q_back leo _, escribo _, me muevo a derecha (R) y paso al estado q0.</td></tr>
+<tr><td>8</td><td class='mono'>q0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td><td>En q0 leo X, escribo X, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>9</td><td class='mono'>q0</td><td class='mono'>1</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1_1</td><td>En q0 leo 1, escribo X, me muevo a derecha (R) y paso al estado q1_1.</td></tr>
+<tr><td>10</td><td class='mono'>q1_1</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1_1</td><td>En q1_1 leo X, escribo X, me muevo a derecha (R) y permanezco en el mismo estado.</td></tr>
+<tr><td>11</td><td class='mono'>q1_1</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>L</td><td class='mono'>q_check1</td><td>En q1_1 leo _, escribo _, me muevo a izquierda (L) y paso al estado q_check1.</td></tr>
+<tr><td>12</td><td class='mono'>q_check1</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_check1</td><td>En q_check1 leo X, escribo X, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>13</td><td class='mono'>q_check1</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_check1</td><td>En q_check1 leo X, escribo X, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>14</td><td class='mono'>q_check1</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>L</td><td class='mono'>q_check1</td><td>En q_check1 leo X, escribo X, me muevo a izquierda (L) y permanezco en el mismo estado.</td></tr>
+<tr><td>15</td><td class='mono'>q_check1</td><td class='mono'>&#9633;</td><td class='mono'>&#9633;</td><td class='mono'>S</td><td class='mono'>q_reject</td><td>En q_check1 leo _: no cambio nada y paso al estado q_reject.</td></tr>
+</tbody></table></div>
+</div>
+<div class='card'>
+<h2>E3_suma &mdash; Sumador unario (2 cintas)</h2>
+<p class='sub'>Cinta1: 1^n+1^m. Cinta2: 1^(n+m). Copia a la derecha saltando &#x27;+&#x27;. Ejemplo clasico multicinta. &middot; Responsable: <b>Jose Herrera</b></p>
+<div class='meta'><span><i>Q</i>4 estados</span><span><i>&Sigma;</i>1 +</span><span><i>&Gamma;</i>1 + _</span><span><i>q&#8320;</i>q0</span><span><i>&#9633;</i>blanco</span><span><i>&#9881;</i>válida</span></div>
+<h3>Diagrama de estados</h3>
+<svg viewBox="0 0 600 240" class="dg" role="img">
+<path d="M 110 120 Q 110 120 110 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="110" y="113" class="el" text-anchor="middle">1_→11</text>
+<path d="M 158 107 Q 205 95 252 83" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="205" y="88" class="el" text-anchor="middle">+_→+_</text>
+<path d="M 158 133 Q 205 124 252 157" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="205" y="117" class="el" text-anchor="middle">__→__</text>
+<path d="M 158 133 Q 205 166 252 157" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="205" y="159" class="el" text-anchor="middle">0_→0_</text>
+<path d="M 300 70 Q 300 70 300 70" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="63" class="el" text-anchor="middle">1_→11</text>
+<path d="M 348 83 Q 395 95 442 107" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="395" y="88" class="el" text-anchor="middle">__→__</text>
+<path d="M 300 120 Q 300 99 300 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="92" class="el" text-anchor="middle">+_→+_</text>
+<path d="M 300 120 Q 300 141 300 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="134" class="el" text-anchor="middle">0_→0_</text>
+<g class="nd start"><rect x="58" y="99" width="104" height="42" rx="5"/><text x="110" y="126" text-anchor="middle">q0</text></g>
+<g class="nd"><rect x="248" y="49" width="104" height="42" rx="5"/><text x="300" y="76" text-anchor="middle">q1</text></g>
+<g class="nd acc"><rect x="438" y="99" width="104" height="42" rx="22"/><text x="490" y="126" text-anchor="middle">q_accept</text></g>
+<g class="nd rej"><rect x="248" y="149" width="104" height="42" rx="22"/><text x="300" y="176" text-anchor="middle">q_reject</text></g>
+</svg>
+<h3>Tabla de transiciones &delta;</h3><table><thead><tr><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th></tr></thead><tbody>
+<tr><td class='mono'>q0</td><td class='mono'>1 _</td><td class='mono'>1 1</td><td class='mono'>R R</td><td class='mono'>q0</td></tr>
+<tr><td class='mono'>q0</td><td class='mono'>+ _</td><td class='mono'>+ _</td><td class='mono'>R S</td><td class='mono'>q1</td></tr>
+<tr><td class='mono'>q0</td><td class='mono'>_ _</td><td class='mono'>_ _</td><td class='mono'>S S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q0</td><td class='mono'>0 _</td><td class='mono'>0 _</td><td class='mono'>S S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q1</td><td class='mono'>1 _</td><td class='mono'>1 1</td><td class='mono'>R R</td><td class='mono'>q1</td></tr>
+<tr><td class='mono'>q1</td><td class='mono'>_ _</td><td class='mono'>_ _</td><td class='mono'>S S</td><td class='mono'>q_accept</td></tr>
+<tr><td class='mono'>q1</td><td class='mono'>+ _</td><td class='mono'>+ _</td><td class='mono'>S S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q1</td><td class='mono'>0 _</td><td class='mono'>0 _</td><td class='mono'>S S</td><td class='mono'>q_reject</td></tr>
+</tbody></table>
+<div class='case'>
+<h4>111+11 &nbsp; <span class='ok'>resultado correcto: ACEPTA</span></h4>
+<p class='sub'>7 pasos &middot; Llego al estado de aceptacion. &middot; estado final <code>q_accept</code> &middot; cintas: <code>111+11</code>, <code>11111</code></p>
+<table class='trace'><thead><tr><th>#</th><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th><th>Explicación</th></tr></thead><tbody>
+<tr><td>0</td><td class='mono'>q0</td><td class='mono'>1 _</td><td class='mono'>1 1</td><td class='mono'>R R</td><td class='mono'>q0</td><td>En q0 leo/escribo [cinta1 1→1 R, cinta2 _→1 R] y paso a q0.</td></tr>
+<tr><td>1</td><td class='mono'>q0</td><td class='mono'>1 _</td><td class='mono'>1 1</td><td class='mono'>R R</td><td class='mono'>q0</td><td>En q0 leo/escribo [cinta1 1→1 R, cinta2 _→1 R] y paso a q0.</td></tr>
+<tr><td>2</td><td class='mono'>q0</td><td class='mono'>1 _</td><td class='mono'>1 1</td><td class='mono'>R R</td><td class='mono'>q0</td><td>En q0 leo/escribo [cinta1 1→1 R, cinta2 _→1 R] y paso a q0.</td></tr>
+<tr><td>3</td><td class='mono'>q0</td><td class='mono'>+ _</td><td class='mono'>+ _</td><td class='mono'>R S</td><td class='mono'>q1</td><td>En q0 leo/escribo [cinta1 +→+ R, cinta2 _→_ S] y paso a q1.</td></tr>
+<tr><td>4</td><td class='mono'>q1</td><td class='mono'>1 _</td><td class='mono'>1 1</td><td class='mono'>R R</td><td class='mono'>q1</td><td>En q1 leo/escribo [cinta1 1→1 R, cinta2 _→1 R] y paso a q1.</td></tr>
+<tr><td>5</td><td class='mono'>q1</td><td class='mono'>1 _</td><td class='mono'>1 1</td><td class='mono'>R R</td><td class='mono'>q1</td><td>En q1 leo/escribo [cinta1 1→1 R, cinta2 _→1 R] y paso a q1.</td></tr>
+<tr><td>6</td><td class='mono'>q1</td><td class='mono'>_ _</td><td class='mono'>_ _</td><td class='mono'>S S</td><td class='mono'>q_accept</td><td>En q1 leo/escribo [cinta1 _→_ S, cinta2 _→_ S] y paso a q_accept.</td></tr>
+</tbody></table></div>
+<div class='case'>
+<h4>1+1 &nbsp; <span class='ok'>resultado correcto: ACEPTA</span></h4>
+<p class='sub'>4 pasos &middot; Llego al estado de aceptacion. &middot; estado final <code>q_accept</code> &middot; cintas: <code>1+1</code>, <code>11</code></p>
+<table class='trace'><thead><tr><th>#</th><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th><th>Explicación</th></tr></thead><tbody>
+<tr><td>0</td><td class='mono'>q0</td><td class='mono'>1 _</td><td class='mono'>1 1</td><td class='mono'>R R</td><td class='mono'>q0</td><td>En q0 leo/escribo [cinta1 1→1 R, cinta2 _→1 R] y paso a q0.</td></tr>
+<tr><td>1</td><td class='mono'>q0</td><td class='mono'>+ _</td><td class='mono'>+ _</td><td class='mono'>R S</td><td class='mono'>q1</td><td>En q0 leo/escribo [cinta1 +→+ R, cinta2 _→_ S] y paso a q1.</td></tr>
+<tr><td>2</td><td class='mono'>q1</td><td class='mono'>1 _</td><td class='mono'>1 1</td><td class='mono'>R R</td><td class='mono'>q1</td><td>En q1 leo/escribo [cinta1 1→1 R, cinta2 _→1 R] y paso a q1.</td></tr>
+<tr><td>3</td><td class='mono'>q1</td><td class='mono'>_ _</td><td class='mono'>_ _</td><td class='mono'>S S</td><td class='mono'>q_accept</td><td>En q1 leo/escribo [cinta1 _→_ S, cinta2 _→_ S] y paso a q_accept.</td></tr>
+</tbody></table></div>
+<div class='case'>
+<h4>11+111 &nbsp; <span class='ok'>resultado correcto: ACEPTA</span></h4>
+<p class='sub'>7 pasos &middot; Llego al estado de aceptacion. &middot; estado final <code>q_accept</code> &middot; cintas: <code>11+111</code>, <code>11111</code></p>
+<table class='trace'><thead><tr><th>#</th><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th><th>Explicación</th></tr></thead><tbody>
+<tr><td>0</td><td class='mono'>q0</td><td class='mono'>1 _</td><td class='mono'>1 1</td><td class='mono'>R R</td><td class='mono'>q0</td><td>En q0 leo/escribo [cinta1 1→1 R, cinta2 _→1 R] y paso a q0.</td></tr>
+<tr><td>1</td><td class='mono'>q0</td><td class='mono'>1 _</td><td class='mono'>1 1</td><td class='mono'>R R</td><td class='mono'>q0</td><td>En q0 leo/escribo [cinta1 1→1 R, cinta2 _→1 R] y paso a q0.</td></tr>
+<tr><td>2</td><td class='mono'>q0</td><td class='mono'>+ _</td><td class='mono'>+ _</td><td class='mono'>R S</td><td class='mono'>q1</td><td>En q0 leo/escribo [cinta1 +→+ R, cinta2 _→_ S] y paso a q1.</td></tr>
+<tr><td>3</td><td class='mono'>q1</td><td class='mono'>1 _</td><td class='mono'>1 1</td><td class='mono'>R R</td><td class='mono'>q1</td><td>En q1 leo/escribo [cinta1 1→1 R, cinta2 _→1 R] y paso a q1.</td></tr>
+<tr><td>4</td><td class='mono'>q1</td><td class='mono'>1 _</td><td class='mono'>1 1</td><td class='mono'>R R</td><td class='mono'>q1</td><td>En q1 leo/escribo [cinta1 1→1 R, cinta2 _→1 R] y paso a q1.</td></tr>
+<tr><td>5</td><td class='mono'>q1</td><td class='mono'>1 _</td><td class='mono'>1 1</td><td class='mono'>R R</td><td class='mono'>q1</td><td>En q1 leo/escribo [cinta1 1→1 R, cinta2 _→1 R] y paso a q1.</td></tr>
+<tr><td>6</td><td class='mono'>q1</td><td class='mono'>_ _</td><td class='mono'>_ _</td><td class='mono'>S S</td><td class='mono'>q_accept</td><td>En q1 leo/escribo [cinta1 _→_ S, cinta2 _→_ S] y paso a q_accept.</td></tr>
+</tbody></table></div>
+</div>
+<div class='card'>
+<h2>E4_0n1n2n &mdash; Decisor 0^n1^n2^n (3 cintas)</h2>
+<p class='sub'>Lenguaje no independiente de contexto (Tipo 0). Usa cintas 2 y 3 como contadores. &middot; Responsable: <b>Cristian Pescador</b></p>
+<div class='meta'><span><i>Q</i>7 estados</span><span><i>&Sigma;</i>0 1 2</span><span><i>&Gamma;</i>0 1 2 _</span><span><i>q&#8320;</i>q0</span><span><i>&#9633;</i>blanco</span><span><i>&#9881;</i>válida</span></div>
+<h3>Diagrama de estados</h3>
+<svg viewBox="0 0 1170 240" class="dg" role="img">
+<path d="M 110 120 Q 110 120 110 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="110" y="113" class="el" text-anchor="middle">0__→00_</text>
+<path d="M 158 107 Q 205 95 252 83" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="205" y="88" class="el" text-anchor="middle">1__→1__</text>
+<path d="M 158 133 Q 205 124 252 157" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="205" y="117" class="el" text-anchor="middle">2__→2__</text>
+<path d="M 158 133 Q 205 166 252 157" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="205" y="159" class="el" text-anchor="middle">___→___</text>
+<path d="M 348 83 Q 395 95 442 107" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="395" y="88" class="el" text-anchor="middle">10_→10_</text>
+<path d="M 300 120 Q 300 120 300 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="300" y="113" class="el" text-anchor="middle">1__→1__</text>
+<path d="M 490 120 Q 490 120 490 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="490" y="113" class="el" text-anchor="middle">10_→1_1</text>
+<path d="M 442 133 Q 395 82 348 157" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="395" y="75" class="el" text-anchor="middle">1__→1__</text>
+<path d="M 540 120 Q 585 120 630 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="585" y="113" class="el" text-anchor="middle">2__→2__</text>
+<path d="M 442 133 Q 395 124 348 157" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="395" y="117" class="el" text-anchor="middle">20_→20_</text>
+<path d="M 442 133 Q 395 166 348 157" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="395" y="159" class="el" text-anchor="middle">0__→0__</text>
+<path d="M 442 133 Q 395 208 348 157" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="395" y="201" class="el" text-anchor="middle">___→___</text>
+<path d="M 730 120 Q 775 120 820 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="775" y="113" class="el" text-anchor="middle">2_1→2_1</text>
+<path d="M 630 127 Q 490 145 350 163" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="490" y="138" class="el" text-anchor="middle">2__→2__</text>
+<path d="M 870 120 Q 870 120 870 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="870" y="113" class="el" text-anchor="middle">2_1→2__</text>
+<path d="M 820 124 Q 585 82 350 166" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="585" y="75" class="el" text-anchor="middle">2__→2__</text>
+<path d="M 820 124 Q 585 124 350 166" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="585" y="117" class="el" text-anchor="middle">0__→0__</text>
+<path d="M 820 124 Q 585 166 350 166" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="585" y="159" class="el" text-anchor="middle">1__→1__</text>
+<path d="M 920 120 Q 965 120 1010 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="965" y="113" class="el" text-anchor="middle">___→___</text>
+<path d="M 820 124 Q 585 208 350 166" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="585" y="201" class="el" text-anchor="middle">__1→__1</text>
+<g class="nd start"><rect x="58" y="99" width="104" height="42" rx="5"/><text x="110" y="126" text-anchor="middle">q0</text></g>
+<g class="nd"><rect x="248" y="49" width="104" height="42" rx="5"/><text x="300" y="76" text-anchor="middle">q_pre1</text></g>
+<g class="nd"><rect x="438" y="99" width="104" height="42" rx="5"/><text x="490" y="126" text-anchor="middle">q1</text></g>
+<g class="nd"><rect x="628" y="99" width="104" height="42" rx="5"/><text x="680" y="126" text-anchor="middle">q_pre2</text></g>
+<g class="nd"><rect x="818" y="99" width="104" height="42" rx="5"/><text x="870" y="126" text-anchor="middle">q2</text></g>
+<g class="nd acc"><rect x="1008" y="99" width="104" height="42" rx="22"/><text x="1060" y="126" text-anchor="middle">q_accept</text></g>
+<g class="nd rej"><rect x="248" y="149" width="104" height="42" rx="22"/><text x="300" y="176" text-anchor="middle">q_reject</text></g>
+</svg>
+<h3>Tabla de transiciones &delta;</h3><table><thead><tr><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th></tr></thead><tbody>
+<tr><td class='mono'>q0</td><td class='mono'>0 _ _</td><td class='mono'>0 0 _</td><td class='mono'>R R S</td><td class='mono'>q0</td></tr>
+<tr><td class='mono'>q0</td><td class='mono'>1 _ _</td><td class='mono'>1 _ _</td><td class='mono'>S L S</td><td class='mono'>q_pre1</td></tr>
+<tr><td class='mono'>q0</td><td class='mono'>2 _ _</td><td class='mono'>2 _ _</td><td class='mono'>S S S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q0</td><td class='mono'>_ _ _</td><td class='mono'>_ _ _</td><td class='mono'>S S S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q_pre1</td><td class='mono'>1 0 _</td><td class='mono'>1 0 _</td><td class='mono'>S S S</td><td class='mono'>q1</td></tr>
+<tr><td class='mono'>q_pre1</td><td class='mono'>1 _ _</td><td class='mono'>1 _ _</td><td class='mono'>S S S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q1</td><td class='mono'>1 0 _</td><td class='mono'>1 _ 1</td><td class='mono'>R L R</td><td class='mono'>q1</td></tr>
+<tr><td class='mono'>q1</td><td class='mono'>1 _ _</td><td class='mono'>1 _ _</td><td class='mono'>S S S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q1</td><td class='mono'>2 _ _</td><td class='mono'>2 _ _</td><td class='mono'>S S L</td><td class='mono'>q_pre2</td></tr>
+<tr><td class='mono'>q1</td><td class='mono'>2 0 _</td><td class='mono'>2 0 _</td><td class='mono'>S S S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q1</td><td class='mono'>0 _ _</td><td class='mono'>0 _ _</td><td class='mono'>S S S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q1</td><td class='mono'>_ _ _</td><td class='mono'>_ _ _</td><td class='mono'>S S S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q_pre2</td><td class='mono'>2 _ 1</td><td class='mono'>2 _ 1</td><td class='mono'>S S S</td><td class='mono'>q2</td></tr>
+<tr><td class='mono'>q_pre2</td><td class='mono'>2 _ _</td><td class='mono'>2 _ _</td><td class='mono'>S S S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q2</td><td class='mono'>2 _ 1</td><td class='mono'>2 _ _</td><td class='mono'>R S L</td><td class='mono'>q2</td></tr>
+<tr><td class='mono'>q2</td><td class='mono'>2 _ _</td><td class='mono'>2 _ _</td><td class='mono'>S S S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q2</td><td class='mono'>0 _ _</td><td class='mono'>0 _ _</td><td class='mono'>S S S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q2</td><td class='mono'>1 _ _</td><td class='mono'>1 _ _</td><td class='mono'>S S S</td><td class='mono'>q_reject</td></tr>
+<tr><td class='mono'>q2</td><td class='mono'>_ _ _</td><td class='mono'>_ _ _</td><td class='mono'>S S S</td><td class='mono'>q_accept</td></tr>
+<tr><td class='mono'>q2</td><td class='mono'>_ _ 1</td><td class='mono'>_ _ 1</td><td class='mono'>S S S</td><td class='mono'>q_reject</td></tr>
+</tbody></table>
+<div class='case'>
+<h4>001122 &nbsp; <span class='ok'>resultado correcto: ACEPTA</span></h4>
+<p class='sub'>11 pasos &middot; Llego al estado de aceptacion. &middot; estado final <code>q_accept</code> &middot; cintas: <code>001122</code>, <code>(vacia)</code>, <code>(vacia)</code></p>
+<table class='trace'><thead><tr><th>#</th><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th><th>Explicación</th></tr></thead><tbody>
+<tr><td>0</td><td class='mono'>q0</td><td class='mono'>0 _ _</td><td class='mono'>0 0 _</td><td class='mono'>R R S</td><td class='mono'>q0</td><td>En q0 leo/escribo [cinta1 0→0 R, cinta2 _→0 R, cinta3 _→_ S] y paso a q0.</td></tr>
+<tr><td>1</td><td class='mono'>q0</td><td class='mono'>0 _ _</td><td class='mono'>0 0 _</td><td class='mono'>R R S</td><td class='mono'>q0</td><td>En q0 leo/escribo [cinta1 0→0 R, cinta2 _→0 R, cinta3 _→_ S] y paso a q0.</td></tr>
+<tr><td>2</td><td class='mono'>q0</td><td class='mono'>1 _ _</td><td class='mono'>1 _ _</td><td class='mono'>S L S</td><td class='mono'>q_pre1</td><td>En q0 leo/escribo [cinta1 1→1 S, cinta2 _→_ L, cinta3 _→_ S] y paso a q_pre1.</td></tr>
+<tr><td>3</td><td class='mono'>q_pre1</td><td class='mono'>1 0 _</td><td class='mono'>1 0 _</td><td class='mono'>S S S</td><td class='mono'>q1</td><td>En q_pre1 leo/escribo [cinta1 1→1 S, cinta2 0→0 S, cinta3 _→_ S] y paso a q1.</td></tr>
+<tr><td>4</td><td class='mono'>q1</td><td class='mono'>1 0 _</td><td class='mono'>1 _ 1</td><td class='mono'>R L R</td><td class='mono'>q1</td><td>En q1 leo/escribo [cinta1 1→1 R, cinta2 0→_ L, cinta3 _→1 R] y paso a q1.</td></tr>
+<tr><td>5</td><td class='mono'>q1</td><td class='mono'>1 0 _</td><td class='mono'>1 _ 1</td><td class='mono'>R L R</td><td class='mono'>q1</td><td>En q1 leo/escribo [cinta1 1→1 R, cinta2 0→_ L, cinta3 _→1 R] y paso a q1.</td></tr>
+<tr><td>6</td><td class='mono'>q1</td><td class='mono'>2 _ _</td><td class='mono'>2 _ _</td><td class='mono'>S S L</td><td class='mono'>q_pre2</td><td>En q1 leo/escribo [cinta1 2→2 S, cinta2 _→_ S, cinta3 _→_ L] y paso a q_pre2.</td></tr>
+<tr><td>7</td><td class='mono'>q_pre2</td><td class='mono'>2 _ 1</td><td class='mono'>2 _ 1</td><td class='mono'>S S S</td><td class='mono'>q2</td><td>En q_pre2 leo/escribo [cinta1 2→2 S, cinta2 _→_ S, cinta3 1→1 S] y paso a q2.</td></tr>
+<tr><td>8</td><td class='mono'>q2</td><td class='mono'>2 _ 1</td><td class='mono'>2 _ _</td><td class='mono'>R S L</td><td class='mono'>q2</td><td>En q2 leo/escribo [cinta1 2→2 R, cinta2 _→_ S, cinta3 1→_ L] y paso a q2.</td></tr>
+<tr><td>9</td><td class='mono'>q2</td><td class='mono'>2 _ 1</td><td class='mono'>2 _ _</td><td class='mono'>R S L</td><td class='mono'>q2</td><td>En q2 leo/escribo [cinta1 2→2 R, cinta2 _→_ S, cinta3 1→_ L] y paso a q2.</td></tr>
+<tr><td>10</td><td class='mono'>q2</td><td class='mono'>_ _ _</td><td class='mono'>_ _ _</td><td class='mono'>S S S</td><td class='mono'>q_accept</td><td>En q2 leo/escribo [cinta1 _→_ S, cinta2 _→_ S, cinta3 _→_ S] y paso a q_accept.</td></tr>
+</tbody></table></div>
+<div class='case'>
+<h4>000111222 &nbsp; <span class='ok'>resultado correcto: ACEPTA</span></h4>
+<p class='sub'>14 pasos &middot; Llego al estado de aceptacion. &middot; estado final <code>q_accept</code> &middot; cintas: <code>000111222</code>, <code>(vacia)</code>, <code>(vacia)</code></p>
+<table class='trace'><thead><tr><th>#</th><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th><th>Explicación</th></tr></thead><tbody>
+<tr><td>0</td><td class='mono'>q0</td><td class='mono'>0 _ _</td><td class='mono'>0 0 _</td><td class='mono'>R R S</td><td class='mono'>q0</td><td>En q0 leo/escribo [cinta1 0→0 R, cinta2 _→0 R, cinta3 _→_ S] y paso a q0.</td></tr>
+<tr><td>1</td><td class='mono'>q0</td><td class='mono'>0 _ _</td><td class='mono'>0 0 _</td><td class='mono'>R R S</td><td class='mono'>q0</td><td>En q0 leo/escribo [cinta1 0→0 R, cinta2 _→0 R, cinta3 _→_ S] y paso a q0.</td></tr>
+<tr><td>2</td><td class='mono'>q0</td><td class='mono'>0 _ _</td><td class='mono'>0 0 _</td><td class='mono'>R R S</td><td class='mono'>q0</td><td>En q0 leo/escribo [cinta1 0→0 R, cinta2 _→0 R, cinta3 _→_ S] y paso a q0.</td></tr>
+<tr><td>3</td><td class='mono'>q0</td><td class='mono'>1 _ _</td><td class='mono'>1 _ _</td><td class='mono'>S L S</td><td class='mono'>q_pre1</td><td>En q0 leo/escribo [cinta1 1→1 S, cinta2 _→_ L, cinta3 _→_ S] y paso a q_pre1.</td></tr>
+<tr><td>4</td><td class='mono'>q_pre1</td><td class='mono'>1 0 _</td><td class='mono'>1 0 _</td><td class='mono'>S S S</td><td class='mono'>q1</td><td>En q_pre1 leo/escribo [cinta1 1→1 S, cinta2 0→0 S, cinta3 _→_ S] y paso a q1.</td></tr>
+<tr><td>5</td><td class='mono'>q1</td><td class='mono'>1 0 _</td><td class='mono'>1 _ 1</td><td class='mono'>R L R</td><td class='mono'>q1</td><td>En q1 leo/escribo [cinta1 1→1 R, cinta2 0→_ L, cinta3 _→1 R] y paso a q1.</td></tr>
+<tr><td>6</td><td class='mono'>q1</td><td class='mono'>1 0 _</td><td class='mono'>1 _ 1</td><td class='mono'>R L R</td><td class='mono'>q1</td><td>En q1 leo/escribo [cinta1 1→1 R, cinta2 0→_ L, cinta3 _→1 R] y paso a q1.</td></tr>
+<tr><td>7</td><td class='mono'>q1</td><td class='mono'>1 0 _</td><td class='mono'>1 _ 1</td><td class='mono'>R L R</td><td class='mono'>q1</td><td>En q1 leo/escribo [cinta1 1→1 R, cinta2 0→_ L, cinta3 _→1 R] y paso a q1.</td></tr>
+<tr><td>8</td><td class='mono'>q1</td><td class='mono'>2 _ _</td><td class='mono'>2 _ _</td><td class='mono'>S S L</td><td class='mono'>q_pre2</td><td>En q1 leo/escribo [cinta1 2→2 S, cinta2 _→_ S, cinta3 _→_ L] y paso a q_pre2.</td></tr>
+<tr><td>9</td><td class='mono'>q_pre2</td><td class='mono'>2 _ 1</td><td class='mono'>2 _ 1</td><td class='mono'>S S S</td><td class='mono'>q2</td><td>En q_pre2 leo/escribo [cinta1 2→2 S, cinta2 _→_ S, cinta3 1→1 S] y paso a q2.</td></tr>
+<tr><td>10</td><td class='mono'>q2</td><td class='mono'>2 _ 1</td><td class='mono'>2 _ _</td><td class='mono'>R S L</td><td class='mono'>q2</td><td>En q2 leo/escribo [cinta1 2→2 R, cinta2 _→_ S, cinta3 1→_ L] y paso a q2.</td></tr>
+<tr><td>11</td><td class='mono'>q2</td><td class='mono'>2 _ 1</td><td class='mono'>2 _ _</td><td class='mono'>R S L</td><td class='mono'>q2</td><td>En q2 leo/escribo [cinta1 2→2 R, cinta2 _→_ S, cinta3 1→_ L] y paso a q2.</td></tr>
+<tr><td>12</td><td class='mono'>q2</td><td class='mono'>2 _ 1</td><td class='mono'>2 _ _</td><td class='mono'>R S L</td><td class='mono'>q2</td><td>En q2 leo/escribo [cinta1 2→2 R, cinta2 _→_ S, cinta3 1→_ L] y paso a q2.</td></tr>
+<tr><td>13</td><td class='mono'>q2</td><td class='mono'>_ _ _</td><td class='mono'>_ _ _</td><td class='mono'>S S S</td><td class='mono'>q_accept</td><td>En q2 leo/escribo [cinta1 _→_ S, cinta2 _→_ S, cinta3 _→_ S] y paso a q_accept.</td></tr>
+</tbody></table></div>
+<div class='case'>
+<h4>00112 &nbsp; <span class='ok'>resultado correcto: RECHAZA</span></h4>
+<p class='sub'>10 pasos &middot; Llego al estado de rechazo. &middot; estado final <code>q_reject</code> &middot; cintas: <code>00112</code>, <code>(vacia)</code>, <code>1</code></p>
+<table class='trace'><thead><tr><th>#</th><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th><th>Explicación</th></tr></thead><tbody>
+<tr><td>0</td><td class='mono'>q0</td><td class='mono'>0 _ _</td><td class='mono'>0 0 _</td><td class='mono'>R R S</td><td class='mono'>q0</td><td>En q0 leo/escribo [cinta1 0→0 R, cinta2 _→0 R, cinta3 _→_ S] y paso a q0.</td></tr>
+<tr><td>1</td><td class='mono'>q0</td><td class='mono'>0 _ _</td><td class='mono'>0 0 _</td><td class='mono'>R R S</td><td class='mono'>q0</td><td>En q0 leo/escribo [cinta1 0→0 R, cinta2 _→0 R, cinta3 _→_ S] y paso a q0.</td></tr>
+<tr><td>2</td><td class='mono'>q0</td><td class='mono'>1 _ _</td><td class='mono'>1 _ _</td><td class='mono'>S L S</td><td class='mono'>q_pre1</td><td>En q0 leo/escribo [cinta1 1→1 S, cinta2 _→_ L, cinta3 _→_ S] y paso a q_pre1.</td></tr>
+<tr><td>3</td><td class='mono'>q_pre1</td><td class='mono'>1 0 _</td><td class='mono'>1 0 _</td><td class='mono'>S S S</td><td class='mono'>q1</td><td>En q_pre1 leo/escribo [cinta1 1→1 S, cinta2 0→0 S, cinta3 _→_ S] y paso a q1.</td></tr>
+<tr><td>4</td><td class='mono'>q1</td><td class='mono'>1 0 _</td><td class='mono'>1 _ 1</td><td class='mono'>R L R</td><td class='mono'>q1</td><td>En q1 leo/escribo [cinta1 1→1 R, cinta2 0→_ L, cinta3 _→1 R] y paso a q1.</td></tr>
+<tr><td>5</td><td class='mono'>q1</td><td class='mono'>1 0 _</td><td class='mono'>1 _ 1</td><td class='mono'>R L R</td><td class='mono'>q1</td><td>En q1 leo/escribo [cinta1 1→1 R, cinta2 0→_ L, cinta3 _→1 R] y paso a q1.</td></tr>
+<tr><td>6</td><td class='mono'>q1</td><td class='mono'>2 _ _</td><td class='mono'>2 _ _</td><td class='mono'>S S L</td><td class='mono'>q_pre2</td><td>En q1 leo/escribo [cinta1 2→2 S, cinta2 _→_ S, cinta3 _→_ L] y paso a q_pre2.</td></tr>
+<tr><td>7</td><td class='mono'>q_pre2</td><td class='mono'>2 _ 1</td><td class='mono'>2 _ 1</td><td class='mono'>S S S</td><td class='mono'>q2</td><td>En q_pre2 leo/escribo [cinta1 2→2 S, cinta2 _→_ S, cinta3 1→1 S] y paso a q2.</td></tr>
+<tr><td>8</td><td class='mono'>q2</td><td class='mono'>2 _ 1</td><td class='mono'>2 _ _</td><td class='mono'>R S L</td><td class='mono'>q2</td><td>En q2 leo/escribo [cinta1 2→2 R, cinta2 _→_ S, cinta3 1→_ L] y paso a q2.</td></tr>
+<tr><td>9</td><td class='mono'>q2</td><td class='mono'>_ _ 1</td><td class='mono'>_ _ 1</td><td class='mono'>S S S</td><td class='mono'>q_reject</td><td>En q2 leo/escribo [cinta1 _→_ S, cinta2 _→_ S, cinta3 1→1 S] y paso a q_reject.</td></tr>
+</tbody></table></div>
+<div class='case'>
+<h4>00122 &nbsp; <span class='ok'>resultado correcto: RECHAZA</span></h4>
+<p class='sub'>6 pasos &middot; Llego al estado de rechazo. &middot; estado final <code>q_reject</code> &middot; cintas: <code>00122</code>, <code>0</code>, <code>1</code></p>
+<table class='trace'><thead><tr><th>#</th><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th><th>Explicación</th></tr></thead><tbody>
+<tr><td>0</td><td class='mono'>q0</td><td class='mono'>0 _ _</td><td class='mono'>0 0 _</td><td class='mono'>R R S</td><td class='mono'>q0</td><td>En q0 leo/escribo [cinta1 0→0 R, cinta2 _→0 R, cinta3 _→_ S] y paso a q0.</td></tr>
+<tr><td>1</td><td class='mono'>q0</td><td class='mono'>0 _ _</td><td class='mono'>0 0 _</td><td class='mono'>R R S</td><td class='mono'>q0</td><td>En q0 leo/escribo [cinta1 0→0 R, cinta2 _→0 R, cinta3 _→_ S] y paso a q0.</td></tr>
+<tr><td>2</td><td class='mono'>q0</td><td class='mono'>1 _ _</td><td class='mono'>1 _ _</td><td class='mono'>S L S</td><td class='mono'>q_pre1</td><td>En q0 leo/escribo [cinta1 1→1 S, cinta2 _→_ L, cinta3 _→_ S] y paso a q_pre1.</td></tr>
+<tr><td>3</td><td class='mono'>q_pre1</td><td class='mono'>1 0 _</td><td class='mono'>1 0 _</td><td class='mono'>S S S</td><td class='mono'>q1</td><td>En q_pre1 leo/escribo [cinta1 1→1 S, cinta2 0→0 S, cinta3 _→_ S] y paso a q1.</td></tr>
+<tr><td>4</td><td class='mono'>q1</td><td class='mono'>1 0 _</td><td class='mono'>1 _ 1</td><td class='mono'>R L R</td><td class='mono'>q1</td><td>En q1 leo/escribo [cinta1 1→1 R, cinta2 0→_ L, cinta3 _→1 R] y paso a q1.</td></tr>
+<tr><td>5</td><td class='mono'>q1</td><td class='mono'>2 0 _</td><td class='mono'>2 0 _</td><td class='mono'>S S S</td><td class='mono'>q_reject</td><td>En q1 leo/escribo [cinta1 2→2 S, cinta2 0→0 S, cinta3 _→_ S] y paso a q_reject.</td></tr>
+</tbody></table></div>
+</div>
+<p class='foot'>Informe generado automáticamente por <code>backend/report.py</code> a partir del motor formal. 15 simulaciones verificadas &middot; Grupo Octopus.</p>
+</div></body></html>

@@ -1,0 +1,66 @@
+name: Publicar simulador e informe en GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    name: Construir y publicar
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      # 1. Verificar el motor formal
+      - name: Instalar dependencias del backend
+        run: pip install -r backend/requirements.txt
+
+      - name: Pruebas de simulacion (14 casos)
+        run: python backend/test_all.py
+
+      - name: Generar informe y tablas
+        run: python backend/report.py
+
+      # 2. Construir el frontend
+      - name: Instalar dependencias del frontend
+        working-directory: frontend
+        run: npm ci
+
+      - name: Construir el frontend
+        working-directory: frontend
+        env:
+          BASE_PATH: '/turing-lab/'
+        run: npm run build
+
+      # 3. Publicar en la rama gh-pages
+      - name: Publicar en GitHub Pages
+        run: |
+          cd frontend/dist
+          cp ../../docs/INFORME_SIMULACIONES.html informe.html
+          cp ../../docs/TABLAS_DELTA.md .
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Publicar simulador e informe de simulaciones"
+          git push -q --force https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git HEAD:gh-pages
+
+      # 4. Dejar el informe versionado en el repositorio
+      - name: Subir el informe al repositorio
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/INFORME_SIMULACIONES.html docs/TABLAS_DELTA.md
+          git diff --staged --quiet || git commit -m "Actualizar informe de simulaciones"
+          git push
