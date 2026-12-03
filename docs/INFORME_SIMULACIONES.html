@@ -52,53 +52,55 @@
 <p class='sub'>Marca pares a/b con X/Y. Lenguaje no regular, Tipo 2. &middot; Responsable: <b>Darwin Tovar</b></p>
 <div class='meta'><span><i>Q</i>6 estados</span><span><i>&Sigma;</i>a b</span><span><i>&Gamma;</i>a b X Y _</span><span><i>q&#8320;</i>q0</span><span><i>&#9633;</i>blanco</span><span><i>&#9881;</i>válida</span></div>
 <h3>Diagrama de estados</h3>
-<svg viewBox="0 0 600 340" class="dg" role="img">
-<path d="M 154 147 Q 205 120 256 93" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="205" y="113" class="el" text-anchor="middle">a→X,R</text>
-<path d="M 110 170 Q 110 170 110 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="110" y="163" class="el" text-anchor="middle">X→X,R</text>
-<path d="M 160 170 Q 205 170 250 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="205" y="163" class="el" text-anchor="middle">Y→Y,R</text>
-<path d="M 154 193 Q 205 199 256 247" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="205" y="192" class="el" text-anchor="middle">b→b,S</text>
-<path d="M 154 193 Q 205 241 256 247" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="205" y="234" class="el" text-anchor="middle">_→_,S</text>
-<path d="M 300 70 Q 300 28 300 70" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="21" class="el" text-anchor="middle">a→a,R</text>
-<path d="M 300 70 Q 300 70 300 70" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="63" class="el" text-anchor="middle">X→X,R</text>
-<path d="M 300 70 Q 300 112 300 70" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="105" class="el" text-anchor="middle">Y→Y,R</text>
-<path d="M 348 83 Q 395 95 442 107" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="395" y="88" class="el" text-anchor="middle">b→Y,L</text>
-<path d="M 300 120 Q 300 170 300 220" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="163" class="el" text-anchor="middle">_→_,S</text>
-<path d="M 490 120 Q 490 78 490 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="490" y="71" class="el" text-anchor="middle">a→a,L</text>
-<path d="M 490 120 Q 490 120 490 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="490" y="113" class="el" text-anchor="middle">b→b,L</text>
-<path d="M 490 120 Q 490 162 490 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="490" y="155" class="el" text-anchor="middle">Y→Y,L</text>
-<path d="M 440 127 Q 300 145 160 163" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="138" class="el" text-anchor="middle">X→X,R</text>
-<path d="M 451 151 Q 395 195 339 239" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="395" y="188" class="el" text-anchor="middle">_→_,S</text>
-<path d="M 300 170 Q 300 170 300 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="163" class="el" text-anchor="middle">Y→Y,R</text>
-<path d="M 348 183 Q 395 195 442 207" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="395" y="188" class="el" text-anchor="middle">_→_,R</text>
-<path d="M 300 220 Q 300 178 300 220" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="171" class="el" text-anchor="middle">a→a,S</text>
-<path d="M 300 220 Q 300 220 300 220" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="213" class="el" text-anchor="middle">b→b,S</text>
-<path d="M 300 220 Q 300 262 300 220" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="255" class="el" text-anchor="middle">X→X,S</text>
-<g class="nd start"><rect x="58" y="149" width="104" height="42" rx="5"/><text x="110" y="176" text-anchor="middle">q0</text></g>
-<g class="nd"><rect x="248" y="49" width="104" height="42" rx="5"/><text x="300" y="76" text-anchor="middle">q1</text></g>
-<g class="nd"><rect x="438" y="99" width="104" height="42" rx="5"/><text x="490" y="126" text-anchor="middle">q2</text></g>
-<g class="nd"><rect x="248" y="149" width="104" height="42" rx="5"/><text x="300" y="176" text-anchor="middle">q3</text></g>
-<g class="nd acc"><rect x="438" y="199" width="104" height="42" rx="22"/><text x="490" y="226" text-anchor="middle">q_accept</text></g>
-<g class="nd rej"><rect x="248" y="249" width="104" height="42" rx="22"/><text x="300" y="276" text-anchor="middle">q_reject</text></g>
+<svg viewBox="0 0 620 398" class="dg" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4b5573"/></marker></defs>
+<path d="M 164 158 Q 212 132 261 106" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="212" y="125" class="el" text-anchor="middle">a→X,R</text>
+<path d="M 77 163 C 57 127 173 127 153 163" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="115" y="141" class="el" text-anchor="middle">X→X,R</text>
+<path d="M 170 184 Q 212 184 255 184" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="212" y="177" class="el" text-anchor="middle">Y→Y,R</text>
+<path d="M 164 210 Q 212 215 261 262" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="212" y="208" class="el" text-anchor="middle">b→b,S</text>
+<path d="M 164 210 Q 212 257 261 262" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="212" y="250" class="el" text-anchor="middle">_→_,S</text>
+<path d="M 272 59 C 252 23 368 23 348 59" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="37" class="el" text-anchor="middle">a→a,R</text>
+<path d="M 272 59 C 252 -11 368 -11 348 59" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="3" class="el" text-anchor="middle">X→X,R</text>
+<path d="M 272 59 C 252 -45 368 -45 348 59" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="-31" class="el" text-anchor="middle">Y→Y,R</text>
+<path d="M 363 94 Q 408 106 452 118" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="408" y="99" class="el" text-anchor="middle">b→Y,L</text>
+<path d="M 310 135 Q 310 184 310 233" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="176" class="el" text-anchor="middle">_→_,S</text>
+<path d="M 467 111 C 447 75 563 75 543 111" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="505" y="89" class="el" text-anchor="middle">a→a,L</text>
+<path d="M 467 111 C 447 41 563 41 543 111" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="505" y="55" class="el" text-anchor="middle">b→b,L</text>
+<path d="M 467 111 C 447 7 563 7 543 111" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="505" y="21" class="el" text-anchor="middle">Y→Y,L</text>
+<path d="M 450 139 Q 310 158 170 177" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="150" class="el" text-anchor="middle">X→X,R</text>
+<path d="M 462 166 Q 408 210 353 254" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="408" y="188" class="el" text-anchor="middle">_→_,S</text>
+<path d="M 272 163 C 252 127 368 127 348 163" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="123" class="el" text-anchor="middle">Y→Y,R</text>
+<path d="M 363 198 Q 408 210 452 222" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="408" y="218" class="el" text-anchor="middle">_→_,R</text>
+<path d="M 310 239 Q 310 194 310 233" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="205" class="el" text-anchor="middle">a→a,S</text>
+<path d="M 310 239 Q 310 236 310 233" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="231" class="el" text-anchor="middle">b→b,S</text>
+<path d="M 310 239 Q 310 278 310 233" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="271" class="el" text-anchor="middle">X→X,S</text>
+<g class="nd start"><rect x="63" y="163" width="104" height="42" rx="5"/><text x="115" y="190" text-anchor="middle">q0</text></g>
+<circle cx="54" cy="184" r="4" fill="#d8a548"/>
+<g class="nd"><rect x="258" y="59" width="104" height="42" rx="5"/><text x="310" y="86" text-anchor="middle">q1</text></g>
+<g class="nd"><rect x="453" y="111" width="104" height="42" rx="5"/><text x="505" y="138" text-anchor="middle">q2</text></g>
+<g class="nd"><rect x="258" y="163" width="104" height="42" rx="5"/><text x="310" y="190" text-anchor="middle">q3</text></g>
+<g class="nd acc"><rect x="453" y="215" width="104" height="42" rx="22"/><text x="505" y="242" text-anchor="middle">q_accept</text></g>
+<g class="nd rej"><rect x="258" y="267" width="104" height="42" rx="22"/><text x="310" y="294" text-anchor="middle">q_reject</text></g>
 </svg>
 <h3>Tabla de transiciones &delta;</h3><table><thead><tr><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th></tr></thead><tbody>
 <tr><td class='mono'>q0</td><td class='mono'>a</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q1</td></tr>
@@ -199,63 +201,65 @@
 <p class='sub'>Compara extremos marcando con X. Ideal para ver el cabezal ir y volver. &middot; Responsable: <b>Felipe Gonzales</b></p>
 <div class='meta'><span><i>Q</i>8 estados</span><span><i>&Sigma;</i>0 1</span><span><i>&Gamma;</i>0 1 X _</span><span><i>q&#8320;</i>q0</span><span><i>&#9633;</i>blanco</span><span><i>&#9881;</i>válida</span></div>
 <h3>Diagrama de estados</h3>
-<svg viewBox="0 0 790 340" class="dg" role="img">
-<path d="M 110 170 Q 110 170 110 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="110" y="163" class="el" text-anchor="middle">X→X,R</text>
-<path d="M 154 147 Q 205 120 256 93" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="205" y="113" class="el" text-anchor="middle">0→X,R</text>
-<path d="M 160 170 Q 205 170 250 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="205" y="163" class="el" text-anchor="middle">1→X,R</text>
-<path d="M 154 193 Q 205 220 256 247" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="205" y="213" class="el" text-anchor="middle">_→_,R</text>
-<path d="M 300 70 Q 300 28 300 70" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="21" class="el" text-anchor="middle">0→0,R</text>
-<path d="M 300 70 Q 300 70 300 70" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="63" class="el" text-anchor="middle">1→1,R</text>
-<path d="M 300 70 Q 300 112 300 70" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="105" class="el" text-anchor="middle">X→X,R</text>
-<path d="M 348 83 Q 395 95 442 107" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="395" y="88" class="el" text-anchor="middle">_→_,L</text>
-<path d="M 300 170 Q 300 128 300 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="121" class="el" text-anchor="middle">0→0,R</text>
-<path d="M 300 170 Q 300 170 300 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="163" class="el" text-anchor="middle">1→1,R</text>
-<path d="M 300 170 Q 300 212 300 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="205" class="el" text-anchor="middle">X→X,R</text>
-<path d="M 348 183 Q 395 195 442 207" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="395" y="188" class="el" text-anchor="middle">_→_,L</text>
-<path d="M 490 120 Q 490 120 490 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="490" y="113" class="el" text-anchor="middle">X→X,L</text>
-<path d="M 540 120 Q 585 120 630 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="585" y="113" class="el" text-anchor="middle">0→X,L</text>
-<path d="M 534 143 Q 585 149 636 197" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="585" y="142" class="el" text-anchor="middle">1→1,S</text>
-<path d="M 534 143 Q 585 191 636 197" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="585" y="184" class="el" text-anchor="middle">_→_,S</text>
-<path d="M 490 220 Q 490 220 490 220" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="490" y="213" class="el" text-anchor="middle">X→X,L</text>
-<path d="M 534 197 Q 585 170 636 143" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="585" y="163" class="el" text-anchor="middle">1→X,L</text>
-<path d="M 540 220 Q 585 199 630 220" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="585" y="192" class="el" text-anchor="middle">0→0,S</text>
-<path d="M 540 220 Q 585 241 630 220" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="585" y="234" class="el" text-anchor="middle">_→_,S</text>
-<path d="M 680 120 Q 680 78 680 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="680" y="71" class="el" text-anchor="middle">0→0,L</text>
-<path d="M 680 120 Q 680 120 680 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="680" y="113" class="el" text-anchor="middle">1→1,L</text>
-<path d="M 680 120 Q 680 162 680 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="680" y="155" class="el" text-anchor="middle">X→X,L</text>
-<path d="M 630 124 Q 395 145 160 166" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="395" y="138" class="el" text-anchor="middle">_→_,R</text>
-<g class="nd start"><rect x="58" y="149" width="104" height="42" rx="5"/><text x="110" y="176" text-anchor="middle">q0</text></g>
-<g class="nd"><rect x="248" y="49" width="104" height="42" rx="5"/><text x="300" y="76" text-anchor="middle">q1_0</text></g>
-<g class="nd"><rect x="248" y="149" width="104" height="42" rx="5"/><text x="300" y="176" text-anchor="middle">q1_1</text></g>
-<g class="nd"><rect x="438" y="99" width="104" height="42" rx="5"/><text x="490" y="126" text-anchor="middle">q_check0</text></g>
-<g class="nd"><rect x="438" y="199" width="104" height="42" rx="5"/><text x="490" y="226" text-anchor="middle">q_check1</text></g>
-<g class="nd"><rect x="628" y="99" width="104" height="42" rx="5"/><text x="680" y="126" text-anchor="middle">q_back</text></g>
-<g class="nd acc"><rect x="248" y="249" width="104" height="42" rx="22"/><text x="300" y="276" text-anchor="middle">q_accept</text></g>
-<g class="nd rej"><rect x="628" y="199" width="104" height="42" rx="22"/><text x="680" y="226" text-anchor="middle">q_reject</text></g>
+<svg viewBox="0 0 815 398" class="dg" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4b5573"/></marker></defs>
+<path d="M 77 163 C 57 127 173 127 153 163" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="115" y="141" class="el" text-anchor="middle">X→X,R</text>
+<path d="M 164 158 Q 212 132 261 106" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="212" y="125" class="el" text-anchor="middle">0→X,R</text>
+<path d="M 170 184 Q 212 184 255 184" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="212" y="177" class="el" text-anchor="middle">1→X,R</text>
+<path d="M 164 210 Q 212 236 261 262" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="212" y="229" class="el" text-anchor="middle">_→_,R</text>
+<path d="M 272 59 C 252 23 368 23 348 59" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="37" class="el" text-anchor="middle">0→0,R</text>
+<path d="M 272 59 C 252 -11 368 -11 348 59" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="3" class="el" text-anchor="middle">1→1,R</text>
+<path d="M 272 59 C 252 -45 368 -45 348 59" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="-31" class="el" text-anchor="middle">X→X,R</text>
+<path d="M 363 94 Q 408 106 452 118" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="408" y="99" class="el" text-anchor="middle">_→_,L</text>
+<path d="M 272 163 C 252 127 368 127 348 163" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="141" class="el" text-anchor="middle">0→0,R</text>
+<path d="M 272 163 C 252 93 368 93 348 163" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="107" class="el" text-anchor="middle">1→1,R</text>
+<path d="M 272 163 C 252 59 368 59 348 163" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="73" class="el" text-anchor="middle">X→X,R</text>
+<path d="M 363 198 Q 408 210 452 222" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="408" y="203" class="el" text-anchor="middle">_→_,L</text>
+<path d="M 467 111 C 447 75 563 75 543 111" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="505" y="89" class="el" text-anchor="middle">X→X,L</text>
+<path d="M 560 132 Q 602 132 645 132" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="602" y="118" class="el" text-anchor="middle">0→X,L</text>
+<path d="M 554 158 Q 602 163 651 210" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="602" y="145" class="el" text-anchor="middle">1→1,S</text>
+<path d="M 554 158 Q 602 205 651 210" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="602" y="200" class="el" text-anchor="middle">_→_,S</text>
+<path d="M 467 215 C 447 179 563 179 543 215" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="505" y="193" class="el" text-anchor="middle">X→X,L</text>
+<path d="M 554 210 Q 602 184 651 158" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="602" y="171" class="el" text-anchor="middle">1→X,L</text>
+<path d="M 560 236 Q 602 215 645 236" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="602" y="227" class="el" text-anchor="middle">0→0,S</text>
+<path d="M 560 236 Q 602 257 645 236" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="602" y="253" class="el" text-anchor="middle">_→_,S</text>
+<path d="M 662 111 C 642 75 758 75 738 111" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="700" y="89" class="el" text-anchor="middle">0→0,L</text>
+<path d="M 662 111 C 642 41 758 41 738 111" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="700" y="55" class="el" text-anchor="middle">1→1,L</text>
+<path d="M 662 111 C 642 7 758 7 738 111" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="700" y="21" class="el" text-anchor="middle">X→X,L</text>
+<path d="M 645 137 Q 408 158 170 179" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="408" y="151" class="el" text-anchor="middle">_→_,R</text>
+<g class="nd start"><rect x="63" y="163" width="104" height="42" rx="5"/><text x="115" y="190" text-anchor="middle">q0</text></g>
+<circle cx="54" cy="184" r="4" fill="#d8a548"/>
+<g class="nd"><rect x="258" y="59" width="104" height="42" rx="5"/><text x="310" y="86" text-anchor="middle">q1_0</text></g>
+<g class="nd"><rect x="258" y="163" width="104" height="42" rx="5"/><text x="310" y="190" text-anchor="middle">q1_1</text></g>
+<g class="nd"><rect x="453" y="111" width="104" height="42" rx="5"/><text x="505" y="138" text-anchor="middle">q_check0</text></g>
+<g class="nd"><rect x="453" y="215" width="104" height="42" rx="5"/><text x="505" y="242" text-anchor="middle">q_check1</text></g>
+<g class="nd"><rect x="648" y="111" width="104" height="42" rx="5"/><text x="700" y="138" text-anchor="middle">q_back</text></g>
+<g class="nd acc"><rect x="258" y="267" width="104" height="42" rx="22"/><text x="310" y="294" text-anchor="middle">q_accept</text></g>
+<g class="nd rej"><rect x="648" y="215" width="104" height="42" rx="22"/><text x="700" y="242" text-anchor="middle">q_reject</text></g>
 </svg>
 <h3>Tabla de transiciones &delta;</h3><table><thead><tr><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th></tr></thead><tbody>
 <tr><td class='mono'>q0</td><td class='mono'>X</td><td class='mono'>X</td><td class='mono'>R</td><td class='mono'>q0</td></tr>
@@ -381,27 +385,29 @@
 <p class='sub'>Cinta1: 1^n+1^m. Cinta2: 1^(n+m). Copia a la derecha saltando &#x27;+&#x27;. Ejemplo clasico multicinta. &middot; Responsable: <b>Jose Herrera</b></p>
 <div class='meta'><span><i>Q</i>4 estados</span><span><i>&Sigma;</i>1 +</span><span><i>&Gamma;</i>1 + _</span><span><i>q&#8320;</i>q0</span><span><i>&#9633;</i>blanco</span><span><i>&#9881;</i>válida</span></div>
 <h3>Diagrama de estados</h3>
-<svg viewBox="0 0 600 240" class="dg" role="img">
-<path d="M 110 120 Q 110 120 110 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="110" y="113" class="el" text-anchor="middle">1_→11</text>
-<path d="M 158 107 Q 205 95 252 83" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="205" y="88" class="el" text-anchor="middle">+_→+_</text>
-<path d="M 158 133 Q 205 124 252 157" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="205" y="117" class="el" text-anchor="middle">__→__</text>
-<path d="M 158 133 Q 205 166 252 157" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="205" y="159" class="el" text-anchor="middle">0_→0_</text>
-<path d="M 300 70 Q 300 70 300 70" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="63" class="el" text-anchor="middle">1_→11</text>
-<path d="M 348 83 Q 395 95 442 107" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="395" y="88" class="el" text-anchor="middle">__→__</text>
-<path d="M 300 120 Q 300 99 300 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="92" class="el" text-anchor="middle">+_→+_</text>
-<path d="M 300 120 Q 300 141 300 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="134" class="el" text-anchor="middle">0_→0_</text>
-<g class="nd start"><rect x="58" y="99" width="104" height="42" rx="5"/><text x="110" y="126" text-anchor="middle">q0</text></g>
-<g class="nd"><rect x="248" y="49" width="104" height="42" rx="5"/><text x="300" y="76" text-anchor="middle">q1</text></g>
-<g class="nd acc"><rect x="438" y="99" width="104" height="42" rx="22"/><text x="490" y="126" text-anchor="middle">q_accept</text></g>
-<g class="nd rej"><rect x="248" y="149" width="104" height="42" rx="22"/><text x="300" y="176" text-anchor="middle">q_reject</text></g>
+<svg viewBox="0 0 620 294" class="dg" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4b5573"/></marker></defs>
+<path d="M 77 111 C 57 75 173 75 153 111" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="115" y="89" class="el" text-anchor="middle">1_→11</text>
+<path d="M 168 118 Q 212 106 257 94" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="212" y="99" class="el" text-anchor="middle">+_→+_</text>
+<path d="M 168 146 Q 212 137 257 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="212" y="130" class="el" text-anchor="middle">__→__</text>
+<path d="M 168 146 Q 212 179 257 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="212" y="172" class="el" text-anchor="middle">0_→0_</text>
+<path d="M 272 59 C 252 23 368 23 348 59" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="37" class="el" text-anchor="middle">1_→11</text>
+<path d="M 363 94 Q 408 106 452 118" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="408" y="99" class="el" text-anchor="middle">__→__</text>
+<path d="M 310 135 Q 310 111 310 129" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="104" class="el" text-anchor="middle">+_→+_</text>
+<path d="M 310 135 Q 310 153 310 129" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="146" class="el" text-anchor="middle">0_→0_</text>
+<g class="nd start"><rect x="63" y="111" width="104" height="42" rx="5"/><text x="115" y="138" text-anchor="middle">q0</text></g>
+<circle cx="54" cy="132" r="4" fill="#d8a548"/>
+<g class="nd"><rect x="258" y="59" width="104" height="42" rx="5"/><text x="310" y="86" text-anchor="middle">q1</text></g>
+<g class="nd acc"><rect x="453" y="111" width="104" height="42" rx="22"/><text x="505" y="138" text-anchor="middle">q_accept</text></g>
+<g class="nd rej"><rect x="258" y="163" width="104" height="42" rx="22"/><text x="310" y="190" text-anchor="middle">q_reject</text></g>
 </svg>
 <h3>Tabla de transiciones &delta;</h3><table><thead><tr><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th></tr></thead><tbody>
 <tr><td class='mono'>q0</td><td class='mono'>1 _</td><td class='mono'>1 1</td><td class='mono'>R R</td><td class='mono'>q0</td></tr>
@@ -452,54 +458,56 @@
 <p class='sub'>Lenguaje no independiente de contexto (Tipo 0). Usa cintas 2 y 3 como contadores. &middot; Responsable: <b>Cristian Pescador</b></p>
 <div class='meta'><span><i>Q</i>7 estados</span><span><i>&Sigma;</i>0 1 2</span><span><i>&Gamma;</i>0 1 2 _</span><span><i>q&#8320;</i>q0</span><span><i>&#9633;</i>blanco</span><span><i>&#9881;</i>válida</span></div>
 <h3>Diagrama de estados</h3>
-<svg viewBox="0 0 1170 240" class="dg" role="img">
-<path d="M 110 120 Q 110 120 110 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="110" y="113" class="el" text-anchor="middle">0__→00_</text>
-<path d="M 158 107 Q 205 95 252 83" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="205" y="88" class="el" text-anchor="middle">1__→1__</text>
-<path d="M 158 133 Q 205 124 252 157" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="205" y="117" class="el" text-anchor="middle">2__→2__</text>
-<path d="M 158 133 Q 205 166 252 157" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="205" y="159" class="el" text-anchor="middle">___→___</text>
-<path d="M 348 83 Q 395 95 442 107" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="395" y="88" class="el" text-anchor="middle">10_→10_</text>
-<path d="M 300 120 Q 300 120 300 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="300" y="113" class="el" text-anchor="middle">1__→1__</text>
-<path d="M 490 120 Q 490 120 490 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="490" y="113" class="el" text-anchor="middle">10_→1_1</text>
-<path d="M 442 133 Q 395 82 348 157" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="395" y="75" class="el" text-anchor="middle">1__→1__</text>
-<path d="M 540 120 Q 585 120 630 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="585" y="113" class="el" text-anchor="middle">2__→2__</text>
-<path d="M 442 133 Q 395 124 348 157" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="395" y="117" class="el" text-anchor="middle">20_→20_</text>
-<path d="M 442 133 Q 395 166 348 157" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="395" y="159" class="el" text-anchor="middle">0__→0__</text>
-<path d="M 442 133 Q 395 208 348 157" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="395" y="201" class="el" text-anchor="middle">___→___</text>
-<path d="M 730 120 Q 775 120 820 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="775" y="113" class="el" text-anchor="middle">2_1→2_1</text>
-<path d="M 630 127 Q 490 145 350 163" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="490" y="138" class="el" text-anchor="middle">2__→2__</text>
-<path d="M 870 120 Q 870 120 870 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="870" y="113" class="el" text-anchor="middle">2_1→2__</text>
-<path d="M 820 124 Q 585 82 350 166" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="585" y="75" class="el" text-anchor="middle">2__→2__</text>
-<path d="M 820 124 Q 585 124 350 166" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="585" y="117" class="el" text-anchor="middle">0__→0__</text>
-<path d="M 820 124 Q 585 166 350 166" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="585" y="159" class="el" text-anchor="middle">1__→1__</text>
-<path d="M 920 120 Q 965 120 1010 120" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="965" y="113" class="el" text-anchor="middle">___→___</text>
-<path d="M 820 124 Q 585 208 350 166" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
-<text x="585" y="201" class="el" text-anchor="middle">__1→__1</text>
-<g class="nd start"><rect x="58" y="99" width="104" height="42" rx="5"/><text x="110" y="126" text-anchor="middle">q0</text></g>
-<g class="nd"><rect x="248" y="49" width="104" height="42" rx="5"/><text x="300" y="76" text-anchor="middle">q_pre1</text></g>
-<g class="nd"><rect x="438" y="99" width="104" height="42" rx="5"/><text x="490" y="126" text-anchor="middle">q1</text></g>
-<g class="nd"><rect x="628" y="99" width="104" height="42" rx="5"/><text x="680" y="126" text-anchor="middle">q_pre2</text></g>
-<g class="nd"><rect x="818" y="99" width="104" height="42" rx="5"/><text x="870" y="126" text-anchor="middle">q2</text></g>
-<g class="nd acc"><rect x="1008" y="99" width="104" height="42" rx="22"/><text x="1060" y="126" text-anchor="middle">q_accept</text></g>
-<g class="nd rej"><rect x="248" y="149" width="104" height="42" rx="22"/><text x="300" y="176" text-anchor="middle">q_reject</text></g>
+<svg viewBox="0 0 1205 294" class="dg" role="img">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4b5573"/></marker></defs>
+<path d="M 77 111 C 57 75 173 75 153 111" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="115" y="89" class="el" text-anchor="middle">0__→00_</text>
+<path d="M 168 118 Q 212 106 257 94" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="212" y="99" class="el" text-anchor="middle">1__→1__</text>
+<path d="M 168 146 Q 212 137 257 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="212" y="130" class="el" text-anchor="middle">2__→2__</text>
+<path d="M 168 146 Q 212 179 257 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="212" y="172" class="el" text-anchor="middle">___→___</text>
+<path d="M 363 94 Q 408 106 452 118" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="408" y="106" class="el" text-anchor="middle">10_→10_</text>
+<path d="M 310 135 Q 310 132 310 129" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="310" y="125" class="el" text-anchor="middle">1__→1__</text>
+<path d="M 467 111 C 447 75 563 75 543 111" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="505" y="89" class="el" text-anchor="middle">10_→1_1</text>
+<path d="M 452 146 Q 408 95 363 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="408" y="77" class="el" text-anchor="middle">1__→1__</text>
+<path d="M 560 132 Q 602 132 645 132" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="602" y="115" class="el" text-anchor="middle">2__→2__</text>
+<path d="M 452 146 Q 408 137 363 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="408" y="134" class="el" text-anchor="middle">20_→20_</text>
+<path d="M 452 146 Q 408 179 363 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="408" y="172" class="el" text-anchor="middle">0__→0__</text>
+<path d="M 452 146 Q 408 221 363 170" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="408" y="214" class="el" text-anchor="middle">___→___</text>
+<path d="M 755 132 Q 798 132 840 132" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="798" y="125" class="el" text-anchor="middle">2_1→2_1</text>
+<path d="M 645 139 Q 505 158 365 177" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="505" y="151" class="el" text-anchor="middle">2__→2__</text>
+<path d="M 857 111 C 837 75 953 75 933 111" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="895" y="89" class="el" text-anchor="middle">2_1→2__</text>
+<path d="M 840 137 Q 602 95 365 179" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="602" y="86" class="el" text-anchor="middle">2__→2__</text>
+<path d="M 840 137 Q 602 137 365 179" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="602" y="142" class="el" text-anchor="middle">0__→0__</text>
+<path d="M 840 137 Q 602 179 365 179" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="602" y="172" class="el" text-anchor="middle">1__→1__</text>
+<path d="M 950 132 Q 992 132 1035 132" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="992" y="125" class="el" text-anchor="middle">___→___</text>
+<path d="M 840 137 Q 602 221 365 179" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>
+<text x="602" y="214" class="el" text-anchor="middle">__1→__1</text>
+<g class="nd start"><rect x="63" y="111" width="104" height="42" rx="5"/><text x="115" y="138" text-anchor="middle">q0</text></g>
+<circle cx="54" cy="132" r="4" fill="#d8a548"/>
+<g class="nd"><rect x="258" y="59" width="104" height="42" rx="5"/><text x="310" y="86" text-anchor="middle">q_pre1</text></g>
+<g class="nd"><rect x="453" y="111" width="104" height="42" rx="5"/><text x="505" y="138" text-anchor="middle">q1</text></g>
+<g class="nd"><rect x="648" y="111" width="104" height="42" rx="5"/><text x="700" y="138" text-anchor="middle">q_pre2</text></g>
+<g class="nd"><rect x="843" y="111" width="104" height="42" rx="5"/><text x="895" y="138" text-anchor="middle">q2</text></g>
+<g class="nd acc"><rect x="1038" y="111" width="104" height="42" rx="22"/><text x="1090" y="138" text-anchor="middle">q_accept</text></g>
+<g class="nd rej"><rect x="258" y="163" width="104" height="42" rx="22"/><text x="310" y="190" text-anchor="middle">q_reject</text></g>
 </svg>
 <h3>Tabla de transiciones &delta;</h3><table><thead><tr><th>Estado</th><th>Lee</th><th>Escribe</th><th>Avanza</th><th>Siguiente</th></tr></thead><tbody>
 <tr><td class='mono'>q0</td><td class='mono'>0 _ _</td><td class='mono'>0 0 _</td><td class='mono'>R R S</td><td class='mono'>q0</td></tr>

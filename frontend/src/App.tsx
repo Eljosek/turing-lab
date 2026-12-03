@@ -508,7 +508,10 @@ export default function App() {
         <div>
           <b>{GROUP}</b> — {TEAM.join(' · ')}
         </div>
-        <div className="muted">Simulador propio: FastAPI (motor formal) + React (interfaz) · código y trazzas en el repositorio</div>
+        <div className="muted">
+          Simulador propio: FastAPI (motor formal) + React (interfaz) · código y trazas en el repositorio ·{' '}
+          <a href="./informe.html">informe de simulaciones</a> · <a href="./TABLAS_DELTA.md">tablas δ</a>
+        </div>
       </footer>
     </div>
   );

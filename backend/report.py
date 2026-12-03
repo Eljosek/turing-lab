@@ -31,6 +31,29 @@ CASES = {
 
 
 # ---------------------------------------------------------------- SVG
+NODE_W, NODE_H = 104, 42
+
+
+def _declutter(points, w=72, h=26):
+    """Separa verticalmente las etiquetas que se solapan."""
+    out = [(x, y) for (x, y) in points]
+    for _ in range(140):
+        moved = False
+        for i in range(len(out)):
+            for j in range(i + 1, len(out)):
+                ax, ay = out[i]
+                bx, by = out[j]
+                if abs(ax - bx) < w and abs(ay - by) < h:
+                    d = -1 if ay <= by else 1
+                    push = (h - abs(ay - by)) / 2 + 1.5
+                    out[i] = (ax, ay + d * push)
+                    out[j] = (bx, by - d * push)
+                    moved = True
+        if not moved:
+            break
+    return out
+
+
 def build_graph(Q, q0, edges):
     """Layout por niveles (BFS) y dibujo SVG del diagrama de estados."""
     level = {q0: 0}
@@ -49,7 +72,7 @@ def build_graph(Q, q0, edges):
     for q in Q:
         buckets.setdefault(level[q], []).append(q)
     levels = sorted(buckets)
-    COL_W, ROW_H = 190, 100
+    COL_W, ROW_H = 195, 104
     tallest = max(len(buckets[l]) for l in levels)
     total_h = (tallest - 1) * ROW_H
     pos = {}
@@ -57,36 +80,59 @@ def build_graph(Q, q0, edges):
         qs = buckets[l]
         h = (len(qs) - 1) * ROW_H
         for qi, q in enumerate(qs):
-            pos[q] = (110 + li * COL_W, 70 + total_h / 2 + qi * ROW_H - h / 2)
+            pos[q] = (115 + li * COL_W, 80 + total_h / 2 + qi * ROW_H - h / 2)
 
-    W = 110 * 2 + (len(levels) - 1) * COL_W
-    H = 70 * 2 + total_h
+    W = 115 * 2 + (len(levels) - 1) * COL_W
+    H = 80 * 2 + total_h + 30
 
-    out = [f'<svg viewBox="0 0 {W} {H}" class="dg" role="img">']
-    # aristas
-    pair_count = {}
+    # aristas: agrupar por par para separar las paralelas
+    pair_count, pair_total = {}, {}
     for e in edges:
         key = (e["from"], e["to"])
-        idx = pair_count.get(key, 0)
-        pair_count[key] = idx + 1
-        total = sum(1 for x in edges if (x["from"], x["to"]) == key)
+        pair_count[key] = pair_count.get(key, 0) + 1
+    for e in edges:
+        pair_total[(e["from"], e["to"])] = pair_count[(e["from"], e["to"])]
+
+    seen = {}
+    raw_labels = []
+    prepared = []
+    for e in edges:
+        key = (e["from"], e["to"])
+        idx = seen.get(key, 0)
+        seen[key] = idx + 1
+        total = pair_total[key]
         ax, ay = pos[e["from"]]
         bx, by = pos[e["to"]]
-        dx, dy = bx - ax, by - ay
-        dist = max((dx * dx + dy * dy) ** 0.5, 1)
-        r = 50
-        x1, y1 = ax + dx / dist * r, ay + dy / dist * r
-        x2, y2 = bx - dx / dist * r, by - dy / dist * r
-        off = (idx - (total - 1) / 2) * 42 if total > 1 else 0
-        mx, my = (x1 + x2) / 2, (y1 + y2) / 2 + off
-        out.append(
-            f'<path d="M {x1:.0f} {y1:.0f} Q {mx:.0f} {my:.0f} {x2:.0f} {y2:.0f}" '
-            f'fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>'
-        )
-        out.append(
-            f'<text x="{mx:.0f}" y="{my - 7:.0f}" class="el" text-anchor="middle">{html.escape(e["label"])}</text>'
-        )
-    # nodos
+        if e["from"] == e["to"]:
+            lift = 36 + idx * 34
+            x1, x2 = ax - NODE_W / 2 + 14, ax + NODE_W / 2 - 14
+            y = ay - NODE_H / 2
+            d = (f"M {x1:.0f} {y:.0f} C {x1 - 20:.0f} {y - lift:.0f} "
+                 f"{x2 + 20:.0f} {y - lift:.0f} {x2:.0f} {y:.0f}")
+            label = (ax, y - 22 - idx * 34)
+        else:
+            dx, dy = bx - ax, by - ay
+            dist = max((dx * dx + dy * dy) ** 0.5, 1)
+            r = NODE_W / 2 + 3
+            x1, y1 = ax + dx / dist * r, ay + dy / dist * r
+            x2, y2 = bx - dx / dist * r, by - dy / dist * r
+            off = (idx - (total - 1) / 2) * 42 if total > 1 else 0
+            mx, my = (x1 + x2) / 2, (y1 + y2) / 2 + off
+            d = f"M {x1:.0f} {y1:.0f} Q {mx:.0f} {my:.0f} {x2:.0f} {y2:.0f}"
+            label = (mx, my - 7)
+        raw_labels.append(label)
+        prepared.append((e, d, label))
+
+    labels = _declutter(raw_labels)
+
+    out = [f'<svg viewBox="0 0 {W:.0f} {H:.0f}" class="dg" role="img">',
+           '<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" '
+           'markerHeight="6" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" '
+           'fill="#4b5573"/></marker></defs>']
+    for (e, d, _), (lx, ly) in zip(prepared, labels):
+        out.append(f'<path d="{d}" fill="none" stroke="#4b5573" stroke-width="1.6" marker-end="url(#ar)"/>')
+        out.append(f'<text x="{lx:.0f}" y="{ly:.0f}" class="el" text-anchor="middle">{html.escape(e["label"])}</text>')
+
     for q in Q:
         x, y = pos[q]
         cls = "nd"
@@ -98,9 +144,12 @@ def build_graph(Q, q0, edges):
             cls += " rej"
         rx = 22 if q in ("q_accept", "q_reject") else 5
         out.append(
-            f'<g class="{cls}"><rect x="{x - 52:.0f}" y="{y - 21:.0f}" width="104" height="42" rx="{rx}"/>'
+            f'<g class="{cls}"><rect x="{x - NODE_W / 2:.0f}" y="{y - NODE_H / 2:.0f}" '
+            f'width="{NODE_W}" height="{NODE_H}" rx="{rx}"/>'
             f'<text x="{x:.0f}" y="{y + 6:.0f}" text-anchor="middle">{html.escape(q)}</text></g>'
         )
+        if q == q0:
+            out.append(f'<circle cx="{x - NODE_W / 2 - 9:.0f}" cy="{y:.0f}" r="4" fill="#d8a548"/>')
     out.append("</svg>")
     return "\n".join(out)
 
