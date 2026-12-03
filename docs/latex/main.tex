@@ -1,0 +1,79 @@
+% =====================================================================
+% Proyecto teórico-práctico — Máquinas de Turing · Grupo Octopus
+% Documento único dividido en 4 partes (una por integrante).
+% Compilar con: pdflatex main.tex (dos veces)
+% Cada integrante transcribe SU parte al documento colaborativo.
+% =====================================================================
+\documentclass[12pt,a4paper]{article}
+
+\usepackage[spanish]{babel}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+\usepackage{graphicx}
+\usepackage{longtable,booktabs}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,linkcolor=blue!60!black,urlcolor=blue!60!black}
+
+\newcommand{\blank}{\ensuremath{\square}}
+
+\title{Proyecto teórico-práctico: Máquinas de Turing\\
+\large Gramáticas y Lenguajes Formales --- Grupo Octopus}
+\author{Darwin Tovar \and Felipe Gonzales \and Jose Herrera \and Cristian Pescador}
+\date{Diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\begin{tabular}{ll}
+\textbf{Simulador (Vercel, con API):} & \url{https://turing-lab-lake.vercel.app/} \\
+\textbf{Respaldo (GitHub Pages):} & \url{https://eljosek.github.io/turing-lab/} \\
+\textbf{Código fuente:} & \url{https://github.com/Eljosek/turing-lab} \\
+\textbf{Informe de simulaciones:} & \url{https://eljosek.github.io/turing-lab/informe.html} \\
+\end{tabular}
+\end{center}
+
+\section*{Reparto del documento}
+\addcontentsline{toc}{section}{Reparto del documento}
+El documento está dividido en cuatro partes, una por integrante. Cada uno transcribe su parte al
+documento colaborativo y reemplaza sus figuras con su captura real del simulador y su diagrama
+dibujado a mano. Nadie edita la parte de otro sin avisar.
+
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+Parte & Responsable & Contenido \\
+\midrule
+Parte 1 & Darwin Tovar & Origen, definición formal y máquina E1 (\texttt{a\textsuperscript{n}b\textsuperscript{n}}) \\
+Parte 2 & Felipe Gonzales & DTM frente a NDTM y máquina E2 (palíndromos) \\
+Parte 3 & Jose Herrera & Mono frente a multicinta, equivalencia y máquina E3 (suma) \\
+Parte 4 & Cristian Pescador & Jerarquía de Chomsky, máquina E4 (\texttt{0\textsuperscript{n}1\textsuperscript{n}2\textsuperscript{n}}) y conclusiones \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section*{Introducción general}
+\addcontentsline{toc}{section}{Introducción general}
+Este proyecto demuestra que las máquinas de Turing monocinta y multicinta tienen el mismo poder
+computacional, pero distinta eficiencia y comodidad de programación. Para probarlo se construyó un
+simulador propio (frontend React + backend FastAPI) con cuatro máquinas verificadas, una por integrante.
+Cada parte de este documento presenta la teoría asignada, el modelo formal completo de la máquina
+correspondiente y la evidencia de simulación que la respalda. Las trazas citadas las generó el motor
+formal del proyecto y están publicadas en el informe de simulaciones.
+
+\tableofcontents
+\newpage
+
+\input{parte1_darwin}
+\input{parte2_felipe}
+\input{parte3_jose}
+\input{parte4_cristian}
+
+\end{document}
