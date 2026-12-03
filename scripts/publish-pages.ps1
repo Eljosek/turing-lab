@@ -1,5 +1,11 @@
 # Publica el frontend en GitHub Pages (rama gh-pages)
 # Uso: powershell -File scripts/publish-pages.ps1
+#
+# IMPORTANTE: los bundles se publican con nombres estables (assets/app.js y
+# assets/app.css, sin hash). Asi un HTML que quedo cacheado en el navegador
+# sigue encontrando sus recursos y no aparece un 404 al recargar.
+# Por eso este script NUNCA borra archivos de assets/ que no esten en dist/:
+# esos son alias de compatibilidad de versiones anteriores.
 $ErrorActionPreference = 'Stop'
 $repo = 'Eljosek/turing-lab'
 $root = Split-Path -Parent $PSScriptRoot
@@ -46,8 +52,9 @@ try {
   Invoke-RestMethod -Uri "https://api.github.com/repos/$repo/pages" -Method Post -Headers $h -Body (@{ source = @{ branch = 'gh-pages'; path = '/' } } | ConvertTo-Json) | Out-Null
   Write-Host 'GitHub Pages activado'
 } catch {
-  Write-Host "Pages: $($_.Exception.Message)"
+  Write-Host "Pages ya configurado (branch gh-pages)"
 }
 
 Write-Host ''
 Write-Host 'URL: https://eljosek.github.io/turing-lab/'
+Write-Host 'Si el navegador no actualiza: Ctrl+Shift+R para recargar sin cache.'

@@ -9,5 +9,15 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: false,
+    rollupOptions: {
+      output: {
+        // Nombres de archivo estables (sin hash). Asi una pagina que quedo
+        // cacheada con un HTML viejo sigue encontrando sus recursos y no
+        // aparece un 404 al recargar.
+        entryFileNames: 'assets/app.js',
+        chunkFileNames: 'assets/[name].js',
+        assetFileNames: 'assets/app.[ext]',
+      },
+    },
   },
 })

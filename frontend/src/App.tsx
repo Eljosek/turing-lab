@@ -150,31 +150,34 @@ export default function App() {
       : (machine.type === 'multi' ? tapeInputs : [input]);
     setCursor(0); setPlaying(false); setQuizState('idle'); setQuizPick(null);
 
-    // Si el backend está disponible, la traza la calcula y verifica la API.
-    if (apiOk) {
-      fetch(`${apiBase}/api/simulate/run`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ machine_id: machine.id, input: vals[0], inputs: vals, max_steps: 900 }),
-      })
-        .then((r) => r.json())
-        .then((data) => {
-          if (data && Array.isArray(data.trace)) {
-            setResult(data as unknown as SimResult);
-            setResultFor(machine.id);
-            return;
-          }
-          throw new Error('respuesta inesperada');
-        })
-        .catch(() => {
-          const r = simulate(machine, vals, 900);
-          setResult(r); setResultFor(machine.id);
-        });
-      return;
-    }
+    // 1) Respuesta inmediata con el motor local: el simulador NUNCA se queda
+    //    en blanco, aunque el backend no esté disponible.
+    const local = simulate(machine, vals, 900);
+    setResult(local); setResultFor(machine.id);
 
-    const r = simulate(machine, vals, 900);
-    setResult(r); setResultFor(machine.id);
+    // 2) Si el backend está disponible, se pide la traza verificada por él.
+    //    Con tiempo límite: si no responde, se conserva la traza local.
+    if (!apiOk) return;
+    const ctrl = new AbortController();
+    const timeout = window.setTimeout(() => ctrl.abort(), 4000);
+    fetch(`${apiBase}/api/simulate/run`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ machine_id: machine.id, input: vals[0], inputs: vals, max_steps: 900 }),
+      signal: ctrl.signal,
+    })
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
+      .then((data) => {
+        clearTimeout(timeout);
+        if (data && Array.isArray(data.trace) && data.trace.length > 0) {
+          setResult(data as unknown as SimResult);
+          setResultFor(machine.id);
+        }
+      })
+      .catch(() => {
+        clearTimeout(timeout);
+        setApiOk(false); // el backend no respondió: seguimos con el motor local
+      });
   };
 
   const active = resultFor === machine.id ? result : null;
