@@ -40,7 +40,7 @@ turing-lab/
     app/main.py                       API REST (FastAPI)
     test_all.py                       14 casos de prueba (acepta / rechaza)
     report.py                         Genera el informe HTML y las tablas en Markdown
-  docs/                               Informe, tablas, estructura del documento, guiones, checklist
+  docs/                               Informe, tablas, teoría, estructura del documento, guiones, checklist
   scripts/publish-pages.ps1           Publica el frontend en la rama gh-pages
   .github/workflows/ci.yml            Pruebas + informe + publicación automática
   vercel.json                         Despliegue fullstack en Vercel
