@@ -1,0 +1,120 @@
+% =====================================================================
+% PARTE 2 — Felipe Gonzales
+% DTM frente a NDTM + máquina E2 (palíndromos pares, monocinta)
+% =====================================================================
+
+\section{Máquinas deterministas y no deterministas, y máquina E2 (palíndromos)}
+\label{sec:felipe}
+\textbf{Responsable: Felipe Gonzales.} Esta sección define el determinismo frente al no
+determinismo, aclara por qué en máquinas de Turing no cambia el poder expresivo (a diferencia de
+los autómatas de pila ya vistos) y presenta el modelo completo de la máquina E2 con su evidencia.
+
+\subsection{Determinismo frente a no determinismo}
+
+Una máquina es \textbf{determinista (DTM)} si para cada par (estado, símbolo leído) hay como máximo
+una transición aplicable: el cómputo es una línea recta, el paso siguiente está forzado. Es
+\textbf{no determinista (NDTM)} si un par admite varias transiciones: el cómputo es un
+\textbf{árbol}, cada opción abre una rama. La aceptación es \textbf{existencial}: basta que
+\textit{una} rama consuma toda la entrada y llegue a aceptar; las demás pueden bloquearse o rechazar.
+
+El contraste con el curso es instructivo. En autómatas finitos el no determinismo no añade lenguajes
+(todo AFN equivale a un AFD). En autómatas de pila sí: los deterministas reconocen un subconjunto
+propio de los independientes del contexto (por eso el palíndromo sin marcador central exigía adivinar
+la mitad). \textbf{En máquinas de Turing, DTM y NDTM reconocen exactamente los mismos lenguajes}:
+toda NDTM se simula con una DTM que explora el árbol por anchura (BFS). La diferencia es de eficiencia,
+no de potencia; la simulación puede costar tiempo exponencial.
+
+\subsection{Modelo formal de la máquina E2}
+
+La máquina E2 reconoce palíndromos pares $ww^R$ sobre $\{0,1\}$: marca el primer símbolo sin marcar
+con $X$, va al extremo derecho saltando las $X$ ya emparejadas, comprueba que el último símbolo sin
+marcar coincida, lo marca y vuelve al inicio. Repite hasta vaciar la cinta (longitud impar rechaza).
+
+\begin{equation}
+\begin{aligned}
+Q &= \{q_0, q_{1\_0}, q_{1\_1}, q_{\mathit{check0}}, q_{\mathit{check1}}, q_{\mathit{back}}, q_{\mathit{accept}}, q_{\mathit{reject}}\} \\
+\Sigma &= \{0, 1\}, \quad
+\Gamma = \{0, 1, X, \blank\}, \quad
+q_0 = q_0, \quad F = \{q_{\mathit{accept}}\}
+\end{aligned}
+\end{equation}
+
+\begin{center}
+\small
+\begin{longtable}{lllll}
+\toprule
+Estado & Lee & Escribe & Avanza & Siguiente \\
+\midrule
+\endhead
+$q_0$ & $X$ & $X$ & $R$ & $q_0$ \\
+$q_0$ & $0$ & $X$ & $R$ & $q_{1\_0}$ \\
+$q_0$ & $1$ & $X$ & $R$ & $q_{1\_1}$ \\
+$q_0$ & $\blank$ & $\blank$ & $R$ & $q_{\mathit{accept}}$ \\
+$q_{1\_0}$ & $0$ & $0$ & $R$ & $q_{1\_0}$ \\
+$q_{1\_0}$ & $1$ & $1$ & $R$ & $q_{1\_0}$ \\
+$q_{1\_0}$ & $X$ & $X$ & $R$ & $q_{1\_0}$ \\
+$q_{1\_0}$ & $\blank$ & $\blank$ & $L$ & $q_{\mathit{check0}}$ \\
+$q_{1\_1}$ & $0$ & $0$ & $R$ & $q_{1\_1}$ \\
+$q_{1\_1}$ & $1$ & $1$ & $R$ & $q_{1\_1}$ \\
+$q_{1\_1}$ & $X$ & $X$ & $R$ & $q_{1\_1}$ \\
+$q_{1\_1}$ & $\blank$ & $\blank$ & $L$ & $q_{\mathit{check1}}$ \\
+$q_{\mathit{check0}}$ & $X$ & $X$ & $L$ & $q_{\mathit{check0}}$ \\
+$q_{\mathit{check0}}$ & $0$ & $X$ & $L$ & $q_{\mathit{back}}$ \\
+$q_{\mathit{check0}}$ & $1$ & $1$ & $S$ & $q_{\mathit{reject}}$ \\
+$q_{\mathit{check0}}$ & $\blank$ & $\blank$ & $S$ & $q_{\mathit{reject}}$ \\
+$q_{\mathit{check1}}$ & $X$ & $X$ & $L$ & $q_{\mathit{check1}}$ \\
+$q_{\mathit{check1}}$ & $1$ & $X$ & $L$ & $q_{\mathit{back}}$ \\
+$q_{\mathit{check1}}$ & $0$ & $0$ & $S$ & $q_{\mathit{reject}}$ \\
+$q_{\mathit{check1}}$ & $\blank$ & $\blank$ & $S$ & $q_{\mathit{reject}}$ \\
+$q_{\mathit{back}}$ & $0$ & $0$ & $L$ & $q_{\mathit{back}}$ \\
+$q_{\mathit{back}}$ & $1$ & $1$ & $L$ & $q_{\mathit{back}}$ \\
+$q_{\mathit{back}}$ & $X$ & $X$ & $L$ & $q_{\mathit{back}}$ \\
+$q_{\mathit{back}}$ & $\blank$ & $\blank$ & $R$ & $q_0$ \\
+\bottomrule
+\caption{Tabla de transición de E2 (24 reglas). Las filas de $q_{\mathit{check}}$ saltan las $X$ de la derecha para hallar el extremo sin marcar.}
+\label{tab:e2}
+\end{longtable}
+\end{center}
+
+\subsection{Evidencia del simulador (E2)}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Entrada & Resultado & Pasos & Lectura \\
+\midrule
+\texttt{0110} & acepta & 25 & espejo completo \\
+\texttt{1001} & acepta & 25 & espejo completo \\
+\texttt{0011} & rechaza & 6 & no es espejo \\
+\texttt{010} & rechaza & 16 & longitud impar \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Traza inicial de \texttt{0110}: \texttt{q0} lee $0$ → escribe $X$, avanza $R$ (``marco la izquierda'');
+el control va al extremo derecho; $q_{\mathit{check0}}$ salta la derecha ya marcada, lee $0$ → escribe
+$X$ y vuelve con $q_{\mathit{back}}$ (``emparejo los extremos''). El ciclo compara el siguiente par
+hasta vaciar la cinta. Con \texttt{0011} la primera comparación ya falla: se lee $0$ a la izquierda y
+$1$ a la derecha, y la máquina rechaza en 6 pasos.
+
+\begin{figure}[h]
+\centering
+\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E2-1: captura del simulador con \texttt{0110} (ida y vuelta del cabezal visible en la traza). Reemplazar por captura real. \vspace{1.2cm}}}
+\caption{Simulación de E2 con \texttt{0110}.}
+\label{fig:e2-sim}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E2-2: diagrama de estados de E2 dibujado a mano + árbol de cómputo con una rama aceptante y una bloqueada (aceptación existencial). Reemplazar por los dibujos validados contra la Tabla~\ref{tab:e2}. \vspace{1.2cm}}}
+\caption{Diagrama de E2 y árbol NDTM conceptual (dibujos propios).}
+\label{fig:e2-diag}
+\end{figure}
+
+\subsection{Guía de transcripción (Felipe)}
+Transcribe en este orden: (1) definiciones de DTM y NDTM con el árbol y la aceptación existencial,
+(2) el contraste AFN$\equiv$AFD frente a APD$\subsetneq$APND y la equivalencia DTM$\equiv$NDTM por BFS,
+(3) el modelo E2 completo con la Tabla~\ref{tab:e2}, explicando por qué $q_{\mathit{check}}$ salta las $X$,
+(4) los cuatro casos con sus pasos y la traza de \texttt{0110} frente al rechazo rápido de \texttt{0011},
+(5) las Figuras~\ref{fig:e2-sim} y~\ref{fig:e2-diag} con material real. En el video, muestra la ida y
+vuelta del cabezal en el simulador mientras narras cada emparejamiento.

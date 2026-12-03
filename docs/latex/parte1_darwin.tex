@@ -1,0 +1,138 @@
+% =====================================================================
+% PARTE 1 — Darwin Tovar
+% Origen y fundamentos + definición formal + máquina E1 (a^n b^n, monocinta)
+% Transcribir al documento colaborativo en la sección que te corresponda.
+% =====================================================================
+
+\section{Origen, definición formal y máquina E1 (\texorpdfstring{\(a^n b^n\)}{a^n b^n})}
+\label{sec:darwin}
+\textbf{Responsable: Darwin Tovar.} Esta sección cubre el origen histórico, la definición
+matemática de la máquina de Turing y el modelo completo de la máquina E1, con su evidencia
+de simulación.
+
+\subsection{Origen y fundamentos}
+
+El problema que originó la máquina de Turing fue el \textit{Entscheidungsproblem} de Hilbert (1928):
+¿existe un procedimiento mecánico y general que decida si una fórmula de primer orden es un teorema?
+Gödel (1931) demostró que todo sistema expresivo contiene enunciados indecidibles dentro del sistema,
+pero faltaba definir con precisión qué significa ``procedimiento mecánico''.
+
+Turing (1936, \textit{On Computable Numbers}) propuso un modelo mínimo: una cinta infinita en ambas
+direcciones, un cabezal que lee, escribe y se desplaza una celda, y un control con un número finito de
+estados. Con ese modelo demostró que el \textit{Entscheidungsproblem} no tiene solución y que toda
+función intuitivamente computable se describe con su máquina. Church llegó el mismo año a la misma
+conclusión por otro camino (cálculo lambda): la coincidencia se conoce como la
+\textbf{tesis de Church-Turing}.
+
+\subsection{Definición matemática y componentes}
+
+Una máquina de Turing determinista monocinta es la 7-tupla
+\begin{equation}
+M = (Q, \Sigma, \Gamma, \delta, q_0, \blank, F)
+\end{equation}
+donde $Q$ es el conjunto finito de estados, $\Sigma$ el alfabeto de entrada, $\Gamma$ el alfabeto
+de cinta ($\Sigma \subset \Gamma$, $\blank \in \Gamma \setminus \Sigma$), $\delta$ la función de
+transición, $q_0 \in Q$ el estado inicial, $\blank$ el blanco y $F \subseteq Q$ los estados de
+aceptación. La transición monocinta tiene la forma
+\begin{equation}
+\delta(q, a) = (q', b, D), \qquad D \in \{L, R, S\},
+\end{equation}
+que se lee: estando en $q$ y leyendo $a$, se escribe $b$, se avanza en dirección $D$ y se pasa a $q'$.
+
+Una \textbf{configuración} es el estado completo en un instante (estado, contenido de la cinta,
+posición del cabezal). Un \textbf{cómputo} es la cadena de configuraciones desde la inicial. La máquina
+\textbf{acepta} si llega a $q_{\mathit{accept}}$, \textbf{rechaza} si llega a $q_{\mathit{reject}}$ o se queda
+sin transición, y \textbf{no para} si repite configuraciones (el simulador avisa con un límite de pasos).
+
+\subsection{Modelo formal de la máquina E1}
+
+La máquina E1 reconoce el lenguaje $\{a^n b^n \mid n \geq 1\}$: primero marca cada $a$ con $X$,
+busca la primera $b$ sin marcar y la marca con $Y$, regresa a la izquierda y repite. Cuando ya no
+quedan $a$, verifica que solo queden $Y$ y acepta. Es el ejemplo clásico de lenguaje no regular
+(Tipo~2) que ningún autómata finito reconoce.
+
+\begin{equation}
+\begin{aligned}
+Q &= \{q_0, q_1, q_2, q_3, q_{\mathit{accept}}, q_{\mathit{reject}}\} \\
+\Sigma &= \{a, b\}, \quad
+\Gamma = \{a, b, X, Y, \blank\}, \quad
+q_0 = q_0, \quad F = \{q_{\mathit{accept}}\}
+\end{aligned}
+\end{equation}
+
+\begin{center}
+\small
+\begin{longtable}{lllll}
+\toprule
+Estado & Lee & Escribe & Avanza & Siguiente \\
+\midrule
+\endhead
+$q_0$ & $a$ & $X$ & $R$ & $q_1$ \\
+$q_0$ & $X$ & $X$ & $R$ & $q_0$ \\
+$q_0$ & $Y$ & $Y$ & $R$ & $q_3$ \\
+$q_0$ & $b$ & $b$ & $S$ & $q_{\mathit{reject}}$ \\
+$q_0$ & $\blank$ & $\blank$ & $S$ & $q_{\mathit{reject}}$ \\
+$q_1$ & $a$ & $a$ & $R$ & $q_1$ \\
+$q_1$ & $X$ & $X$ & $R$ & $q_1$ \\
+$q_1$ & $Y$ & $Y$ & $R$ & $q_1$ \\
+$q_1$ & $b$ & $Y$ & $L$ & $q_2$ \\
+$q_1$ & $\blank$ & $\blank$ & $S$ & $q_{\mathit{reject}}$ \\
+$q_2$ & $a$ & $a$ & $L$ & $q_2$ \\
+$q_2$ & $b$ & $b$ & $L$ & $q_2$ \\
+$q_2$ & $Y$ & $Y$ & $L$ & $q_2$ \\
+$q_2$ & $X$ & $X$ & $R$ & $q_0$ \\
+$q_2$ & $\blank$ & $\blank$ & $S$ & $q_{\mathit{reject}}$ \\
+$q_3$ & $Y$ & $Y$ & $R$ & $q_3$ \\
+$q_3$ & $\blank$ & $\blank$ & $R$ & $q_{\mathit{accept}}$ \\
+$q_3$ & $a$ & $a$ & $S$ & $q_{\mathit{reject}}$ \\
+$q_3$ & $b$ & $b$ & $S$ & $q_{\mathit{reject}}$ \\
+$q_3$ & $X$ & $X$ & $S$ & $q_{\mathit{reject}}$ \\
+\bottomrule
+\caption{Tabla de transición de E1 (20 reglas).}
+\label{tab:e1}
+\end{longtable}
+\end{center}
+
+\subsection{Evidencia del simulador (E1)}
+
+Casos verificados con el motor formal (pasos contados por la traza real):
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Entrada & Resultado & Pasos & Lectura \\
+\midrule
+\texttt{aabb} & acepta & 13 & caso básico \\
+\texttt{aaabbb} & acepta & 25 & caso largo \\
+\texttt{aab} & rechaza & 8 & sobra una $a$ \\
+\texttt{abab} & rechaza & --- & orden incorrecto \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Traza inicial de \texttt{aabb} (el informe completo está en \texttt{INFORME\_SIMULACIONES.html}):
+\texttt{q0} lee $a$ → escribe $X$, avanza $R$, pasa a \texttt{q1} (``marco la primera $a$'');
+\texttt{q1} lee $a$ → avanza $R$ (``busco la primera $b$''); \texttt{q1} lee $b$ → escribe $Y$,
+avanza $L$, pasa a \texttt{q2} (``marco la primera $b$''); \texttt{q2} retrocede hasta la $X$ y
+vuelve a \texttt{q0}. El ciclo se repite hasta agotar los pares.
+
+\begin{figure}[h]
+\centering
+\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E1-1: captura del simulador con \texttt{aabb} en el paso 5 (cinta \texttt{XaaYbb}, cabezal resaltado). Reemplazar por captura real. \vspace{1.2cm}}}
+\caption{Simulación de E1 con \texttt{aabb}.}
+\label{fig:e1-sim}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E1-2: diagrama de estados de E1 dibujado a mano (Excalidraw/draw.io). Reemplazar por el dibujo validado contra la Tabla~\ref{tab:e1}. \vspace{1.2cm}}}
+\caption{Diagrama de estados de E1 (dibujo propio, no generado por IA).}
+\label{fig:e1-diag}
+\end{figure}
+
+\subsection{Guía de transcripción (Darwin)}
+Transcribe a tu sección del documento colaborativo, en este orden: (1) el párrafo de Hilbert--Gödel--Turing
+con tus palabras, (2) la 7-tupla con la Tabla de símbolos explicada, (3) la definición de configuración,
+cómputo y parada con el ejemplo de \texttt{aabb}, (4) el modelo E1 completo con la Tabla~\ref{tab:e1},
+(5) los cuatro casos con sus pasos y la traza inicial, (6) las Figuras~\ref{fig:e1-sim} y~\ref{fig:e1-diag}
+con sus capturas reales. En el video, explica E1 siguiendo exactamente esta sección.

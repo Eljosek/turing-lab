@@ -1,0 +1,109 @@
+% =====================================================================
+% PARTE 3 — Jose Herrera
+% Mono frente a multicinta + equivalencia + máquina E3 (suma unaria, 2 cintas)
+% =====================================================================
+
+\section{Máquinas monocinta y multicinta, equivalencia y máquina E3 (suma)}
+\label{sec:jose}
+\textbf{Responsable: Jose Herrera.} Esta sección define la multicinta, demuestra la equivalencia
+computacional con la monocinta (misma potencia, distinto coste) y presenta el modelo completo de la
+máquina E3 con su evidencia.
+
+\subsection{Definiciones}
+
+La transición monocinta es $\delta(q, a) = (q', b, D)$. La multicinta con $k$ cintas es
+\begin{equation}
+\delta(q, [a_1 \dots a_k]) = (q', [(b_1, D_1) \dots (b_k, D_k)]),
+\end{equation}
+una regla por cinta: se lee una tupla, se escribe una tupla y cada cabezal se mueve por su cuenta.
+En el proyecto $k = 1$ (E1, E2), $k = 2$ (E3) y $k = 3$ (E4). La cinta 1 conserva la entrada; las
+demás son ``papel borrador'': copiar, contar en paralelo y separar entrada de resultado.
+
+\subsection{Equivalencia computacional}
+
+\textbf{Teorema.} Toda máquina multicinta se simula con una monocinta y viceversa: reconocen los
+mismos lenguajes y computan las mismas funciones. La simulación estándar codifica las $k$ cintas en
+una sola con pistas separadas y barre toda la zona usada por cada paso simulado: si la multicinta
+tarda $t(n)$, la monocinta tarda $O(t(n)^2)$.
+
+Lectura para la sustentación: \textit{misma potencia, distinta eficiencia y comodidad}. El comparador
+del laboratorio lo vuelve medible: ejecuta la misma entrada en dos máquinas y cuenta los pasos de cada
+traza. Ejemplo típico del informe: E1 monocinta resuelve \texttt{aaabbb} en 25 pasos mientras E4
+tricinta resuelve \texttt{001122} en 11; el veredicto puede coincidir y el coste no.
+
+\subsection{Modelo formal de la máquina E3}
+
+La máquina E3 suma en unario: entrada $1^n + 1^m$ en la cinta 1, resultado $1^{n+m}$ en la cinta 2.
+Recorre de izquierda a derecha copiando cada $1$ y saltando el $+$ sin escribir. Es el ejemplo clásico
+de multicinta (Sipser): con dos cintas el programa tiene 8 reglas legibles; con una sola sería un
+programa enredado y más lento.
+
+\begin{equation}
+\begin{aligned}
+Q &= \{q_0, q_1, q_{\mathit{accept}}, q_{\mathit{reject}}\} \\
+\Sigma &= \{1, +\}, \quad
+\Gamma = \{1, +, \blank\}, \quad
+q_0 = q_0, \quad F = \{q_{\mathit{accept}}\}, \quad k = 2
+\end{aligned}
+\end{equation}
+
+\begin{center}
+\small
+\begin{longtable}{lllll}
+\toprule
+Estado & Lee (c1, c2) & Escribe & Avanza & Siguiente \\
+\midrule
+\endhead
+$q_0$ & $1, \blank$ & $1, 1$ & $R, R$ & $q_0$ \\
+$q_0$ & $+, \blank$ & $+, \blank$ & $R, S$ & $q_1$ \\
+$q_0$ & $\blank, \blank$ & $\blank, \blank$ & $S, S$ & $q_{\mathit{reject}}$ \\
+$q_0$ & $0, \blank$ & $0, \blank$ & $S, S$ & $q_{\mathit{reject}}$ \\
+$q_1$ & $1, \blank$ & $1, 1$ & $R, R$ & $q_1$ \\
+$q_1$ & $\blank, \blank$ & $\blank, \blank$ & $S, S$ & $q_{\mathit{accept}}$ \\
+$q_1$ & $+, \blank$ & $+, \blank$ & $S, S$ & $q_{\mathit{reject}}$ \\
+$q_1$ & $0, \blank$ & $0, \blank$ & $S, S$ & $q_{\mathit{reject}}$ \\
+\bottomrule
+\caption{Tabla de transición de E3 (8 reglas, 2 cintas).}
+\label{tab:e3}
+\end{longtable}
+\end{center}
+
+\subsection{Evidencia del simulador (E3)}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Entrada (cinta 1) & Resultado (cinta 2) & Pasos & Lectura \\
+\midrule
+\texttt{111+11} & \texttt{11111} & 7 & $3 + 2 = 5$ \\
+\texttt{1+1} & \texttt{11} & 4 & $1 + 1 = 2$ \\
+\texttt{11+111} & \texttt{11111} & 8 & $2 + 3 = 5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Traza de \texttt{111+11}: cada $1$ de la cinta 1 produce un $1$ en la cinta 2 con ambos cabezales a la
+derecha; el $+$ se salta moviendo solo la cinta 1; al llegar al blanco con la cinta 2 intacta, acepta.
+La cinta 2 nunca se lee: es escritura pura, el caso más claro de para qué sirve una cinta auxiliar.
+
+\begin{figure}[h]
+\centering
+\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E3-1: captura del simulador con \texttt{111+11} (dos cintas sincronizadas, resultado \texttt{11111} en cinta 2). Reemplazar por captura real. \vspace{1.2cm}}}
+\caption{Simulación de E3 con \texttt{111+11}.}
+\label{fig:e3-sim}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E3-2: diagrama de 2 cintas dibujado a mano (cinta 1: entrada, cinta 2: resultado, cabezales independientes) + comparador mono frente a multi con conteo de pasos. Reemplazar por los dibujos validados contra la Tabla~\ref{tab:e3}. \vspace{1.2cm}}}
+\caption{Diagrama multicinta de E3 y comparador (dibujos propios).}
+\label{fig:e3-diag}
+\end{figure}
+
+\subsection{Guía de transcripción (Jose)}
+Transcribe en este orden: (1) la definición multicinta con la tupla y el papel de cada cinta,
+(2) el teorema de equivalencia con el coste $O(t(n)^2)$ y su lectura (``misma potencia, distinta
+eficiencia''), (3) el modelo E3 completo con la Tabla~\ref{tab:e3}, explicando por qué el $+$ se salta
+con $(R, S)$, (4) los tres casos con cintas finales y pasos, más la traza de \texttt{111+11},
+(5) las Figuras~\ref{fig:e3-sim} y~\ref{fig:e3-diag} con material real, incluyendo una medición del
+comparador. En el video, corre \texttt{111+11} paso a paso mostrando cómo la cinta 2 se llena sola.

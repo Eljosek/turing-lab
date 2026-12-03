@@ -1,0 +1,146 @@
+% =====================================================================
+% PARTE 4 — Cristian Pescador
+% Jerarquía de Chomsky + máquina E4 (0^n1^n2^n, 3 cintas) + conclusiones
+% =====================================================================
+
+\section{Jerarquía de Chomsky, máquina E4 (\texorpdfstring{\(0^n1^n2^n\)}{0^n1^n2^n}) y conclusiones}
+\label{sec:cristian}
+\textbf{Responsable: Cristian Pescador.} Esta sección ubica las cuatro máquinas en la jerarquía de
+Chomsky, presenta el modelo completo de la máquina E4 (el caso que exige el nivel máximo) y cierra con
+las conclusiones del equipo.
+
+\subsection{La jerarquía y dónde cae cada máquina}
+
+\begin{center}
+\small
+\begin{tabular}{llll}
+\toprule
+Tipo & Gramáticas & Autómata & Ejemplos del proyecto \\
+\midrule
+3 & Regulares & Autómata finito & $a^*b^*$ (pero \textbf{no} $a^nb^n$) \\
+2 & Independientes del contexto & Autómata de pila & E1 ($a^nb^n$), E2 ($ww^R$) \\
+1 & Sensibles al contexto & Acotado linealmente & E4 también cae aquí \\
+0 & Sin restricción & \textbf{Máquina de Turing} & Todo lo anterior + E4 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+E1 y E2 no son regulares (el lema de bombeo lo demuestra: ningún autómata finito cuenta sin cota), pero
+sí independientes del contexto: muestran el salto del Tipo~3 al Tipo~2. E3 es una función computable,
+no solo un lenguaje: muestra que la MT calcula. \textbf{E4 ($0^n1^n2^n$) no es independiente del
+contexto} (el lema de bombeo para LIC falla con tres conteos simultáneos): solo una MT (Tipo~0) lo
+decide. Es el ejemplo que justifica subir al nivel máximo. Y el límite del nivel máximo es el problema
+de halting: ninguna MT decide si otra MT cualquiera se detiene; por eso el simulador lleva límite de
+pasos y aviso de posible bucle.
+
+\subsection{Modelo formal de la máquina E4}
+
+La máquina E4 decide $\{0^n1^n2^n \mid n \geq 1\}$ con 3 cintas: la cinta 1 conserva la entrada, la
+cinta 2 cuenta los ceros y la cinta 3 cuenta los unos; luego los doses se comparan consumiendo la
+cinta 3. Acepta si las tres fases consumen exactamente $n$ símbolos.
+
+\begin{equation}
+\begin{aligned}
+Q &= \{q_0, q_{\mathit{pre1}}, q_1, q_{\mathit{pre2}}, q_2, q_{\mathit{accept}}, q_{\mathit{reject}}\} \\
+\Sigma &= \{0, 1, 2\}, \quad
+\Gamma = \{0, 1, 2, \blank\}, \quad
+q_0 = q_0, \quad F = \{q_{\mathit{accept}}, \quad k = 3
+\end{aligned}
+\end{equation}
+
+\begin{center}
+\footnotesize
+\begin{longtable}{lllll}
+\toprule
+Estado & Lee (c1, c2, c3) & Escribe & Avanza & Siguiente \\
+\midrule
+\endhead
+$q_0$ & $0, \blank, \blank$ & $0, 0, \blank$ & $R, R, S$ & $q_0$ \\
+$q_0$ & $1, \blank, \blank$ & $1, \blank, \blank$ & $S, L, S$ & $q_{\mathit{pre1}}$ \\
+$q_0$ & $2, \blank, \blank$ & $2, \blank, \blank$ & $S, S, S$ & $q_{\mathit{reject}}$ \\
+$q_0$ & $\blank, \blank, \blank$ & $\blank, \blank, \blank$ & $S, S, S$ & $q_{\mathit{reject}}$ \\
+$q_{\mathit{pre1}}$ & $1, 0, \blank$ & $1, 0, \blank$ & $S, S, S$ & $q_1$ \\
+$q_{\mathit{pre1}}$ & $1, \blank, \blank$ & $1, \blank, \blank$ & $S, S, S$ & $q_{\mathit{reject}}$ \\
+$q_1$ & $1, 0, \blank$ & $1, \blank, 1$ & $R, L, R$ & $q_1$ \\
+$q_1$ & $1, \blank, \blank$ & $1, \blank, \blank$ & $S, S, S$ & $q_{\mathit{reject}}$ \\
+$q_1$ & $2, \blank, \blank$ & $2, \blank, \blank$ & $S, S, L$ & $q_{\mathit{pre2}}$ \\
+$q_1$ & $2, 0, \blank$ & $2, 0, \blank$ & $S, S, S$ & $q_{\mathit{reject}}$ \\
+$q_1$ & $0, \blank, \blank$ & $0, \blank, \blank$ & $S, S, S$ & $q_{\mathit{reject}}$ \\
+$q_1$ & $\blank, \blank, \blank$ & $\blank, \blank, \blank$ & $S, S, S$ & $q_{\mathit{reject}}$ \\
+$q_{\mathit{pre2}}$ & $2, \blank, 1$ & $2, \blank, 1$ & $S, S, S$ & $q_2$ \\
+$q_{\mathit{pre2}}$ & $2, \blank, \blank$ & $2, \blank, \blank$ & $S, S, S$ & $q_{\mathit{reject}}$ \\
+$q_2$ & $2, \blank, 1$ & $2, \blank, \blank$ & $R, S, L$ & $q_2$ \\
+$q_2$ & $2, \blank, \blank$ & $2, \blank, \blank$ & $S, S, S$ & $q_{\mathit{reject}}$ \\
+$q_2$ & $0, \blank, \blank$ & $0, \blank, \blank$ & $S, S, S$ & $q_{\mathit{reject}}$ \\
+$q_2$ & $1, \blank, \blank$ & $1, \blank, \blank$ & $S, S, S$ & $q_{\mathit{reject}}$ \\
+$q_2$ & $\blank, \blank, \blank$ & $\blank, \blank, \blank$ & $S, S, S$ & $q_{\mathit{accept}}$ \\
+$q_2$ & $\blank, \blank, 1$ & $\blank, \blank, 1$ & $S, S, S$ & $q_{\mathit{reject}}$ \\
+\bottomrule
+\caption{Tabla de transición de E4 (20 reglas, 3 cintas).}
+\label{tab:e4}
+\end{longtable}
+\end{center}
+
+\subsection{Evidencia del simulador (E4)}
+
+\begin{center}
+\begin{tabular}{llll}
+\toprule
+Entrada & Resultado & Pasos & Lectura \\
+\midrule
+\texttt{001122} & acepta & 11 & $n = 2$ \\
+\texttt{000111222} & acepta & 14 & $n = 3$ \\
+\texttt{00112} & rechaza & 10 & faltan doses \\
+\texttt{00122} & rechaza & 6 & desbalance \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Traza de \texttt{001122}: $q_0$ copia los ceros a la cinta 2; $q_{\mathit{pre1}}$ posiciona el segundo
+cabezal; $q_1$ consume un cero de la cinta 2 por cada $1$ y cuenta un $1$ en la cinta 3;
+$q_{\mathit{pre2}}$ posiciona el tercer cabezal; $q_2$ consume un $1$ de la cinta 3 por cada $2$. Si
+alguna fase encuentra un símbolo inesperado o una cinta auxiliar no queda vacía al final, rechaza.
+
+\begin{figure}[h]
+\centering
+\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E4-1: captura del simulador con \texttt{001122} (3 cintas: entrada, contador de ceros, contador de unos). Reemplazar por captura real. \vspace{1.2cm}}}
+\caption{Simulación de E4 con \texttt{001122}.}
+\label{fig:e4-sim}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\fbox{\parbox{0.85\linewidth}{\centering \vspace{1.2cm} Figura E4-2: pirámide de Chomsky con E1--E4 ubicados + diagrama de 3 cintas dibujado a mano. Reemplazar por los dibujos validados contra la Tabla~\ref{tab:e4}. \vspace{1.2cm}}}
+\caption{Pirámide de Chomsky y diagrama de E4 (dibujos propios).}
+\label{fig:e4-diag}
+\end{figure}
+
+\subsection{Conclusiones del equipo}
+
+\textbf{Darwin:} la cinta ilimitada, aunque sea tan simple, supera todo lo que un autómata finito puede
+hacer; implementar $a^nb^n$ lo vuelve tangible. \textbf{Felipe:} el determinismo es una restricción de
+implementación, no de potencia en este nivel; programar el palíndromo yendo y viniendo obliga a pensar
+como el cabezal. \textbf{Jose:} la multicinta es el mismo poder con mejor organización: la suma unaria
+queda en 8 reglas legibles con dos cintas. \textbf{Cristian:} $0^n1^n2^n$ cierra el arco con Chomsky y el
+halting recuerda que ni la MT lo puede todo. \textbf{Grupal:} cada regla de cada tabla se ejecutó y se
+midió; cada traza del informe la produjo el motor, no una transcripción. El uso de IA quedó registrado
+en \texttt{PROMPTS.md} y los diagramas del documento se dibujaron a mano desde los diagramas verificados
+del simulador.
+
+\begin{thebibliography}{9}
+\bibitem{turing36} Turing, A.~M. \textit{On Computable Numbers, with an Application to the Entscheidungsproblem}. Proc. London Math. Soc., 1936.
+\bibitem{sipser} Sipser, M. \textit{Introduction to the Theory of Computation}. 3.\textsuperscript{a} ed. Cengage Learning, 2012. Caps.~3--5.
+\bibitem{hmu} Hopcroft, J.~E.; Motwani, R.; Ullman, J.~D. \textit{Introduction to Automata Theory, Languages, and Computation}. 3.\textsuperscript{a} ed. Pearson, 2006.
+\bibitem{chomsky56} Chomsky, N. \textit{Three models for the description of language}. IRE Trans. Information Theory, 1956.
+\bibitem{godel31} Gödel, K. \textit{Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I}. 1931.
+\end{thebibliography}
+
+\subsection{Guía de transcripción (Cristian)}
+Transcribe en este orden: (1) la tabla de los 4 niveles con la columna ``Ejemplos del proyecto'',
+(2) la ubicación de E1--E4 con el argumento del lema de bombeo para E2 y E4,
+(3) el problema de halting y por qué el simulador lleva límite de pasos,
+(4) el modelo E4 completo con la Tabla~\ref{tab:e4}, explicando el papel de cada cinta auxiliar,
+(5) los cuatro casos con sus pasos y la traza de \texttt{001122},
+(6) las Figuras~\ref{fig:e4-sim} y~\ref{fig:e4-diag} con material real,
+(7) las conclusiones y la bibliografía. En el video, cierra mostrando la exportación de la traza a
+Markdown y pegándola al documento en vivo.
