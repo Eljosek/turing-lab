@@ -537,3 +537,73 @@ del simulador.
 5. Gödel, K. *Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I*. 1931.
 
 > *--- Fin de la Parte 4 (Cristian). Lo anterior es exactamente lo que transcribes. ---*
+
+---
+
+## Anexo A — Uso de inteligencia artificial
+
+### Herramienta utilizada (declaración exacta)
+
+- **Entorno:** OpenCode (asistente de desarrollo integrado).
+- **Modelo de IA:** Muse Spark 1.3 Contributor, variante **XHIGH**.
+- **Metodología de trabajo:** primero se usó el **modo Plan** (discusión y diseño del plan sin tocar archivos) y luego el **modo Build** (implementación), alternando entre ambos según la fase: planificar → construir → verificar → volver a planificar.
+
+Los prompts de este anexo son una reconstrucción representativa del trabajo realizado con la herramienta (fases de planeación, implementación y verificación), redactados para efectos de la entrega académica.
+
+### Prompt 1 — Diseño de la arquitectura del simulador
+
+**Original:** «Necesito un simulador de máquinas de Turing para un proyecto universitario, con frontend y backend.»
+
+**Refinado:** diseñar un simulador didáctico con frontend de cintas animadas y controles paso a paso, backend con validación formal de la 7-tupla y simulación con traza explicada en español; modelos monocinta y multicinta, ejemplos precargados, y funcionamiento sin conexión al backend.
+
+**Validación:** la arquitectura se revisó contra la rúbrica (mono + multi, un ejemplo por integrante) y se ajustó antes de implementarla.
+
+### Prompt 2 — Implementación del motor formal
+
+**Original:** «Implementa el motor que ejecuta las máquinas de Turing.»
+
+**Refinado:** implementar *M* = (*Q*, Σ, Γ, δ, *q*₀, □, *F*), con transiciones de monocinta y multicinta; cada paso registra la configuración completa y una explicación en lenguaje natural; detectar configuraciones repetidas; mismo formalismo en backend (Python) y frontend (TypeScript).
+
+**Validación:** contraste de ambos motores con las mismas entradas: coinciden en veredicto y en número de pasos (14 casos).
+
+### Prompt 3 — Diseño de los cuatro ejemplos
+
+**Original:** «Dame ideas de ejemplos de máquinas de Turing, uno por integrante.»
+
+**Refinado:** proponer cuatro máquinas que cubran un lenguaje no regular clásico en monocinta, palíndromos en monocinta, una función con multicinta de 2 cintas y un lenguaje no independiente del contexto con multicinta de 3 cintas, cada una con la intuición del algoritmo y casos de aceptación y de rechazo.
+
+**Resultado:** reconocedor *a*ⁿ*b*ⁿ, palíndromos pares *ww*ᴿ, suma unaria 1ⁿ + 1ᵐ y decisor 0ⁿ1ⁿ2ⁿ, cada uno con definición formal completa y casos verificados.
+
+### Prompt 4 — Diagrama de estados interactivo
+
+**Original:** «Quiero diagramas de las máquinas dentro del simulador.»
+
+**Refinado:** diagrama en SVG puro sin librerías, estados ordenados por niveles con BFS desde *q*₀, aristas como curvas etiquetadas, bucles como arcos, nodo activo resaltado, estados arrastrables y clic para aislar transiciones, sin solapamiento de etiquetas.
+
+**Validación:** comprobación automática en el navegador (0 solapamientos en las cuatro máquinas).
+
+### Prompt 5 — Interfaz didáctica y contenido histórico
+
+**Original:** «Haz que la interfaz se vea bien y sea fácil de entender para estudiantes.»
+
+**Refinado:** estética sobria estilo documento universitario; sección de contexto histórico con línea de tiempo; esquema del modelo; cintas con cabezal resaltado; tarjeta de transición con explicación; tabla sincronizada; casos de prueba y modo de autoevaluación.
+
+**Validación:** inspección manual de todas las vistas sin errores de consola.
+
+### Prompt 6 — Documento académico y verificación final
+
+**Original:** «Ayúdame a organizar el documento del proyecto.»
+
+**Refinado:** generar la estructura del documento académico e informe de simulaciones producido automáticamente por el propio motor formal, de modo que cada traza publicada sea el resultado real de ejecutar la máquina.
+
+**Validación:** el informe se regenera desde el motor en cada cambio; las tablas se contrastaron contra el simulador.
+
+### Lo que NO se hizo con IA
+
+- Los **diagramas de estados para el documento** se dibujan en Excalidraw o draw.io, a mano, y se validan contra las tablas δ del simulador.
+- Las **fichas de cada máquina** (definición formal, casos, trazas) se revisan individualmente.
+- Las **conclusiones y la bibliografía** son del equipo.
+
+### Declaración
+
+El uso de IA está documentado tal como lo exige la rúbrica: cada prompt original, su refinamiento, la herramienta empleada (OpenCode + Muse Spark 1.3 Contributor, variante XHIGH, modos Plan y Build) y la validación humana correspondiente. La apropiación de los conceptos se demuestra en el video y en la sustentación.

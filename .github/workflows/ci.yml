@@ -58,6 +58,9 @@ jobs:
           cp -r frontend/dist/. .
           cp docs/INFORME_SIMULACIONES.html informe.html
           cp docs/TABLAS_DELTA.md .
+          mkdir -p diapositivas
+          cp docs/diapositivas/index.html diapositivas/index.html
+          cp docs/diapositivas/Maquinas-de-Turing-Diapositivas.pdf diapositivas/
           git add -A
           git commit -q -m "Publicar simulador e informe de simulaciones" || echo "sin cambios que publicar"
           git push origin HEAD:gh-pages

@@ -13,6 +13,8 @@
 | **Documentación de la API** | https://turing-lab-lake.vercel.app/docs |
 | **Simulador (GitHub Pages, respaldo)** | https://eljosek.github.io/turing-lab/ |
 | **Informe de simulaciones** | https://eljosek.github.io/turing-lab/informe.html |
+| **Diapositivas de la defensa** | https://eljosek.github.io/turing-lab/diapositivas/ |
+| **Diapositivas (PDF)** | https://eljosek.github.io/turing-lab/diapositivas/Maquinas-de-Turing-Diapositivas.pdf |
 | **Tablas de transición (Markdown)** | https://eljosek.github.io/turing-lab/TABLAS_DELTA.md |
 | **Código fuente** | https://github.com/Eljosek/turing-lab |
 
