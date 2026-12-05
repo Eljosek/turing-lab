@@ -15,6 +15,8 @@
 | **Informe de simulaciones** | https://eljosek.github.io/turing-lab/informe.html |
 | **Diapositivas de la defensa** | https://eljosek.github.io/turing-lab/diapositivas/ |
 | **Diapositivas (PDF)** | https://eljosek.github.io/turing-lab/diapositivas/Maquinas-de-Turing-Diapositivas.pdf |
+| **Guion de defensa** | https://eljosek.github.io/turing-lab/guion/ |
+| **Guion de defensa (PDF)** | https://eljosek.github.io/turing-lab/guion/Guion-Defensa-Grupo-Octopus.pdf |
 | **Tablas de transición (Markdown)** | https://eljosek.github.io/turing-lab/TABLAS_DELTA.md |
 | **Código fuente** | https://github.com/Eljosek/turing-lab |
 

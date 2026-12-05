@@ -1,0 +1,549 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guion de sustentación — Máquinas de Turing — Grupo Octopus</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+:root{
+  --paper:#fbfaf7; --ink:#141821; --ink2:#2b3140; --mut:#6d7280;
+  --hair:#d8d2c4; --hair2:#b9b1a0; --brass:#986a20; --brass2:#c08a2e;
+  --teal:#1f6f6b; --rose:#a3455a; --cue:#f2ede2; --key:#edf3f0;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:#e8e4da;color:var(--ink);
+  font-family:"Inter","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+.page{width:210mm;height:296.8mm;padding:14mm 17mm 11mm;background:var(--paper);
+  position:relative;overflow:hidden;page-break-after:always;break-after:page;
+  display:flex;flex-direction:column;margin:0 auto}
+.page:last-child{page-break-after:auto;break-after:auto}
+@media screen{.page{margin:18px auto;box-shadow:0 18px 50px -28px rgba(0,0,0,.45)}}
+@media print{
+  html,body{background:#fff}
+  .page{margin:0;box-shadow:none}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@page{size:A4;margin:0}
+
+/* ---------- estructura ---------- */
+.ph{display:flex;justify-content:space-between;gap:10mm;border-bottom:1px solid var(--hair);
+  padding-bottom:2.6mm;font-family:"JetBrains Mono",Consolas,monospace;font-size:6.8pt;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--mut)}
+.ph span:last-child{text-align:right}
+.pbody{flex:1;padding-top:6.5mm}
+.smeta{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2.2mm}
+.snum,.stime{font-family:"JetBrains Mono",Consolas,monospace;font-size:7.2pt;
+  letter-spacing:.12em;text-transform:uppercase}
+.snum{color:var(--brass)}
+.stime{color:var(--mut)}
+h1.stitle{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:28pt;
+  line-height:1.02;letter-spacing:-.01em;margin:0 0 2.5mm;color:var(--ink)}
+h1.stitle.long{font-size:24pt}
+.who{font-family:"JetBrains Mono",Consolas,monospace;font-size:7.2pt;letter-spacing:.1em;
+  text-transform:uppercase;color:var(--teal);margin-bottom:6.5mm;display:flex;
+  align-items:center;gap:3mm}
+.who:before{content:"";display:inline-block;width:7mm;height:1px;background:var(--teal)}
+
+/* ---------- texto que se dice ---------- */
+.say{border-top:1.6pt solid var(--ink);padding-top:4mm}
+.lbl{font-family:"JetBrains Mono",Consolas,monospace;font-size:6.8pt;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--brass);margin-bottom:2.2mm}
+.say p{font-size:11.1pt;line-height:1.56;margin:0 0 2.8mm;color:var(--ink2)}
+.say p:last-child{margin-bottom:0}
+.say b{color:var(--ink);font-weight:600}
+.say em{font-style:italic;color:var(--ink)}
+.cue{margin-top:6.5mm;background:var(--cue);border-left:3px solid var(--brass);
+  padding:3.8mm 4.5mm 4mm}
+.cue .lbl{color:var(--brass);margin-bottom:1.4mm}
+.cue p{font-size:9.3pt;line-height:1.48;margin:0;color:#4a4337}
+.cue b{color:#2e2a22;font-weight:600}
+.key{margin-top:4.2mm;background:var(--key);border-left:3px solid var(--teal);
+  padding:3.2mm 4.5mm;font-size:9.2pt;line-height:1.45;color:#23423e}
+.key b{font-family:"JetBrains Mono",Consolas,monospace;font-size:6.6pt;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--teal);display:block;margin-bottom:1mm}
+.pull{font-family:"Instrument Serif",Georgia,serif;font-size:21pt;line-height:1.15;
+  color:var(--ink);margin:7mm 0 0;padding:1mm 0 1mm 5mm;border-left:1.6pt solid var(--brass)}
+.next{margin-top:auto;border-top:1px solid var(--hair);padding-top:2.6mm;
+  font-family:"JetBrains Mono",Consolas,monospace;font-size:7.4pt;letter-spacing:.04em;
+  color:var(--mut)}
+.next b{color:var(--brass);font-weight:500}
+.pf{margin-top:2.4mm;display:flex;justify-content:space-between;
+  font-family:"JetBrains Mono",Consolas,monospace;font-size:6.6pt;letter-spacing:.1em;
+  color:var(--mut)}
+
+/* ---------- portada ---------- */
+.cover{background:#0c0f16;color:#f2eee4;padding:0}
+.cover .inner{position:relative;z-index:2;padding:22mm 20mm 15mm;display:flex;
+  flex-direction:column;height:100%}
+.cover .kick{font-family:"JetBrains Mono",Consolas,monospace;font-size:7.2pt;
+  letter-spacing:.18em;color:#c9a25c;text-transform:uppercase}
+.cover h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:62pt;
+  line-height:.95;margin:10mm 0 0;letter-spacing:-.02em}
+.cover h1 em{color:#d8a548;font-style:italic}
+.cover .sub{font-size:14pt;line-height:1.45;color:#c9c4b8;max-width:120mm;margin:8mm 0 0}
+.cover .rule{width:32mm;height:2px;background:#d8a548;margin:12mm 0 0}
+.cover .meta{display:flex;gap:16mm;margin-top:10mm}
+.cover .meta span{display:block;font-family:"JetBrains Mono",Consolas,monospace;font-size:6.5pt;
+  letter-spacing:.16em;color:#8b8a82;text-transform:uppercase;margin-bottom:1.5mm}
+.cover .meta b{font-family:"Instrument Serif",Georgia,serif;font-size:22pt;font-weight:400;
+  color:#f2eee4}
+.cover .team{margin-top:auto;font-size:10pt;color:#d8d2c4;letter-spacing:.02em}
+.cover .team b{color:#f2eee4;font-weight:500}
+.cover .foot{border-top:1px solid rgba(255,255,255,.14);margin-top:6mm;padding-top:4mm;
+  font-family:"JetBrains Mono",Consolas,monospace;font-size:6.8pt;line-height:1.7;
+  color:#8b8a82;letter-spacing:.04em}
+.cover .foot a{color:#c9c5b9;text-decoration:none;border-bottom:1px solid rgba(216,165,72,.35)}
+.cover .tape{position:absolute;right:-10mm;bottom:34mm;display:flex;
+  transform:rotate(-6deg);opacity:.55}
+.cover .tape span{width:14mm;height:14mm;border:1px solid rgba(216,165,72,.55);
+  display:flex;align-items:center;justify-content:center;
+  font-family:"JetBrains Mono",Consolas,monospace;font-size:13pt;color:#c9a25c;
+  background:rgba(216,165,72,.04)}
+.cover .tape span.on{background:#d8a548;color:#0c0f16;border-color:#d8a548}
+
+/* ---------- mapa ---------- */
+.page-title{font-family:"Instrument Serif",Georgia,serif;font-size:34pt;line-height:1;
+  margin:0 0 4mm;font-weight:400}
+.page-title em{color:var(--brass)}
+.lede{font-size:10.2pt;line-height:1.55;color:var(--ink2);max-width:162mm;margin:0 0 7mm}
+table.map{width:100%;border-collapse:collapse;font-size:8.9pt}
+table.map th{font-family:"JetBrains Mono",Consolas,monospace;font-size:6.5pt;
+  letter-spacing:.13em;text-transform:uppercase;color:var(--mut);text-align:left;
+  padding:0 2mm 2.2mm;border-bottom:1.2pt solid var(--ink)}
+table.map td{padding:3mm 2mm;border-bottom:1px solid var(--hair);vertical-align:top;
+  line-height:1.35}
+table.map td:first-child{font-family:"JetBrains Mono",Consolas,monospace;font-size:7pt;
+  letter-spacing:.06em;color:var(--brass)}
+table.map td b{display:block;font-size:9.2pt;color:var(--ink)}
+table.map td span{display:block;color:var(--mut);font-size:8pt;margin-top:.6mm}
+.howto{display:grid;grid-template-columns:1fr 1fr 1fr;gap:4mm;margin-top:7mm}
+.howto div{border-top:1px solid var(--hair2);padding-top:2.5mm;font-size:8.4pt;
+  line-height:1.45;color:var(--ink2)}
+.howto b{display:block;font-family:"JetBrains Mono",Consolas,monospace;font-size:6.5pt;
+  letter-spacing:.15em;color:var(--brass);margin-bottom:1.2mm}
+.callout{margin-top:6mm;background:var(--cue);border-left:3px solid var(--brass);
+  padding:4mm 5mm;font-size:9.2pt;line-height:1.5;color:#4a4337}
+.callout b{color:var(--ink)}
+
+/* ---------- preguntas ---------- */
+.qgroup{font-family:"JetBrains Mono",Consolas,monospace;font-size:6.8pt;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--brass);margin:5.5mm 0 1mm;padding-bottom:1.5mm;
+  border-bottom:1px solid var(--hair2)}
+.qa{padding:2.6mm 0 2.8mm;border-bottom:1px solid var(--hair)}
+.qa b{display:block;font-size:10pt;line-height:1.3;color:var(--ink);margin-bottom:1.2mm}
+.qa p{font-size:9.2pt;line-height:1.45;margin:0;color:var(--ink2)}
+
+/* ---------- checklist ---------- */
+.check{display:grid;grid-template-columns:1fr 1fr;gap:5mm 8mm;margin-top:4mm}
+.check h2{font-family:"JetBrains Mono",Consolas,monospace;font-size:7pt;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--brass);margin:0 0 2mm}
+.check ul{list-style:none;padding:0;margin:0}
+.check li{font-size:9.1pt;line-height:1.4;padding:2.3mm 0 2.3mm 6.5mm;border-bottom:1px solid var(--hair);
+  position:relative;color:var(--ink2)}
+.check li:before{content:"";position:absolute;left:0;top:3.2mm;width:2.5mm;height:2.5mm;
+  border:1px solid var(--hair2)}
+.no li:before{content:"×";border:0;top:0.8mm;font-family:"JetBrains Mono",Consolas,monospace;
+  font-size:12pt;color:var(--rose)}
+.stats{display:flex;gap:4mm;margin-top:6mm}
+.stats div{flex:1;border-top:1.5pt solid var(--ink);padding-top:2mm}
+.stats b{display:block;font-family:"Instrument Serif",Georgia,serif;font-size:24pt;
+  font-weight:400;line-height:1}
+.stats span{font-family:"JetBrains Mono",Consolas,monospace;font-size:6.4pt;
+  letter-spacing:.1em;color:var(--mut);text-transform:uppercase}
+.pron{font-size:8.8pt;line-height:1.6;color:var(--mut);margin-top:4mm}
+.pron b{color:var(--ink2);font-weight:500}
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="inner">
+    <div class="kick">Grupo Octopus · Gramáticas y Lenguajes Formales · 2026-2</div>
+    <h1>Guion de<br><em>sustentación</em></h1>
+    <p class="sub">Máquinas de Turing: lo que dice cada integrante, diapositiva por diapositiva.</p>
+    <div class="rule"></div>
+    <div class="meta">
+      <div><span>Duración</span><b>15:30 min</b></div>
+      <div><span>Diapositivas</span><b>19</b></div>
+      <div><span>Bloques</span><b>4 + cierre</b></div>
+    </div>
+    <div class="team"><b>Darwin Tovar</b> · <b>Felipe Gonzales</b> · <b>Jose Herrera</b> · <b>Cristian Pescador</b></div>
+    <div class="foot">Simulador · <a href="https://turing-lab-lake.vercel.app/">turing-lab-lake.vercel.app</a><br>Código · <a href="https://github.com/Eljosek/turing-lab">github.com/Eljosek/turing-lab</a></div>
+  </div>
+  <div class="tape" aria-hidden="true"><span>□</span><span>a</span><span>a</span><span class="on">b</span><span>b</span><span>□</span></div>
+</section>
+
+
+<section class="page">
+  <header class="ph"><span>Cómo usar este guion</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <h1 class="page-title">Mapa de la <em>sustentación</em></h1>
+    <p class="lede">Una diapositiva, una página. Primero lo que se dice; después lo que se hace; al final, la idea que debe quedar. Los tiempos de página guían la voz; las demos y transiciones completan el bloque. El bloque reserva 16:00: 15:30 de contenido y 30 s de margen. Si el cronómetro se retrasa, acorten una demo, nunca el cierre.</p>
+    <table class="map">
+      <thead><tr><th>Bloque</th><th>Quién</th><th>Diapositivas</th><th>Tiempo</th></tr></thead>
+      <tbody><tr><td>Apertura</td><td><b>Darwin Tovar</b><span>La pregunta y el alcance</span></td><td>01</td><td>0:00–0:45</td></tr><tr><td>Recorrido + fundamentos</td><td><b>Darwin Tovar</b><span>Siete piezas, un paso, una cinta · E1</span></td><td>02–07</td><td>0:45–4:15</td></tr><tr><td>Decisiones</td><td><b>Felipe Gonzales</b><span>No determinismo y aceptación existencial · E2</span></td><td>08–10</td><td>4:15–7:45</td></tr><tr><td>Ingeniería</td><td><b>Jose Herrera</b><span>Multicinta, equivalencia y costo · E3</span></td><td>11–13</td><td>7:45–11:15</td></tr><tr><td>Límites</td><td><b>Cristian Pescador</b><span>Chomsky, E4, motor y laboratorio</span></td><td>14–17</td><td>11:15–14:45</td></tr><tr><td>Cierre</td><td><b>Todos</b><span>Cuatro conclusiones y preguntas</span></td><td>18–19</td><td>14:45–15:30</td></tr></tbody>
+    </table>
+    <div class="howto"><div><b>Dice</b>El texto en letra grande es literal. Se puede leer tal cual, con pausas.</div><div><b>Hace</b>La caja beige indica la acción física o la demo que se abre en el simulador.</div><div><b>Idea</b>La línea verde es la frase que el jurado debe recordar.</div></div>
+    <div class="callout"><b>Regla de oro.</b> No lean la diapositiva: lean esta página y miren a cámara en las frases clave. Las diapositivas son el apoyo, no el guion. Si graban por bloques, cada bloque empieza y termina en una transición.</div>
+  </div>
+  <div class="next"><b>→</b> Cada página siguiente es una diapositiva. Empieza la apertura en la página 01.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>00</span></footer>
+</section>
+
+
+<section class="page">
+  <header class="ph"><span>Apertura · Todos</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 01 / 19</span><span class="stime">0:00–0:45</span></div>
+    <h1 class="stitle">Portada</h1>
+    <div class="who">Habla Darwin Tovar · Todos en cámara</div>
+    <div class="say"><div class="lbl">Dice</div><p>Buenos días. Somos Darwin, Felipe, Jose y Cristian, del Grupo Octopus. Construimos <b>Turing Lab</b>: un simulador fullstack de máquinas de Turing, con una y varias cintas.</p>
+<p>Hoy respondemos una pregunta: <b>¿qué significa exactamente computar?</b> Lo hacemos con cuatro máquinas, cuatro lenguajes y trazas generadas por el propio motor. Esta figura es todo el modelo: una cinta, un cabezal y un control finito. No es una maqueta: es un laboratorio. El simulador, el código y el informe están abiertos. Empezamos por 1936.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Todos en cámara. Señalar la figura de la cinta y el control finito. No leer la diapositiva; mirar a cámara en la pregunta.</p></div>
+    <div class="key"><b>Idea que debe quedar</b>No es una maqueta: es un laboratorio.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 02 · Cuatro preguntas, una máquina.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>01 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Recorrido · Darwin Tovar</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 02 / 19</span><span class="stime">0:45–1:05</span></div>
+    <h1 class="stitle">Cuatro preguntas, una máquina</h1>
+    <div class="who">Habla Darwin Tovar</div>
+    <div class="say"><div class="lbl">Dice</div><p>La charla sigue cuatro preguntas. Primero, qué es computar. Segundo, qué pasa cuando hay que adivinar. Tercero, si conviene tener varias cintas. Y cuarto, dónde cabe todo en Chomsky. Cada bloque responde la pregunta que deja abierto el anterior. Cuatro máquinas, <b>72 transiciones</b>, <b>14 casos</b> y <b>dos motores</b>. Arrancamos.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Recorrer con la mano los cuatro bloques; detenerse en el número 72 y seguir. No explicar todavía.</p></div>
+    <div class="key"><b>Idea que debe quedar</b>Cada bloque responde la pregunta que deja abierto el anterior.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 03 · Antes de la máquina, la pregunta.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>02 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Bloque 1 · Darwin Tovar</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 03 / 19</span><span class="stime">~40 s</span></div>
+    <h1 class="stitle">Antes de la máquina, la pregunta</h1>
+    <div class="who">Habla Darwin Tovar · Fundamentos</div>
+    <div class="say"><div class="lbl">Dice</div><p>En 1928, Hilbert pidió un procedimiento mecánico que decidiera cualquier fórmula de primer orden. En 1931, Gödel mostró que hay verdades que ningún sistema formal alcanza.</p>
+<p>Faltaba definir qué es un procedimiento mecánico. Turing lo hizo en 1936: una cinta, un cabezal y reglas finitas. <b>No describió un aparato; describió qué significa seguir un procedimiento.</b> Ese mismo año, Church llegó a la misma clase de funciones con el cálculo lambda. Es la tesis de Church–Turing: todo lo computable lo computa una máquina de Turing.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Señalar la línea de tiempo: 1928, 1931, 1936. Bajar el ritmo en «definición operativa».</p></div>
+    <div class="key"><b>Idea que debe quedar</b>Turing convierte una intuición en un objeto matemático.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 04 · La máquina, en siete piezas.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>03 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Bloque 1 · Darwin Tovar</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 04 / 19</span><span class="stime">~40 s</span></div>
+    <h1 class="stitle">La máquina, en siete piezas</h1>
+    <div class="who">Habla Darwin Tovar · Fundamentos</div>
+    <div class="say"><div class="lbl">Dice</div><p>Todo el modelo cabe en siete piezas. <b>Q</b> son los estados: un conjunto finito, el programa que recuerda la fase. <b>Sigma</b> es el alfabeto de entrada; <b>Gamma</b>, el de la cinta, con las marcas y el blanco.</p>
+<p><b>Delta</b> es la regla: lee, escribe, mueve y cambia de estado. <b>q0</b> es el inicio; el blanco es la celda vacía; <b>F</b> son los finales. Lo importante es lo que no hay: ni pilas, ni registros, ni memoria auxiliar. Lo único ilimitado es la cinta. Por eso el modelo es tan pequeño y tan potente.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Recorrer la tupla de izquierda a derecha; señalar Q, Γ, δ, □ y F. No leer cada definición.</p></div>
+    <div class="key"><b>Idea que debe quedar</b>Una sola regla local; una sola memoria ilimitada.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 05 · Un paso es una reescritura local.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>04 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Bloque 1 · Darwin Tovar</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 05 / 19</span><span class="stime">~30 s</span></div>
+    <h1 class="stitle">Un paso es una reescritura local</h1>
+    <div class="who">Habla Darwin Tovar · Fundamentos</div>
+    <div class="say"><div class="lbl">Dice</div><p>Un paso es una reescritura local. La máquina está en q0, lee a, escribe X, mueve el cabezal a la derecha y pasa a q1. Nada más.</p>
+<p>La cinta conserva lo demás: <b>X es la memoria de trabajo</b>. Una configuración es una foto; un cómputo es la película. La máquina para cuando llega a un final o no tiene regla. Si repite una configuración, entró en un bucle: eso detecta el simulador.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Hacer el paso sobre la diapositiva: leer a, escribir X, mover R, quedar en q1. Usar las manos para la cinta.</p></div>
+    <div class="key"><b>Idea que debe quedar</b>Una configuración es una foto; un cómputo es la película.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 06 · Una cinta vale más que mil estados.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>05 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Bloque 1 · Darwin Tovar</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 06 / 19</span><span class="stime">~30 s</span></div>
+    <h1 class="stitle">Una cinta vale más que mil estados</h1>
+    <div class="who">Habla Darwin Tovar · Fundamentos</div>
+    <div class="say"><div class="lbl">Dice</div><p>Un autómata finito no puede contar: no reconoce aⁿbⁿ ni wwᴿ. Un autómata de pila compara dos bloques con una pila, pero no tres. La máquina de Turing escribe marcas en una cinta infinita y las relee cuando quiere: reconoce los tres.</p>
+<p>No es más rápida; <b>es más expresiva</b>. Pasar de estados a cinta no es una mejora: es un cambio de clase. El caso más simple es aⁿbⁿ.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Señalar las tres filas de la tabla. No decir «más rápida»; decir «más expresiva».</p></div>
+    <div class="key"><b>Idea que debe quedar</b>La cinta no es más rápida: es más expresiva.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 07 · aⁿbⁿ: contar sin contador.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>06 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Bloque 1 · Darwin Tovar</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 07 / 19</span><span class="stime">~50 s</span></div>
+    <h1 class="stitle">aⁿbⁿ: contar sin contador</h1>
+    <div class="who">Habla Darwin Tovar · Ejemplo E1</div>
+    <div class="say"><div class="lbl">Dice</div><p>E1 cuenta sin contador: la cinta guarda la cuenta. Marco la primera a con X; busco la primera b y la marco con Y; vuelvo al inicio; repito. Si no quedan a ni b, acepto; si sobra alguna, rechazo.</p>
+<p>La tabla lo dice: q0 con a escribe X, mueve a la derecha y pasa a q1. Corro <b>aabb</b>: acepta en 13 pasos. <b>aaabbb</b>: acepta en 25. Y <b>aab</b>: rechaza en 8, porque sobra una b.</p>
+<p>La cinta es la memoria ilimitada; los estados solo recuerdan la fase. Con esto superamos al AFD y al AP.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Demo E1: <b>aabb</b> paso a paso con el narrador; <b>aaabbb</b> en reproducción; <b>aab</b> para el rechazo. Mostrar el contador de pasos.</p></div>
+    <div class="key"><b>Idea que debe quedar</b>La cinta es la memoria; los estados solo recuerdan la fase.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 08 · Elegir o adivinar.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>07 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Transición · Felipe Gonzales</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 08 / 19</span><span class="stime">~15 s</span></div>
+    <h1 class="stitle">Elegir o adivinar</h1>
+    <div class="who">Habla Felipe Gonzales</div>
+    <div class="say"><div class="lbl">Dice</div><p>Darwin mostró una máquina que sabe exactamente qué hacer. ¿Y si en un punto hubiera varias jugadas posibles? Ahí aparece el no determinismo. No es otra máquina física: es otra forma de especificar una búsqueda. <b>La transición deja de ser función y pasa a ser relación.</b></p></div>
+    <blockquote class="pull">La transición deja de ser función: ahora es una relación.</blockquote>
+    <div class="cue"><div class="lbl">Hace</div><p>Pausa. Cambiar de expositor. Bajar el tono en «¿y si no lo supiera?».</p></div>
+    <div class="key"><b>Idea que debe quedar</b>No determinismo: la transición deja de ser función.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 09 · Una máquina, muchas historias.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>08 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Bloque 2 · Felipe Gonzales</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 09 / 19</span><span class="stime">~55 s</span></div>
+    <h1 class="stitle">Una máquina, muchas historias</h1>
+    <div class="who">Habla Felipe Gonzales · Determinismo</div>
+    <div class="say"><div class="lbl">Dice</div><p>En una máquina determinista, cada estado y símbolo tienen una sola configuración siguiente: el cómputo es una línea. En una no determinista hay varias: el cómputo es un árbol. Cada rama es una historia posible.</p>
+<p>La aceptación es existencial: basta que una rama acepte; las que se bloquean o entran en bucle no invalidan el resultado. El matiz importante: <b>no determinismo no es más poder</b>. Toda máquina no determinista se simula con una determinista que recorre el árbol en anchura. El precio es tiempo, puede crecer exponencialmente; el conjunto de lenguajes es el mismo.</p>
+<p>Por eso el no determinismo es una herramienta de especificación, no una máquina más potente.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Dibujar el árbol en el aire: raíz, tres ramas, una ✓ y dos ✕. Marcar la aceptación existencial.</p></div>
+    <div class="key"><b>Idea que debe quedar</b>Aceptación existencial: basta una rama.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 10 · wwᴿ: leer hacia atrás.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>09 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Bloque 2 · Felipe Gonzales</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 10 / 19</span><span class="stime">~90 s</span></div>
+    <h1 class="stitle">wwᴿ: leer hacia atrás</h1>
+    <div class="who">Habla Felipe Gonzales · Ejemplo E2</div>
+    <div class="say"><div class="lbl">Dice</div><p>E2 reconoce palíndromos pares sobre {0,1}: cadenas de la forma wwᴿ. Si pudiera adivinar el centro, bastaría comparar las dos mitades. Pero es determinista: marca el primer símbolo, va al extremo derecho, compara con el último sin marcar, lo marca y vuelve. Repite hasta el centro.</p>
+<p>Corre <b>0110</b>: el 0 de la izquierda coincide con el 0 de la derecha; el 1 con el 1; acepta en 25 pasos. <b>1001</b> también acepta. <b>0011</b> rechaza en 6: el primer 0 no coincide con el último 1.</p>
+<p>El no determinismo adivinaría el centro; el determinista lo busca bordeando la cadena. En la tabla se ve cada pareja marcada. Nunca se mueve al azar: cada paso está forzado por delta.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Demo E2: <b>0110</b> paso a paso; <b>1001</b> rápido; <b>0011</b> rechazo. Iluminar la tabla δ.</p></div>
+    <div class="key"><b>Idea que debe quedar</b>El no determinismo adivinaría el centro; el determinista lo busca.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 11 · Pensar en paralelo.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>10 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Transición · Jose Herrera</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 11 / 19</span><span class="stime">~15 s</span></div>
+    <h1 class="stitle">Pensar en paralelo</h1>
+    <div class="who">Habla Jose Herrera</div>
+    <div class="say"><div class="lbl">Dice</div><p>Felipe tenía una cinta y un cabezal. Ahora damos el salto: <b>k cintas y k cabezales</b> en la misma máquina. La intuición es separar entrada, trabajo y salida. Anticipo la tesis: más cintas no cambian qué se computa; cambian cuánto cuesta y cuán legible es el algoritmo.</p></div>
+    <blockquote class="pull">Una cinta con marcas simula k cintas.</blockquote>
+    <div class="cue"><div class="lbl">Hace</div><p>Pausa. Cambiar de expositor. Señalar las dos cintas de la figura.</p></div>
+    <div class="key"><b>Idea que debe quedar</b>Más cintas: comodidad, no poder.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 12 · Más cintas, el mismo poder.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>11 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Bloque 3 · Jose Herrera</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 12 / 19</span><span class="stime">~55 s</span></div>
+    <h1 class="stitle">Más cintas, el mismo poder</h1>
+    <div class="who">Habla Jose Herrera · Multicinta</div>
+    <div class="say"><div class="lbl">Dice</div><p>En multicinta, delta lee k símbolos, escribe k símbolos y mueve k cabezales de forma independiente. Acá la cinta 1 guarda <b>111+11</b> y la cinta 2 acumula <b>11111</b>. La entrada no se toca; el resultado queda a la vista.</p>
+<p>¿Y el poder? No cambia: k cintas se simulan en una sola con delimitadores y marcas. El costo es cuadrático: si la multicinta tarda t, la monocinta tarda del orden de t al cuadrado. Mismo conjunto de lenguajes, distinta eficiencia.</p>
+<p>La multicinta no es trampa: es una forma más cómoda de escribir el mismo algoritmo. E3 lo hace con 8 reglas y 7 pasos.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Señalar la tupla multicinta y la línea de equivalencia. Escribir O(t²) si hay pizarra.</p></div>
+    <div class="key"><b>Idea que debe quedar</b>Mismo conjunto de lenguajes; O(t²) de costo.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 13 · 1ⁿ + 1ᵐ: sumar moviendo símbolos.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>12 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Bloque 3 · Jose Herrera</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 13 / 19</span><span class="stime">~90 s</span></div>
+    <h1 class="stitle long">1ⁿ + 1ᵐ: sumar moviendo símbolos</h1>
+    <div class="who">Habla Jose Herrera · Ejemplo E3</div>
+    <div class="say"><div class="lbl">Dice</div><p>E3 suma unaria con dos cintas. La cinta 1 tiene <b>111+11</b>; la cinta 2 arranca vacía. Recorre la cinta 1 de izquierda a derecha: copia cada 1 a la cinta 2, salta el + sin escribir, y sigue con el segundo bloque. Al llegar al blanco, acepta.</p>
+<p>La cinta 2 queda con <b>11111</b>: cinco unos, 3 + 2. Son 7 pasos. Con <b>1+1</b> son 4 y queda 11. No hay acarreo ni tabla de sumar: <b>sumar es juntar</b>. La segunda cinta es el espacio de trabajo, y el resultado queda separado y visible.</p>
+<p>Si abrimos el comparador, lanzamos la misma entrada en dos máquinas y vemos cuántos pasos cuesta cada una: el poder es el mismo; el costo, no.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Demo E3: <b>111+11</b> paso a paso; <b>1+1</b> rápido; abrir el comparador si el tiempo alcanza.</p></div>
+    <div class="key"><b>Idea que debe quedar</b>Sumar es juntar: no hay acarreo.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 14 · Cada lenguaje, su máquina.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>13 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Bloque 4 · Cristian Pescador</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 14 / 19</span><span class="stime">~60 s</span></div>
+    <h1 class="stitle">Cada lenguaje, su máquina</h1>
+    <div class="who">Habla Cristian Pescador · Chomsky</div>
+    <div class="say"><div class="lbl">Dice</div><p>La jerarquía de Chomsky ordena los lenguajes por la máquina que los reconoce. Tipo 3, regular: autómata finito. Tipo 2, libre de contexto: autómata de pila. Tipo 1, sensible al contexto: autómata con cinta acotada. Tipo 0, recursivamente enumerable: máquina de Turing.</p>
+<p>E1 y E2 son Tipo 2. E4, 0ⁿ1ⁿ2ⁿ, es Tipo 1: no es libre de contexto porque exige contar tres bloques. E3 no es un lenguaje: es una función que suma. La MT es el modelo más potente de la jerarquía; aun así hay problemas que no decide, como el halting.</p>
+<p>Cada nivel hacia abajo es una máquina más débil; subir en la pirámide es ganar memoria.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Recorrer la pirámide de arriba abajo. Señalar E1/E2 en Tipo 2 y E4 en Tipo 1.</p></div>
+    <div class="key"><b>Idea que debe quedar</b>Cada nivel hacia abajo es más débil.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 15 · 0ⁿ1ⁿ2ⁿ: tres conteos, tres cintas.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>14 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Bloque 4 · Cristian Pescador</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 15 / 19</span><span class="stime">~85 s</span></div>
+    <h1 class="stitle">0ⁿ1ⁿ2ⁿ: tres conteos, tres cintas</h1>
+    <div class="who">Habla Cristian Pescador · Ejemplo E4</div>
+    <div class="say"><div class="lbl">Dice</div><p>E4 usa tres cintas como tres contadores. La cinta 1 conserva la entrada. La cinta 2 cuenta los ceros. Por cada 1, la máquina consume un cero de la cinta 2 y deja un 1 en la cinta 3. Por cada 2, consume un 1 de la cinta 3. Acepta si las tres fases consumen exactamente la misma cantidad.</p>
+<p>Corre <b>001122</b>: acepta en 11 pasos. <b>000111222</b>: acepta en 14. Y <b>00112</b> rechaza en 10: los conteos no coinciden.</p>
+<p>¿Por qué no es libre de contexto? Un autómata de pila tiene una sola pila: compara dos bloques, no tres. El lema de bombeo para LIC no puede preservar las tres igualdades al mismo tiempo. Por eso E4 es el ejemplo que justifica subir a la máquina de Turing.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Demo E4: <b>001122</b> paso a paso; <b>000111222</b> rápido; <b>00112</b> rechazo. Mostrar las cintas 2 y 3.</p></div>
+    <div class="key"><b>Idea que debe quedar</b>Tres conteos no caben en una pila.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 16 · Un motor formal, dos implementaciones.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>15 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Bloque 4 · Cristian Pescador</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 16 / 19</span><span class="stime">~40 s</span></div>
+    <h1 class="stitle long">Un motor formal, dos implementaciones</h1>
+    <div class="who">Habla Cristian Pescador · Ingeniería</div>
+    <div class="say"><div class="lbl">Dice</div><p>El simulador no es una animación: ejecuta la tupla, registra cada configuración y explica cada paso. Hay dos implementaciones con la misma semántica.</p>
+<p>El frontend, React y TypeScript, dibuja cintas, narrador, tabla y comparador. El backend, FastAPI y Pydantic, valida la 7-tupla y expone /api/simulate. La interfaz simula primero en el navegador y consulta la API después; si la API falla, sigue funcionando. Comparten el contrato de traza.</p>
+<p>Validamos 72 transiciones y 14 casos. No es una maqueta: es un laboratorio.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Señalar el diagrama de arquitectura: frontend, API, espejo local y contrato de traza.</p></div>
+    <div class="key"><b>Idea que debe quedar</b>Dos motores, una sola semántica.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 17 · Lo que se puede hacer.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>16 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Bloque 4 · Cristian Pescador</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 17 / 19</span><span class="stime">~25 s</span></div>
+    <h1 class="stitle">Lo que se puede hacer</h1>
+    <div class="who">Habla Cristian Pescador · Laboratorio</div>
+    <div class="say"><div class="lbl">Dice</div><p>El laboratorio permite ejecutar paso a paso, ver delta en tres vistas, comparar dos máquinas con la misma entrada y exportar la traza a Markdown.</p>
+<p>Los cuatro diagramas son interactivos: se arrastran, resaltan el estado activo y aíslan transiciones. Todo está en turing-lab-lake.vercel.app.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Demo opcional: un paso, cambiar de vista, comparador, exportar. Si no hay tiempo, señalar las capturas.</p></div>
+    <div class="key"><b>Idea que debe quedar</b>No es solo mirar: se puede experimentar.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 18 · Cuatro conclusiones.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>17 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Cierre · Todos</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 18 / 19</span><span class="stime">~40 s</span></div>
+    <h1 class="stitle">Cuatro conclusiones</h1>
+    <div class="who">Cada integrante dice su conclusión · Todos en cámara</div>
+    <div class="say"><div class="lbl">Dice</div><p>Cuatro conclusiones. <b>Darwin</b>: computar es manipular símbolos con reglas finitas; la cinta es la memoria sin límite. <b>Felipe</b>: el no determinismo no añade poder; añade una forma de explorar. <b>Jose</b>: la multicinta no cambia qué se computa; cambia cuánto cuesta. <b>Cristian</b>: la jerarquía ubica cada lenguaje y cada máquina; la MT es el techo de la jerarquía.</p>
+<p>Y una idea de grupo: una máquina tan simple explica por qué computar tiene límites. Cuatro máquinas, 72 transiciones, 14 casos, dos motores.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Todos en cámara. Cada uno dice su frase sin leer. Cerrar con los cuatro números.</p></div>
+    <div class="key"><b>Idea que debe quedar</b>Simple no significa limitado.</div>
+  </div>
+  <div class="next"><b>→</b> Diapositiva 19 · Gracias.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>18 / 19</span></footer>
+</section>
+
+<section class="page">
+  <header class="ph"><span>Cierre · Todos</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <div class="smeta"><span class="snum">Diapositiva 19 / 19</span><span class="stime">~5 s</span></div>
+    <h1 class="stitle">Gracias</h1>
+    <div class="who">Habla Darwin Tovar · Todos en cámara</div>
+    <div class="say"><div class="lbl">Dice</div><p>Gracias. El simulador, el documento y el código están abiertos. Cada traza publicada salió del motor formal, no de una transcripción manual.</p>
+<p>Si quieren probarlo, está en turing-lab-lake.vercel.app; el respaldo y el código están en los enlaces de la diapositiva. Quedamos atentos a sus preguntas.</p></div>
+    
+    <div class="cue"><div class="lbl">Hace</div><p>Dejar la diapositiva. Sonreír. Abrir el turno de preguntas.</p></div>
+    <div class="key"><b>Idea que debe quedar</b>Todo reproducible: cada traza salió del motor.</div>
+  </div>
+  <div class="next"><b>→</b> Fin del guion · Preguntas del jurado.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>19 / 19</span></footer>
+</section>
+
+
+<section class="page">
+  <header class="ph"><span>Preguntas probables · 1 de 2</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <h1 class="page-title">Lo que pueden <em>preguntar</em></h1>
+    <p class="lede">No hace falta memorizar: reconozcan la pregunta y respondan en dos o tres frases. Si no saben, digan qué parte del modelo la responde y ofrezcan verificarlo en el simulador.</p>
+    <div class='qgroup'>Darwin · fundamentos</div><div class='qa'><b>¿El blanco es un símbolo de entrada?</b><p>No. □ pertenece a Γ, no a Σ. En el simulador se muestra como □ y se almacena como guion bajo; la cinta vacía no forma parte de la cadena.</p></div><div class='qa'><b>¿Qué pasa si la máquina entra en bucle?</b><p>Si repite una configuración, en una máquina determinista no sale de ahí. El backend marca loop_suspected; el frontend corta a los 900 pasos. Ninguno decide el halting.</p></div><div class='qa'><b>¿Parar y aceptar es lo mismo?</b><p>No. Parar es que no haya transición aplicable; aceptar es detenerse en un estado de F. Una máquina puede parar rechazando.</p></div><div class='qa'><b>¿La cinta infinita existe físicamente?</b><p>No; es una idealización. Modela una memoria que crece tanto como haga falta, sin el límite fijo de un autómata.</p></div><div class='qa'><b>¿La tesis de Church–Turing es un teorema?</b><p>No; es una tesis sobre el alcance de lo computable. Lo que sí se demuestra es que varios modelos independientes —máquinas de Turing, cálculo lambda— definen la misma clase de funciones.</p></div><div class='qgroup'>Felipe · no determinismo</div><div class='qa'><b>¿Cómo acepta una máquina no determinista?</b><p>De forma existencial: basta que una rama llegue a un estado de aceptación. Las demás pueden bloquearse o rechazar.</p></div><div class='qa'><b>¿Una NDTM tiene más poder que una DTM?</b><p>No. Toda NDTM se simula con una DTM que recorre el árbol en anchura. El costo puede ser exponencial, pero los lenguajes son los mismos.</p></div><div class='qa'><b>¿E2 es no determinista?</b><p>No; es determinista. Usa la idea de adivinar el centro: como no puede, va y vuelve marcando pares. El árbol es conceptual, para explicar por qué funciona.</p></div>
+  </div>
+  <div class="next"><b>→</b> Página A2 · Jose, Cristian y preguntas generales.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>A1</span></footer>
+</section>
+
+
+<section class="page">
+  <header class="ph"><span>Preguntas probables · 2 de 2</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <h1 class="page-title">Preguntas <em>incómodas</em></h1>
+    <p class="lede">Estas son las que más riesgo tienen. Respiren, respondan corto y no improvisen una teoría nueva. Si la respuesta es técnica, ofrezcan la demo o el informe.</p>
+    <div class='qgroup'>Jose · multicinta</div><div class='qa'><b>¿Cómo se prueba la equivalencia multicinta–monocinta?</b><p>Con una simulación: se codifican las k cintas en una sola con delimitadores y pistas; cada paso se simula barriendo la zona usada. Si la multicinta tarda t, la monocinta tarda O(t²).</p></div><div class='qa'><b>Entonces, ¿la multicinta sirve?</b><p>Sí: no da más poder, pero separa entrada, trabajo y salida, reduce pasos y hace el algoritmo más legible. En E3, la suma queda en 8 reglas y 7 pasos.</p></div><div class='qa'><b>¿La suma unaria es un lenguaje?</b><p>No; es una función total de 1*+1* a 1*. La máquina no decide pertenencia: transforma la cinta y deja el resultado.</p></div><div class='qgroup'>Cristian · Chomsky y límites</div><div class='qa'><b>¿Por qué 0ⁿ1ⁿ2ⁿ no es libre de contexto?</b><p>Porque exige tres conteos iguales y un autómata de pila solo tiene una pila. El lema de bombeo para LIC no puede preservar las tres igualdades al mismo tiempo.</p></div><div class='qa'><b>¿E4 es Tipo 1 o Tipo 0?</b><p>Es sensible al contexto, Tipo 1: un autómata con cinta acotada lo reconoce. Una máquina de Turing también, porque el Tipo 0 contiene al Tipo 1. Lo importante es que está por encima de los libres de contexto.</p></div><div class='qa'><b>¿Qué es el problema de halting?</b><p>La pregunta de si una máquina cualquiera se detiene con una entrada dada. Turing demostró que no existe una máquina que lo decida para todos los casos. El límite de pasos del simulador es una salvaguarda práctica, no una solución.</p></div><div class='qgroup'>General · proyecto</div><div class='qa'><b>¿Qué verificaron exactamente?</b><p>14 casos de aceptación y rechazo, 72 transiciones y dos motores independientes. test_all.py pasa 14/14 y test_contrato.py comprueba que la traza tenga todos los campos.</p></div><div class='qa'><b>¿Qué papel tuvo la IA?</b><p>OpenCode con Muse Spark 1.3 Contributor, variante XHIGH, en modos Plan y Build. Los prompts y validaciones están en PROMPTS.md; las decisiones, la verificación y las conclusiones son del equipo.</p></div>
+  </div>
+  <div class="next"><b>→</b> Página A3 · Checklist de último minuto.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>A2</span></footer>
+</section>
+
+
+<section class="page">
+  <header class="ph"><span>Checklist de último minuto</span><span>Máquinas de Turing · Grupo Octopus</span></header>
+  <div class="pbody">
+    <h1 class="page-title">Checklist de <em>último minuto</em></h1>
+    <p class="lede">Todo lo que necesita estar listo antes de decir la primera palabra. Si algo falla, el guion sigue: el simulador también corre en el navegador.</p>
+    <div class="check">
+      <div><h2>Antes de entrar</h2><ul class=''><li>Presentación abierta en la diapositiva 01, en pantalla completa.</li><li>Simulador abierto en E1, E2, E3 y E4, cada uno en su pestaña.</li><li>Backend respondiendo; si no, el motor local del frontend hace el trabajo.</li><li>Cronómetro en 15:30; el bloque completo es 16:00.</li><li>Este PDF descargado y abierto en otra ventana o en el celular.</li><li>Enlaces copiados: Vercel, GitHub, informe y /docs.</li></ul></div>
+      <div><h2>Si algo falla</h2><ul class=''><li>Si la API no responde: sigan con el motor local. No depuren en vivo.</li><li>Si una demo se traba: muestren la captura y digan «la traza completa está en el informe».</li><li>Si van tarde: acorten la demo de E1/E2 y la diapositiva 17; nunca el cierre.</li></ul></div>
+      <div><h2>No decir</h2><ul class='no'><li>«La MT es más rápida.» → Es más expresiva.</li><li>«La multicinta puede más.» → Puede lo mismo, más cómodo.</li><li>«0ⁿ1ⁿ2ⁿ solo lo decide una MT.» → Es Tipo 1; una MT también.</li><li>«El blanco es de entrada.» → □ ∈ Γ, no ∈ Σ.</li></ul></div>
+      <div><h2>Si preguntan por la IA</h2><ul class=''><li>Herramienta: OpenCode + Muse Spark 1.3 Contributor, variante XHIGH.</li><li>Modos: Plan para diseñar, Build para implementar; iteramos planificar → construir → verificar.</li><li>Todo está en PROMPTS.md; las conclusiones y la validación son del equipo.</li></ul></div>
+    </div>
+    <div class="stats"><div><b>4</b><span>máquinas</span></div><div><b>72</b><span>transiciones</span></div><div><b>14</b><span>casos</span></div><div><b>2</b><span>motores</span></div><div><b>19</b><span>diapositivas</span></div><div><b>15:30</b><span>minutos</span></div></div>
+    <p class="pron"><b>Turing</b> (TU-ring) · <b>Gödel</b> (GUÉ-del) · <b>Chomsky</b> (CHOM-ski) · <b>Entscheidungsproblem</b> (ent-SHÁI-dungs-pro-blem).</p>
+  </div>
+  <div class="next"><b>→</b> Respira. Ya está todo verificado. Disfruta la sustentación.</div>
+  <footer class="pf"><span>Guion de sustentación · Grupo Octopus</span><span>A3</span></footer>
+</section>
+
+</body>
+</html>

@@ -59,9 +59,12 @@ jobs:
           mkdir -p ../gh-pages/diapositivas
           cp docs/diapositivas/index.html ../gh-pages/diapositivas/index.html
           cp docs/diapositivas/Maquinas-de-Turing-Diapositivas.pdf ../gh-pages/diapositivas/
+          mkdir -p ../gh-pages/guion
+          cp docs/guion/index.html ../gh-pages/guion/index.html
+          cp docs/guion/Guion-Defensa-Grupo-Octopus.pdf ../gh-pages/guion/
           cd ../gh-pages
           git add -A
-          git commit -q -m "Publicar simulador, informe y diapositivas" || echo "sin cambios que publicar"
+          git commit -q -m "Publicar simulador, informe, diapositivas y guion" || echo "sin cambios que publicar"
           git push origin HEAD:gh-pages
 
       # 4. Dejar el informe versionado en el repositorio
