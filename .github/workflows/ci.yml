@@ -49,20 +49,19 @@ jobs:
       #    (navegadores con el HTML viejo en cache).
       - name: Publicar en GitHub Pages
         run: |
-          git init -q
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           git fetch --depth=1 origin gh-pages
-          git checkout -B gh-pages FETCH_HEAD
-          cp -r frontend/dist/. .
-          cp docs/INFORME_SIMULACIONES.html informe.html
-          cp docs/TABLAS_DELTA.md .
-          mkdir -p diapositivas
-          cp docs/diapositivas/index.html diapositivas/index.html
-          cp docs/diapositivas/Maquinas-de-Turing-Diapositivas.pdf diapositivas/
+          git worktree add --detach ../gh-pages FETCH_HEAD
+          cp -r frontend/dist/. ../gh-pages/
+          cp docs/INFORME_SIMULACIONES.html ../gh-pages/informe.html
+          cp docs/TABLAS_DELTA.md ../gh-pages/
+          mkdir -p ../gh-pages/diapositivas
+          cp docs/diapositivas/index.html ../gh-pages/diapositivas/index.html
+          cp docs/diapositivas/Maquinas-de-Turing-Diapositivas.pdf ../gh-pages/diapositivas/
+          cd ../gh-pages
           git add -A
-          git commit -q -m "Publicar simulador e informe de simulaciones" || echo "sin cambios que publicar"
+          git commit -q -m "Publicar simulador, informe y diapositivas" || echo "sin cambios que publicar"
           git push origin HEAD:gh-pages
 
       # 4. Dejar el informe versionado en el repositorio
@@ -72,4 +71,4 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add docs/INFORME_SIMULACIONES.html docs/TABLAS_DELTA.md
           git diff --staged --quiet || git commit -m "Actualizar informe de simulaciones"
-          git push
+          git push origin HEAD:main
